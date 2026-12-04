@@ -6706,7 +6706,8 @@ async function _supaGetConsultas() {
 
 /* Actualizar campos de una consulta en Supabase */
 async function _supaUpdateConsulta(id, fields) {
-  if (!_supa || !can('write')) return;
+  const empresa = SESSION ? getEmpresaUuid() : null;
+  if (!_supa || !SESSION || !can('write') || !empresa) return;
   try {
     const row = {};
     if (fields.estadoInterno !== undefined) row.estado = fields.estadoInterno;
@@ -6715,7 +6716,7 @@ async function _supaUpdateConsulta(id, fields) {
     if (fields.leida !== undefined) row.leida = fields.leida;
     if (fields.observaciones !== undefined) row.observaciones = fields.observaciones;
     row.fecha_actualizacion = new Date().toISOString();
-    const { error } = await _supa.from('consultas').update(row).eq('id', id);
+    const { error } = await _supa.from('consultas').update(row).eq('id', id).eq('empresa_id', empresa);
     if (error) console.warn('[LEAX | SJT] Supabase update error:', error.message);
   } catch(e) { console.warn('[LEAX | SJT] Supabase update exception:', e); }
 }
@@ -6734,9 +6735,10 @@ async function _supaFindByCodigo(codigo) {
 
 /* Eliminar consulta de Supabase */
 async function _supaDeleteConsulta(id) {
-  if (!_supa || !can('write')) return;
+  const empresa = SESSION ? getEmpresaUuid() : null;
+  if (!_supa || !SESSION || !can('write') || !empresa) return;
   try {
-    const { error } = await _supa.from('consultas').delete().eq('id', id);
+    const { error } = await _supa.from('consultas').delete().eq('id', id).eq('empresa_id', empresa);
     if (error) console.warn('[LEAX | SJT] Supabase delete error:', error.message);
   } catch(e) { console.warn('[LEAX | SJT] Supabase delete exception:', e); }
 }
