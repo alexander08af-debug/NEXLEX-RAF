@@ -4842,7 +4842,9 @@ async function doLogout() {
   document.getElementById('sa-bar').classList.add('hidden');
   document.getElementById('l-email').value = '';
   document.getElementById('l-pass').value  = '';
-  document.getElementById('login-err').classList.remove('show');
+  const loginError = document.getElementById('login-err');
+  loginError.textContent = '';
+  loginError.classList.remove('show');
   if (window.sChart) { window.sChart.destroy(); window.sChart = null; }
 
   if (activeClient) {
