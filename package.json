@@ -1,0 +1,16 @@
+{
+  "name": "leax-sjt",
+  "private": true,
+  "version": "2.1.0-rc.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "test": "node --test --test-isolation=none tests/*.test.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
