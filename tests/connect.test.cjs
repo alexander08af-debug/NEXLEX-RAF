@@ -37,9 +37,11 @@ function page(invoke) {
     section('function _consultaToRow(', '/* Convierte fila'),
     section('async function _supaInsertConsulta(', '/* ── Documentos privados'),
     section('const CONNECT_STORAGE_KEY', 'function isConnectPrivateMode'),
-    section('function renderConnectFeed()', 'async function refreshPublicHistory()'),
+    section('const CONNECT_DEVICE_HISTORY_VERSION', 'async function refreshPublicHistory()'),
     section('let _connectAttempt =', '/* ── Init Connect:'),
   ].join('\n'), ctx);
+  get('cn-remember').checked = true;
+  get('cn-consent').checked = true;
   get('cn-desc').value = 'Relato legal completamente ficticio.';
   get('cn-tel').value = '809-555-0101';
   get('cn-nombre').value = 'Identidad Ficticia';
@@ -153,4 +155,59 @@ test('Connect · doble clic y cambio de conversación con una respuesta pendient
   assert.equal(get('pt-input').value,'Nuevo borrador');
   assert.equal(get('pt-send').disabled,false);
   assert.equal(messages.length,0);
+});
+
+test('Connect · el consentimiento es afirmativo y el acceso predeterminado no llega al disco',async()=>{
+  const bodies=[];
+  const {ctx,get,history}=page(async(_,{body})=>{bodies.push(body);return receipt(body);});
+  get('cn-remember').checked=false;
+  get('cn-consent').checked=false;
+  await ctx.submitConsulta();
+  assert.equal(bodies.length,0);
+  assert.match(get('cn-error').textContent,/autorización/);
+  get('cn-consent').checked=true;
+  await ctx.submitConsulta();
+  assert.equal(bodies[0].consentimiento_contacto,true);
+  assert.equal(history.size,0);
+  assert.equal(ctx.getStoredConsultas()[0].id,bodies[0].id);
+  assert.match(get('suc-notice').textContent,/recargar/);
+  ctx.SESSION={id:'prueba'};
+  assert.equal(ctx.getStoredConsultas().length,0);
+});
+
+test('Connect · minimiza registros heredados, ignora referencias inválidas y no renueva la vigencia',()=>{
+  const {ctx,history}=page();
+  const key=vm.runInContext('CONNECT_STORAGE_KEY',ctx);
+  history.set(key,JSON.stringify([
+    {id:'LX-FICTICIA',_trackingToken:'simulado',nombre:'Ficticia',descripcion:'reservado',provincia:'Santiago',archivo:'personal.pdf',tipo:'Civil',contactos:{wa:'privado'}},
+    {id:"LX-123456');",_trackingToken:'falso'},
+    {id:'LX-CADUCA',_v:3,expires:Date.now()-1,_trackingToken:'vencido'}
+  ]));
+  const [item] = ctx.getStoredConsultas();
+  assert.equal(item.id,'LX-FICTICIA');
+  assert.equal(ctx.getStoredConsultas().length,1);
+  assert.equal(ctx.getStoredConsultas()[0].expires,item.expires);
+  assert.deepEqual(Object.keys(JSON.parse(history.get(key))[0]).sort(),['_trackingToken','_v','expires','id']);
+});
+
+test('Connect · aparta nombres de archivo vacíos, ambiguos o con rutas',()=>{
+  const {ctx}=page();
+  for(const name of ['.pdf','../dato.pdf','arch\\dato.pdf',' dato.pdf','a\u202epdf.pdf','a'.repeat(177)+'.pdf'])
+    assert.equal(ctx.validateConnectFile({name,type:'application/pdf',size:32}),false);
+});
+
+test('Connect · una cuota de red impide el guardado local y conserva el borrador',async()=>{
+  const {ctx,get,history}=page(async()=>({error:{context:{status:429}}}));
+  await ctx.submitConsulta();
+  assert.equal(history.size,0);
+  assert.match(get('cn-error').textContent,/límite/);
+  assert.match(get('cn-desc').value,/ficticio/);
+});
+
+test('Connect · el navegador bloquea el almacenamiento y el acceso se conserva solo en memoria',async()=>{
+  const {ctx,get}=page(async(_,{body})=>receipt(body));
+  ctx._storage.setItem=()=>{ throw new Error('almacenamiento cerrado'); };
+  await ctx.submitConsulta();
+  assert.equal(ctx.getStoredConsultas().length,1);
+  assert.match(get('suc-notice').textContent,/no permitió/);
 });

@@ -60,7 +60,14 @@ function installFixtures() {
         functions: {
           async invoke(name, {body}) {
             log.push([name, body.action || body.id]);
-            if (name === 'leax-connect-submit') return {data:{ok:true, tracking_token:'seguimiento-ficticio', id:body.id}};
+            if (name === 'leax-connect-submit') {
+              const attempts = window.submissions ||= [];
+              attempts.push({id:body.id, nonce:body.request_nonce});
+              if (window.loseFirstReply && attempts.length===1) return {error:new Error('Respuesta perdida')};
+              if (window.deferSubmit) await new Promise(resolve=>window.finishSubmit=resolve);
+              return {data:{ok:true, tracking_token:'seguimiento-ficticio', id:body.id,
+                duplicate:attempts.slice(0,-1).some(a=>a.id===body.id && a.nonce===body.request_nonce)}};
+            }
             if (name === 'leax-connect-portal') return {data:{consulta:{estado:'consulta_recibida'}}};
             if (name === 'leax-client-portal-activate' && body.action==='verify_activation' && body.otp!=='123456')
               return {data:{error:'Código no válido'}};
@@ -115,30 +122,97 @@ async function open(t, width, route) {
   return page;
 }
 
+const story = 'Solicitud completamente ficticia para la prueba.';
+async function fillConnect(p) {
+  await p.fill('#cn-nombre','Pilar Ficticia');
+  await p.selectOption('#cn-provincia',{label:'Santiago'});
+  await p.click('#case-type-grid [data-type=Civil]');
+  await p.fill('#cn-desc',story);
+  await p.fill('#cn-tel','809-555-0101');
+}
+
+async function inspectStorage(p, ref, remember) {
+  const [disk,tab] = await p.evaluate(() => [JSON.stringify(localStorage),JSON.stringify(sessionStorage)]);
+  for (const [store,expected] of [[disk,remember],[tab,false]]) {
+    assert.doesNotMatch(store, /Pilar|Ficticia|Santiago|Civil|Solicitud completamente|809[ -]?555[ -]?0101/i);
+    assert.equal(store.includes(ref),expected);
+    assert.doesNotMatch(store, /[a-f0-9]{64}/i, 'El nonce del reintento no debe persistir');
+    assert.equal(store.includes('seguimiento-ficticio'),expected);
+  }
+}
+
+async function submittedRef(p) {
+  await p.waitForSelector('#connect-success.visible');
+  const ref = (await p.textContent('#suc-ref')).trim();
+  assert.match(ref,/^LX-[A-Z0-9]{6,20}$/);
+  assert.equal(await p.isChecked('#cn-consent'),false);
+  assert.equal(await p.isChecked('#cn-remember'),false);
+  return ref;
+}
+
 for (const width of [1280,390]) {
-  test('Connect ' + width + ' · envío público, seguimiento y acceso profesional', async t => {
+  test('Connect ' + width + ' · consentimiento, validación de contacto y envío sin persistencia', async t => {
     const p = await open(t,width,'/connect');
     await p.waitForSelector('#cn-nombre');
     assert.equal(await p.isVisible('#ctab-inbox'),false);
     assert.equal(await p.isVisible('#auth-screen'),false);
-    await p.click('#btn-connect-submit');
+    assert.equal(await p.isChecked('#cn-consent'),false);
+    assert.equal(await p.isChecked('#cn-remember'),false);
+    const submits = await p.locator('#connect-form-wrap button').evaluateAll(buttons =>
+      buttons.filter(el => el.type==='submit').map(el=>el.id));
+    assert.deepEqual(submits,['btn-connect-submit'], 'Solo Enviar debe poder remitir el formulario');
+    await fillConnect(p);
+    const send = p.locator('#btn-connect-submit');
+    await send.click();
     assert.equal(await p.evaluate(() => calls.length),0);
-    await p.fill('#cn-nombre','Pilar Ficticia');
-    await p.click('#case-type-grid [data-type=Civil]');
-    await p.fill('#cn-desc','Solicitud completamente ficticia para la prueba.');
+    await p.check('#cn-consent');
+    await p.fill('#cn-tel','123');
+    await send.click();
+    assert.equal(await p.evaluate(() => calls.length),0);
+    assert.equal(await p.inputValue('#cn-desc'),story);
     await p.fill('#cn-tel','809-555-0101');
-    await p.click('#btn-connect-submit');
-    await p.waitForSelector('#connect-success.visible');
-    const ref = await p.textContent('#suc-ref');
-    assert.ok(ref.trim());
+    await p.evaluate(() => window.deferSubmit=true);
+    await send.click();
+    await p.waitForFunction(() => typeof window.finishSubmit==='function');
+    assert.ok(await send.isDisabled());
+    await send.evaluate(button => button.click());
+    await p.evaluate(() => window.finishSubmit());
+    const ref = await submittedRef(p);
     assert.deepEqual(await p.evaluate(() => calls.filter(c => c[0]==='leax-connect-submit')), [['leax-connect-submit',ref]]);
+    await p.click('#ctab-list');
+    assert.ok((await p.innerText('#consultations-list')).includes(ref));
+    await inspectStorage(p, ref, false);
+    await p.reload();
+    await p.click('#ctab-list');
+    assert.ok(!(await p.innerText('#consultations-list')).includes(ref));
+    assert.equal(await p.evaluate(() => calls.length),0);
+    await p.click('#connect-public-login');
+    await p.waitForURL(origin + '/app');
+    await p.waitForSelector('#l-email');
+  });
+
+  test('Connect ' + width + ' · seguimiento opcional mínimo y olvido del dispositivo', async t => {
+    const p = await open(t,width,'/connect');
+    await fillConnect(p);
+    await p.check('#cn-consent');
+    await p.check('#cn-remember');
+    await p.click('#btn-connect-submit');
+    const ref = await submittedRef(p);
+    await inspectStorage(p, ref, true);
     await p.reload();
     await p.click('#ctab-list');
     assert.ok((await p.innerText('#consultations-list')).includes(ref));
     assert.equal(await p.evaluate(() => calls.some(c => ['query','login'].includes(c[0]))),false);
-    await p.click('#connect-public-login');
-    await p.waitForURL(origin + '/app');
-    await p.waitForSelector('#l-email');
+    await inspectStorage(p, ref, true);
+    p.once('dialog',dialog=>dialog.accept());
+    await p.click('#cn-forget-all');
+    await inspectStorage(p, ref, false);
+    assert.ok(!(await p.innerText('#consultations-list')).includes(ref));
+    assert.ok(await p.evaluate(() => !!localStorage.getItem('nexlex_onboarding_v1_profesional-prueba')));
+    await p.reload();
+    await p.click('#ctab-list');
+    assert.equal(await p.evaluate(() => calls.length),0);
+    assert.ok(!(await p.innerText('#consultations-list')).includes(ref));
   });
 
   test('Oficina ' + width + ' · recuperación, validación de perfil, acceso y salida', async t => {
@@ -300,4 +374,139 @@ test('Calendario · acceso por teclado, ausencia de hora y limpieza del reloj',a
   assert.equal(await p.innerText('[data-reloj-aud]'),'Hora pendiente');
   await p.locator('#modal-ver-aud').getByText('Cerrar').click();
   assert.equal(await p.evaluate(()=>relojAudiencias===null),true);
+});
+
+test('Connect · tras perder la respuesta, el reintento conserva borrador, referencia y nonce',async t=>{
+  const p = await open(t,390,'/connect');
+  await fillConnect(p);
+  await p.check('#cn-consent');
+  await p.evaluate(() => window.loseFirstReply=true);
+  await p.click('#btn-connect-submit');
+  await p.waitForSelector('#cn-error');
+  assert.equal(await p.isVisible('#connect-success'),false);
+  assert.ok(await p.isEnabled('#btn-connect-submit'));
+  assert.equal(await p.inputValue('#cn-desc'),story);
+  assert.equal(await p.inputValue('#cn-tel'),'809-555-0101');
+  const first = await p.evaluate(() => submissions[0]);
+  assert.match(first.nonce,/^[a-f0-9]{64}$/);
+  await inspectStorage(p,first.id,false);
+  await p.click('#btn-connect-submit');
+  assert.equal(await submittedRef(p),first.id);
+  assert.deepEqual(await p.evaluate(() => submissions),[first,first]);
+  await p.click('#ctab-list');
+  assert.equal((await p.innerText('#consultations-list')).split(first.id).length,2);
+});
+
+test('Connect · retira el seguimiento local después de 30 días', async t=>{
+  const p = await open(t,390,'/connect');
+  await p.clock.setFixedTime(new Date('2026-10-01T12:00:00Z'));
+  await fillConnect(p);
+  await p.check('#cn-consent');
+  await p.check('#cn-remember');
+  await p.click('#btn-connect-submit');
+  const ref = await submittedRef(p);
+  await inspectStorage(p,ref,true);
+  await p.clock.setFixedTime(new Date('2026-11-01T12:00:00Z'));
+  await p.reload();
+  await p.click('#ctab-list');
+  assert.ok(!(await p.innerText('#consultations-list')).includes(ref));
+  assert.equal(await p.evaluate(() => calls.length),0);
+  await inspectStorage(p,ref,false);
+});
+
+test('Connect · el resumen no solicita el hilo, una respuesta perdida conserva el identificador y Escape cierra el seguimiento', async t=>{
+  const p=await open(t,390,'/connect');
+  await fillConnect(p);
+  await p.check('#cn-consent');
+  await p.click('#btn-connect-submit');
+  const ref=await submittedRef(p);
+  await p.evaluate(ref=>{
+    window.trackingCalls=[];
+    const mensajes=[{autor_tipo:'abogado',mensaje:'Mensaje de prueba <b>texto</b>'}];
+    _supa.functions.invoke=async(name,{body})=>{
+      if (name!=='leax-connect-portal' || body.consulta_id!==ref || body.token!=='seguimiento-ficticio') return {error:{context:{status:403}}};
+      trackingCalls.push({action:body.action,nonce:body.request_nonce});
+      const consulta={id:ref,estado:'en_analisis'};
+      if(body.action==='summary') return {data:{ok:true,consulta}};
+      if(body.action==='message' && trackingCalls.filter(c=>c.action==='message').length===1) {
+        mensajes.push({autor_tipo:'cliente',mensaje:body.mensaje});
+        return {error:new Error('respuesta perdida')};
+      }
+      return {data:{ok:true,consulta,mensajes}};
+    };
+  },ref);
+  await p.click('#ctab-list');
+  await p.waitForFunction(()=>trackingCalls.length===1);
+  assert.deepEqual(await p.evaluate(()=>trackingCalls.map(x=>x.action)),['summary']);
+  await p.fill('#track-code','LX-DISTINTA');
+  await p.press('#track-code','Enter');
+  assert.equal(await p.evaluate(()=>trackingCalls.length),1);
+  await p.click('#consultations-list .btn-accent');
+  await p.waitForSelector('#pt-thread .conv-msg');
+  assert.equal(await p.locator('#pt-thread b').count(),0);
+  assert.match(await p.innerText('#pt-thread'),/<b>texto<\/b>/);
+  await p.fill('#pt-input','Respuesta ficticia');
+  await p.click('#pt-send');
+  assert.equal(await p.inputValue('#pt-input'),'Respuesta ficticia');
+  await p.click('#pt-send');
+  await p.waitForSelector('#pt-thread .cliente');
+  const nonces=await p.evaluate(()=>trackingCalls.filter(x=>x.action==='message').map(x=>x.nonce));
+  assert.equal(nonces.length,2);
+  assert.ok(nonces[0] && nonces[0]===nonces[1]);
+  assert.equal(await p.inputValue('#pt-input'),'');
+  await p.press('#pt-input','Escape');
+  assert.equal(await p.locator('#public-track-modal').count(),0);
+  await inspectStorage(p,ref,false);
+});
+
+test('Connect · bandeja privada, horario, adjuntos de la consulta y firma temporal',async t=>{
+  const p=await open(t,1280,'/app');
+  await p.fill('#l-email','profesional@example.test');
+  await p.fill('#l-pass','clave-ficticia');
+  await p.press('#l-pass','Enter');
+  await p.waitForSelector('#page-inicio.active');
+  await p.evaluate(()=>{
+    const empresa_id=getEmpresaUuid(), id='LX-PRUEBA';
+    const ruta=empresa_id+'/connect/'+id+'/prueba.pdf';
+    const valido={modulo:'connect',empresa_id,consulta_id:id,storage_path:ruta,nombre_original:'Adjunto ficticio.pdf',mime_type:'application/pdf'};
+    const rows={
+      consultas:[{id,empresa_id,estado:'consulta_recibida',nombre:'Pilar Ficticia',tipo:'Civil',observaciones:'Horario de contacto: Mañana (8am – 12pm)'},
+        {id:'LX-OTRAPRUEBA',empresa_id,estado:'cerrado',nombre:'Cerrada'}],
+      consulta_mensajes:[],
+      documentos:[valido,{...valido,consulta_id:'LX-OTRA'},{...valido,empresa_id:'B'},{...valido,storage_path:empresa_id+'/connect/LX-OTRA/otra.pdf'}]
+    };
+    _supa.from=tabla=>({data:rows[tabla] || [],select(){return this;},eq(){return this;},order(){return this;},limit(){return this;}});
+    window.firmas=[];
+    _supa.storage={from:bucket=>({createSignedUrl(path,seconds){
+      firmas.push([bucket,path,seconds]);
+      return {data:{signedUrl:_SUPA_URL+'/storage/v1/object/sign/'+bucket+'/'+path+'?token=simulado'}};
+    }})};
+    goPage('inbox');
+  });
+  const list=p.locator('#inbox-page-list');
+  await list.getByText(/Pilar Ficticia/).waitFor();
+  await p.click('#inbox-page-pending');
+  assert.equal(await list.locator('article').count(),1);
+  assert.match(await list.innerText(),/Mañana/);
+  await list.getByRole('button',{name:'Conversación'}).click();
+  await p.click('#conv-docs summary');
+  await p.waitForSelector('#conv-docs-list button');
+  assert.equal(await p.locator('#conv-docs-list button').count(),1);
+  assert.equal(await p.evaluate(()=>firmas.length),0);
+  await p.click('#conv-docs-list button');
+  await p.waitForSelector('#leax-doc-viewer');
+  assert.equal(await p.textContent('#leax-doc-title'),'Adjunto ficticio.pdf');
+  assert.deepEqual(await p.evaluate(()=>firmas),[['leax-documentos','00000000-0000-4000-8000-00000000000a/connect/LX-PRUEBA/prueba.pdf',60]]);
+});
+
+test('Connect · al retirar el archivo no se envía el formulario, incluso con todos los datos completos',async t=>{
+  const p=await open(t,320,'/connect');
+  await fillConnect(p);
+  await p.check('#cn-consent');
+  await p.click('.cn-attachment summary');
+  await p.setInputFiles('#cn-file',{name:'ejemplo.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.7 prueba')});
+  await p.click('#cn-remove');
+  assert.equal(await p.evaluate(()=>calls.length),0);
+  assert.equal(await p.inputValue('#cn-desc'),story);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 });

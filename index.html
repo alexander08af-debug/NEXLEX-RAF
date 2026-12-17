@@ -11,7 +11,7 @@
 <!-- Open Graph / redes sociales -->
 <meta property="og:type"        content="website">
 <meta property="og:title"       content="LEAX | SJT — Software Jurídico & LegalTech">
-<meta property="og:description" content="Sistema de Gestión Jurídica profesional. Jurisprudencia, audiencias y consulta legal.">
+<meta property="og:description" content="Solicita orientación jurídica en República Dominicana y da seguimiento a tu consulta con LEAX Connect.">
 <meta property="og:locale"      content="es_DO">
 
 <!-- Preconexiones para CDNs -->
@@ -19,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+        integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 
 <!-- Fuentes con display=swap para no bloquear render -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -280,8 +281,7 @@ body.connect-public-mode #sa-bar,
 body.connect-public-mode .app-footer,
 body.connect-public-mode .page:not(#page-connect),
 body.connect-public-mode #ctab-inbox,
-body.connect-public-mode #connect-inbox-view,
-body.connect-public-mode .connect-hero-stats { display:none !important; }
+body.connect-public-mode #connect-inbox-view { display:none !important; }
 body.connect-public-mode #page-connect { display:flex !important; }
 .public-login-btn { position:fixed; top:14px; right:14px; z-index:2000; background:rgba(13,18,32,.86); color:var(--fg2); border:1px solid var(--border-hi); border-radius:999px; padding:7px 12px; font:600 11px Inter,system-ui,sans-serif; cursor:pointer; backdrop-filter:blur(10px); }
 .public-login-btn:hover { color:var(--fg); border-color:var(--brand); }
@@ -1345,162 +1345,140 @@ body.connect-public-mode #page-connect { display:flex !important; }
 .footer-brand span { color: var(--brand); }
 
 /* ══════════════════════════════════════════
-   LEAX | SJT CONNECT — Marketplace Legal
+   LEAX | SJT CONNECT — Orientación jurídica
 ══════════════════════════════════════════ */
 
-/* Hero banner */
-.connect-hero {
-  background:
-    radial-gradient(ellipse 70% 80% at 10% 50%, rgba(79,124,255,.12) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 60% at 90% 20%, rgba(52,211,153,.08) 0%, transparent 55%),
-    var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 40px 32px 36px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
-  flex-wrap: wrap;
-  flex-shrink: 0;
+#page-connect, #public-track-modal {
+  --fg2: #bec9e1;
+  --fg3: #a3afcb;
+  --brand: #9db8ff;
+  --brand-line: #516896;
+  --card: #151a2a;
+  --card-hover: #101626;
+  --border-hi: #394664;
+  --red: #ff9b9b;
 }
-
-.connect-hero-text { max-width: 560px; }
-
-.connect-hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: rgba(79,124,255,.12);
-  border: 1px solid var(--brand-line);
-  color: var(--brand);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 20px;
-  margin-bottom: 16px;
+#page-connect {
+  background: radial-gradient(ellipse 75% 52% at 9% 9%,#182445 0%,transparent 77%),var(--bg);
+  line-height:1.55;
 }
-
-.connect-hero-tag::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brand);
-  display: inline-block;
-  animation: pulse-dot 2s infinite;
+#page-connect :focus-visible, #public-track-modal :focus-visible {outline:2px solid #b3ccff;outline-offset:3px}
+#page-connect [hidden], body.connect-public-mode .cn-office,
+body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-list) {display:none !important}
+.cn-header, .connect-body {width:min(100% - 64px,1100px);margin-inline:auto}
+.cn-header {display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff1f}
+.cn-wordmark {display:flex;align-items:center;gap:13px;line-height:1;font-size:19px;letter-spacing:-.025em;color:var(--brand)}
+.cn-wordmark b {color:var(--fg);font:700 23px Georgia,serif;letter-spacing:.08em;border-right:1px solid #667498;padding-right:13px}
+#connect-public-login {position:static;background:none;border:0;color:var(--fg2);font-weight:500;font-family:inherit;font-size:13px;padding:10px 0 10px 10px;z-index:auto}
+#connect-public-login:hover {color:white;text-decoration:underline}
+.connect-body {display:grid;grid-template-columns:minmax(0, .61fr) minmax(0,1fr);gap:clamp(30px,6vw,92px);padding:38px 0 70px}
+.connect-sidebar {min-width:0;padding-top:30px}
+.cn-locale {font-size:11px;letter-spacing:.15em;font-weight:700;color:#e2c9aa;text-transform:uppercase;display:flex;align-items:center;gap:11px}
+.cn-locale::before {content:"";width:29px;height:1px;background:currentColor}
+.cn-intro h1 {font:400 clamp(36px,4.1vw,59px)/1.06 'DM Serif Display',Georgia,serif;letter-spacing:-.035em;margin:21px 0}
+.cn-intro em {color:#a4bcff}
+.cn-intro p {font-size:16px;color:var(--fg2);line-height:1.7;max-width:39ch}
+.cn-art {display:block;width:100%;max-width:375px;margin:32px auto;pointer-events:none}
+.cn-info {border-top:1px solid #ffffff26;padding-top:22px}
+.cn-info h2 {font-size:16px}
+.cn-info p {font-size:14px;color:var(--fg2);margin:8px 0 14px;line-height:1.6}
+.cn-info p+p {color:var(--fg3);font-size:13px}
+.cn-office {margin-top:22px}
+.cn-search {display:flex;gap:10px;margin:14px 0}
+.cn-search .connect-input {min-width:0}
+.connect-main {min-width:0}
+#page-connect .connect-tabs {margin-bottom:14px;padding:5px;border-radius:14px;border-color:var(--border-hi)}
+#page-connect .connect-tab {min-height:42px;padding:8px;font-size:14px}
+#page-connect :is(.connect-tab.active,.btn-accent,.connect-submit-btn), #pt-send {background:#365fd3;color:#fff}
+#page-connect :is(.btn-accent,.connect-submit-btn):hover {background:#294eb9}
+#page-connect .connect-submit-btn:disabled {opacity:.75;cursor:wait}
+#page-connect .connect-form-card {padding:clamp(20px,2.4vw,32px);border-radius:18px;max-width:none}
+#page-connect fieldset {border:0;min-width:0}
+#page-connect fieldset+fieldset {margin-top:24px;border-top:1px solid var(--border-hi)}
+#page-connect fieldset+fieldset legend {padding-top:24px;float:left;width:100%}
+#page-connect legend,#connect-list-view h2 {font-size:21px;letter-spacing:-.035em;font-weight:600;line-height:1.35}
+.cn-help {clear:both;font-size:14px;color:var(--fg2);padding-top:4px;margin-bottom:15px}
+#page-connect .case-type-grid {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+#page-connect .case-type-btn {font-size:13px;font-weight:500;padding:12px 3px;line-height:1.35;color:#d4ddf2;border-color:var(--border-hi)}
+.case-type-btn svg {display:block;stroke:var(--brand);fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;width:22px;height:22px;margin:0 auto 6px}
+#page-connect :is(.case-type-btn,.ct-toggle-btn):hover {border-color:var(--brand)}
+#page-connect :is(.case-type-btn.selected,.ct-toggle-btn.active) {background:#233968;color:white;border-color:#88abff;box-shadow:inset 0 0 0 1px #88abff}
+#page-connect :is(.case-type-btn.selected svg,.ct-toggle-btn.active)::before {content:'✓ ';color:#bfd6ff}
+.cn-field {display:block;color:var(--fg);font-size:14px;font-weight:600;margin:0 0 7px}
+#page-connect :is(.cn-field,.cn-attachment summary,.cn-option span) span {font-weight:400;color:var(--fg3)}
+#page-connect .connect-input {display:block;min-height:46px;font-size:15px;line-height:1.45}
+#page-connect .connect-textarea {min-height:108px}
+.cn-caption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-top:7px;color:var(--fg3);font-size:12px}
+#page-connect .ct-toggle-btn {padding:9px 13px;font-size:14px;min-height:42px;border:1px solid var(--border-hi);border-radius:9px;justify-content:center}
+#page-connect .g2 {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#anon-toggle {font-family:inherit;text-align:left;padding:10px 0;margin:6px 0 0;background:none;border:none}
+#anon-toggle .anon-toggle-text {font-size:13px}
+#anon-toggle.active .anon-checkbox {background:#325acc}
+.cn-attachment {border-block:1px solid var(--border-hi);margin-top:12px}
+.cn-attachment summary {cursor:pointer;padding:15px 0;font-size:14px;font-weight:600}
+.cn-attachment .file-drop-zone {margin-bottom:14px;overflow-wrap:anywhere}
+#cn-remove {margin-bottom:14px}
+.cn-choices {display:grid;gap:16px;margin-top:22px}
+.cn-option {display:flex;align-items:flex-start;gap:11px;color:var(--fg);font-size:14px;cursor:pointer}
+.cn-option input {width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:#456de2}
+.cn-option small {display:block;font-size:13px;color:var(--fg2);margin-top:3px}
+#cn-error:not(:empty) {color:var(--red);background:#451a243d;padding:12px;border:1px solid #b46776;border-radius:10px;margin-top:16px}
+#page-connect [aria-invalid=true] {outline:2px solid var(--red);outline-offset:1px}
+#page-connect .connect-success {padding:32px 12px}
+#page-connect :is(.success-sub,.success-ref strong) {font-size:15px}
+#page-connect .success-ref {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+#page-connect .success-icon-wrap {color:var(--green)}
+.cn-actions {display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+#page-connect .btn, #pt-send {min-height:40px}
+#no-consultations {text-align:center;color:var(--fg2);padding:24px 0 10px}
+#no-consultations p {margin-bottom:16px}
+#cn-forget-all {margin-top:20px}
+#consultations-list .consultation-card {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px;background:var(--card-hover);border-color:var(--border-hi)}
+#consultations-list .cn-detail {font-size:13px;color:var(--fg2);margin-top:3px}
+#cn-lookup:not(:empty) {margin-bottom:14px;color:var(--fg2)}
+#public-track-modal .modal {max-width:min(640px,96vw);max-height:92dvh;overflow:auto}
+#public-track-modal :is(.conv-msg,.track-result-card) {overflow-wrap:anywhere}
+#public-track-modal .conv-input-wrap {align-items:center}
+#pt-input {min-width:0;font-size:16px}
+@media (max-width:980px){
+  .connect-body,.cn-header {width:min(100% - 36px,680px)}
+  .connect-body {display:flex;flex-direction:column;gap:22px;padding-top:24px}
+  .connect-sidebar {display:contents}
+  .cn-intro {padding:0 4px}
+  .cn-intro h1 {font-size:39px;margin:12px 0}
+  .cn-intro h1 br {display:none}
+  .cn-intro h1 em::before {content:" "}
+  .cn-intro p {max-width:60ch;font-size:15px;line-height:1.55}
+  .cn-art {display:none}
+  .cn-info,.cn-office {order:1}
+  #page-connect .connect-input {font-size:16px}
 }
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: .5; transform: scale(.7); }
+@media (max-width:570px) {
+  .cn-header {padding:12px 0}
+  .cn-wordmark {font-size:16px;gap:9px}
+  .cn-wordmark b {font-size:18px;padding-right:9px}
+  #connect-public-login {font-size:12px}
+  .cn-intro h1 {font-size:clamp(31px,8vw,38px)}
+  .cn-intro h1 br {display:block}
+  .cn-intro h1 em::before {content:none}
+  .cn-intro p {font-size:14px}
+  #page-connect .connect-form-card {padding:18px 14px}
+  #page-connect .g2 {grid-template-columns:minmax(0,1fr)}
+  #page-connect .case-type-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-connect .case-type-btn {display:flex;align-items:center;gap:8px;font-size:13px;padding:12px 8px}
+  .case-type-btn svg {width:18px;height:18px;margin:0 0 0 2px}
+  #page-connect .ct-toggle-btn {font-size:13px;padding:8px 5px;flex:1}
+  #page-connect .connect-tab {font-size:13px}
+  #page-connect legend {font-size:19px}
+  #pt-thread {height:28dvh}
 }
-
-.connect-hero h1 {
-  font-family: 'DM Serif Display', Georgia, serif;
-  font-size: 28px;
-  font-weight: 400;
-  color: var(--fg);
-  line-height: 1.25;
-  margin-bottom: 12px;
-  letter-spacing: -.3px;
+@media (max-width:365px) {
+  .connect-body,.cn-header {width:calc(100% - 20px)}
+  #page-connect .case-type-btn {font-size:12px;gap:5px}
+  #page-connect .ct-toggle-btn {font-size:12px}
 }
-
-.connect-hero h1 span { color: var(--brand); }
-
-.connect-hero p {
-  font-size: 13.5px;
-  color: var(--fg2);
-  line-height: 1.7;
-  max-width: 480px;
-}
-
-/* Trust pills */
-.connect-trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.trust-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--card);
-  border: 1px solid var(--border-hi);
-  border-radius: 20px;
-  padding: 5px 13px;
-  font-size: 11px;
-  color: var(--fg2);
-  font-weight: 500;
-}
-
-.trust-pill .tp-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-  flex-shrink: 0;
-}
-
-/* Stats strip in hero */
-.connect-hero-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 180px;
-}
-
-.chs-card {
-  background: var(--card);
-  border: 1px solid var(--border-hi);
-  border-radius: var(--radius-lg);
-  padding: 16px 20px;
-  text-align: center;
-  min-width: 150px;
-}
-
-.chs-num {
-  font-family: 'DM Serif Display', serif;
-  font-size: 26px;
-  color: var(--brand);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-
-.chs-lbl {
-  font-size: 10.5px;
-  color: var(--fg3);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
-
-/* Main layout */
-.connect-body {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-  min-height: 0;
-}
-
-.connect-sidebar {
-  width: 300px;
-  flex-shrink: 0;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  padding: 24px 20px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.connect-main {
-  flex: 1;
-  overflow-y: auto;
-  padding: 28px 32px;
+@media (prefers-reduced-motion:reduce){
+  #page-connect *,#page-connect *::after {animation:none;transition:none}
 }
 
 /* Sidebar info cards */
@@ -1989,18 +1967,6 @@ body.connect-public-mode #page-connect { display:flex !important; }
   box-shadow: 0 2px 10px rgba(79,124,255,.3);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .connect-hero    { padding: 24px 20px; flex-direction: column; }
-  .connect-hero h1 { font-size: 22px; }
-  .connect-body    { flex-direction: column; overflow: auto; }
-  .connect-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); padding: 20px; }
-  .connect-main    { padding: 20px; }
-  .connect-form-card { padding: 20px; }
-  .case-type-grid  { grid-template-columns: repeat(4, 1fr); }
-  .connect-hero-stats { flex-direction: row; flex-wrap: wrap; min-width: 0; }
-}
-
 /* ── Inbox cards ── */
 .inbox-card {
   background: var(--card);
@@ -2050,6 +2016,39 @@ body.connect-public-mode #page-connect { display:flex !important; }
 .crm-date-grid { display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px;font-size:10.5px;color:var(--fg3); }
 .crm-date-grid span { background:var(--card-hover);border:1px solid var(--border);border-radius:999px;padding:3px 8px; }
 
+
+/* Bandeja privada de Connect */
+#inbox-page-body { flex:1; padding:18px clamp(12px,3vw,34px); overflow:auto; }
+#inbox-page-list, #inbox-page-status { max-width:1120px; margin-inline:auto; }
+#connect-inbox-view { min-width:0; }
+.inbox-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.inbox-tools .btn, .inbox-tools .crm-select, .inbox-actions .btn, .inbox-actions .crm-select { min-height:34px; max-width:100%; }
+.inbox-tools [aria-pressed=true] { background:var(--brand-glow); color:var(--fg); border-color:var(--brand); }
+.inbox-tools .inbox-count { margin-left:5px; color:var(--green); font-variant-numeric:tabular-nums; }
+.inbox-status { color:var(--fg2); font-size:12px; line-height:1.5; margin-bottom:12px; }
+.inbox-status[data-alert=true] { color:var(--amber); }
+.inbox-card, #conv-thread, #conv-caso-info, #conv-ref { overflow-wrap:anywhere; }
+.inbox-card .inbox-title { font-size:14px; line-height:1.5; }
+.inbox-card .inbox-desc { white-space:pre-line; }
+.inbox-card .inbox-ref { margin-top:3px; line-height:1.5; }
+.inbox-card .inbox-ref, .inbox-card .inbox-meta { color:var(--fg2); font-size:11px; }
+.inbox-card .inbox-priority { color:var(--green); font-weight:700; }
+.inbox-card .inbox-contact { gap:8px 16px; }
+.inbox-contact a { color:var(--fg); text-underline-offset:3px; }
+.inbox-secondary { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; }
+.inbox-secondary summary { font-size:12px; color:var(--fg2); cursor:pointer; }
+.inbox-secondary .inbox-actions { align-items:center; }
+.inbox-secondary .crm-select { min-width:0; max-width:min(260px,100%); }
+.inbox-tools :focus-visible, .inbox-card :focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+@media (max-width:660px) {
+  #page-inbox .hbar { padding:12px; }
+  .inbox-card { padding:12px; }
+  .inbox-tools { width:100%; gap:6px; }
+  .inbox-tools .btn, .inbox-tools .crm-select, .inbox-actions .btn, .inbox-actions .crm-select { min-height:42px; flex:1 1 auto; }
+  .inbox-contact a { padding:6px 0; }
+  .inbox-secondary summary { padding:5px 0; }
+  #modal-conversacion .modal-footer { flex-wrap:wrap; }
+}
 
 /* Autocomplete */
 .cliente-sug-item {
@@ -2969,289 +2968,245 @@ body.connect-public-mode #page-connect { display:flex !important; }
   <!-- ── LEAX | SJT CONNECT ── -->
   <div class="page" id="page-connect">
 
-    <!-- Hero -->
-    <div class="connect-hero">
-      <div class="connect-hero-text">
-        <div class="connect-hero-tag">LEAX | SJT Connect · Marketplace Legal Dominicano</div>
-        <h1>Publica tu caso.<br><span>Un abogado real te responderá.</span></h1>
-        <p>Describe tu situación legal en minutos y conecta con abogados especializados en toda la República Dominicana. Rápido, confidencial y sin compromiso inicial.</p>
-        <div class="connect-trust">
-          <div class="trust-pill"><div class="tp-dot"></div> Atención humana, no un bot</div>
-          <div class="trust-pill"><div class="tp-dot"></div> 100% confidencial</div>
-          <div class="trust-pill"><div class="tp-dot"></div> Cobertura nacional RD</div>
-          <div class="trust-pill"><div class="tp-dot"></div> Seguimiento en línea</div>
-        </div>
-        <div style="margin-top:18px;padding:14px 16px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:var(--radius-lg);display:flex;align-items:center;gap:12px">
-          <div style="font-size:22px">⚖️</div>
-          <div>
-            <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:2px">¿Ya enviaste una consulta?</div>
-            <div style="font-size:11.5px;color:var(--fg2)">
-              Consulta el estado desde el navegador donde enviaste tu solicitud.
-              <button onclick="switchConnectTab('list')" style="background:none;border:none;color:var(--brand);cursor:pointer;font-size:11.5px;font-weight:600;padding:0;font-family:inherit;text-decoration:underline">Ver mis consultas →</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="connect-hero-stats">
-        <div class="chs-card">
-          <div class="chs-num" id="chs-total">0</div>
-          <div class="chs-lbl">En este navegador</div>
-        </div>
-        <div class="chs-card">
-          <div class="chs-num">32</div>
-          <div class="chs-lbl">Provincias cubiertas</div>
-        </div>
-        <div class="chs-card">
-          <div class="chs-num" style="color:var(--green)">10 MB</div>
-          <div class="chs-lbl">Por adjunto</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Body -->
+    <header class="cn-header">
+      <div class="cn-wordmark"><b>LEAX</b><span>Connect</span></div>
+      <button id="connect-public-login" class="public-login-btn" type="button" onclick="showInternalLogin()">Acceso profesional</button>
+    </header>
     <div class="connect-body">
-
-      <!-- Sidebar -->
-      <div class="connect-sidebar">
-
-        <!-- Cómo funciona -->
-        <div class="cs-info-card">
-          <div class="cs-info-title">Cómo funciona</div>
-          <div class="cs-step">
-            <div class="cs-step-num">1</div>
-            <div class="cs-step-text"><strong>Publica tu caso</strong> — Describe tu situación legal con el mayor detalle posible. Tienes la opción de hacerlo de forma anónima.</div>
-          </div>
-          <div class="cs-step">
-            <div class="cs-step-num">2</div>
-            <div class="cs-step-text"><strong>Un abogado real lo revisa</strong> — No es una IA. Un profesional especializado en el área de tu caso evaluará tu situación.</div>
-          </div>
-          <div class="cs-step">
-            <div class="cs-step-num">3</div>
-            <div class="cs-step-text"><strong>Te contactamos directamente</strong> — Por WhatsApp, teléfono o correo, según prefieras.</div>
-          </div>
-          <div class="cs-step">
-            <div class="cs-step-num">4</div>
-            <div class="cs-step-text"><strong>Tú decides si contratas</strong> — Recibes orientación profesional y decides libremente si continúas con representación legal.</div>
-          </div>
+      <aside class="connect-sidebar">
+        <div class="cn-intro">
+          <div class="cn-locale">República Dominicana</div>
+          <h1>Tu consulta legal,<br><em>en privado.</em></h1>
+          <p>Cuéntanos qué ocurrió. Un abogado de la oficina revisará tu solicitud y podrá contactarte por el medio que elijas.</p>
         </div>
-
-        <!-- Buscar consulta por código -->
-        <div class="cs-info-card">
-          <div class="cs-info-title">📋 Seguimiento de tu caso</div>
-          <div style="font-size:11.5px;color:var(--fg2);margin-bottom:10px;line-height:1.5">Ingresa tu código en el navegador donde hiciste la consulta.</div>
-          <div style="display:flex;gap:6px">
-            <input id="track-code" placeholder="Ej: NX-ABC123"
-              style="flex:1;background:var(--card-hover);border:1px solid var(--border-hi);border-radius:var(--radius);padding:8px 10px;color:var(--fg);font-size:12px;font-family:inherit;outline:none"
-              onkeydown="if(event.key==='Enter') buscarConsultaPorCodigo()">
-            <button class="btn btn-accent btn-sm" onclick="buscarConsultaPorCodigo()">Buscar</button>
-          </div>
-          <div id="track-result" style="margin-top:10px"></div>
+        <svg class="cn-art" viewBox="0 0 380 200" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <defs>
+            <linearGradient id="cn-sky" x2="0" y2="1"><stop stop-color="#99b1ff" stop-opacity=".32"/><stop offset="1" stop-color="#497cff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="cn-stone"><stop stop-color="#6885cd"/><stop offset=".42" stop-color="#293e6e"/><stop offset="1" stop-color="#1b2743"/></linearGradient>
+            <g id="cn-column" stroke="#7a9df1">
+              <path d="M3 0h20l-2 6H5zM6 6h14l2 69H4zM3 75h20v5H3z" fill="url(#cn-stone)"/>
+              <path d="M10 10 9 70M15 10v60" opacity=".6"/>
+            </g>
+          </defs>
+          <circle cx="188" cy="102" r="96" fill="url(#cn-sky)"/>
+          <g stroke="#4d70bc" opacity=".55">
+            <path d="M0 173h380M25 180h329M2 120h50v48m-36 0v-39h24v39m288-40h36v40m-26 0v-30h16v30M16 105h48m228-17h76M22 96h26m274-16h20"/>
+            <path d="M46 112h22v55m238 0v-48h28"/>
+            <circle cx="188" cy="102" r="95" stroke-dasharray="2 5"/>
+          </g>
+          <g stroke="#9ebaff">
+            <path d="M58 73 188 19 318 73v5H58z" fill="#16254a"/>
+            <path d="M76 69 188 25 300 69zM65 78h246v8H65z"/>
+            <path d="M89 86h198v80H89Z" fill="#101a30" stroke="none"/>
+            <use href="#cn-column" x="70" y="86"/><use href="#cn-column" x="112" y="86"/><use href="#cn-column" x="154" y="86"/>
+            <use href="#cn-column" x="196" y="86"/><use href="#cn-column" x="238" y="86"/><use href="#cn-column" x="280" y="86"/>
+            <path d="M65 172v-6h246v6M54 178v-6h268v6M44 184v-6h288v6M32 184h312M94 191h188"/>
+          </g>
+          <g stroke="#f2d1a1" stroke-width="1.6"><path d="M188 36v24m-8 0h16m-26-18h36m-32 0-7 12h14l-7-12m28 0-7 12h14l-7-12M167 54q7 9 14 0m14 0q7 9 14 0"/></g>
+        </svg>
+        <div class="cn-info">
+          <h2>Después del envío</h2>
+          <p>Guarda tu referencia. En <strong>Mis consultas</strong> podrás ver el estado y enviar mensajes a la oficina.</p>
+          <p>Enviar una consulta no implica contratar servicios ni suspende plazos legales. Si tienes un vencimiento próximo, busca asistencia inmediata.</p>
         </div>
-
-        <!-- Garantías -->
-        <div class="cs-info-card">
-          <div class="cs-info-title">Tus garantías</div>
-          <div class="cs-guarantee"><div class="cs-g-icon">🔒</div> Información completamente confidencial</div>
-          <div class="cs-guarantee"><div class="cs-g-icon">👤</div> Atención humana, nunca automatizada</div>
-          <div class="cs-guarantee"><div class="cs-g-icon">🕵️</div> Opción de consulta anónima</div>
-          <div class="cs-guarantee"><div class="cs-g-icon">🗺️</div> Abogados en toda la República Dominicana</div>
-          <div class="cs-guarantee"><div class="cs-g-icon">⚖️</div> Abogados colegiados y verificados</div>
-          <div class="cs-guarantee"><div class="cs-g-icon">📞</div> Tú eliges el medio de contacto</div>
+        <div class="cs-info-card cn-office">
+          <div class="cs-info-title">Buscar en la oficina</div>
+          <div class="cn-search"><input id="office-track-code" aria-label="Referencia de la consulta interna" class="connect-input" placeholder="Referencia" maxlength="23" onkeydown="if(event.key==='Enter') buscarConsultaPorCodigo()">
+            <button class="btn btn-ghost" onclick="buscarConsultaPorCodigo()">Buscar</button></div>
+          <div id="track-result" role="status"></div>
+          <p class="cn-help">El enlace general recibe consultas en la oficina configurada para Connect. Cambiar de oficina en tu sesión conserva ese destino.</p>
+          <button type="button" class="btn btn-accent" onclick="copiarEnlaceConnect()">Copiar enlace público</button>
         </div>
-
-        <!-- Feed de actividad reciente -->
-        <div class="cs-info-card">
-          <div class="cs-info-title">Actividad en este navegador</div>
-          <div id="connect-feed"></div>
-        </div>
-
-      </div><!-- /sidebar -->
+      </aside>
 
       <!-- Main -->
       <div class="connect-main">
 
         <!-- Sub-tabs -->
         <div class="connect-tabs">
-          <button class="connect-tab active" id="ctab-form" onclick="switchConnectTab('form')">✍ Nueva consulta</button>
-          <button class="connect-tab" id="ctab-list" onclick="switchConnectTab('list')">📋 Mis consultas</button>
-          <button class="connect-tab" id="ctab-inbox" onclick="switchConnectTab('inbox')">📥 Bandeja <span id="inbox-badge" style="background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:4px;display:none">0</span></button>
+          <button class="connect-tab active" id="ctab-form" aria-pressed="true" onclick="switchConnectTab('form')">Nueva consulta</button>
+          <button class="connect-tab" id="ctab-list" aria-pressed="false" onclick="switchConnectTab('list')">Mis consultas</button>
+          <button class="connect-tab" id="ctab-inbox" onclick="switchConnectTab('inbox')">Bandeja <span id="inbox-badge" style="background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:4px;display:none">0</span></button>
         </div>
 
         <!-- FORMULARIO -->
         <div id="connect-form-view">
           <div class="connect-success" id="connect-success" role="status" tabindex="-1">
-            <div class="success-icon-wrap">✅</div>
-            <div class="success-title">¡Consulta enviada exitosamente!</div>
-            <p class="success-sub">Recibimos tu consulta de <strong id="suc-area"></strong>. Guarda este código de seguimiento.</p>
-            <div class="success-ref">Código de seguimiento: <strong id="suc-ref"></strong></div>
+            <div class="success-icon-wrap" aria-hidden="true">✓</div>
+            <h2 class="success-title">Consulta recibida</h2>
+            <p class="success-sub">La oficina recibió tu consulta de <strong id="suc-area"></strong>. Guarda esta referencia para identificarla.</p>
+            <div class="success-ref"><strong id="suc-ref"></strong>
+              <button class="btn btn-ghost" onclick="copiarReferenciaConnect()">Copiar</button>
+            </div>
             <p class="success-sub" id="suc-notice"></p>
-            <button class="btn btn-accent" onclick="resetConnectForm()" style="margin-right:8px">＋ Nueva consulta</button>
-            <button class="btn btn-ghost" onclick="switchConnectTab('list')">Ver mis consultas</button>
+            <div class="cn-actions">
+              <button class="btn btn-accent cn-public" onclick="switchConnectTab('list')">Ver mis consultas</button>
+              <button class="btn btn-ghost" onclick="resetConnectForm()">Nueva consulta</button>
+            </div>
           </div>
 
-          <div class="connect-form-card" id="connect-form-wrap">
-            <div class="connect-form-title">Nueva consulta legal</div>
-            <p class="connect-form-sub">Selecciona el tipo de caso, describe tu situación e indica al menos un medio de contacto. El nombre es opcional.</p>
-
-            <!-- Anónima toggle -->
-            <div class="anon-toggle" id="anon-toggle" role="checkbox" tabindex="0" aria-checked="false" onclick="toggleAnon()" onkeydown="if(event.key===' ') {event.preventDefault();toggleAnon()}">
-              <div class="anon-checkbox" id="anon-chk"></div>
-              <div class="anon-toggle-text">
-                <strong>Consulta anónima</strong><br>
-                Omitiremos el nombre. El equipo verá los datos de contacto que indiques.
+          <form class="connect-form-card" id="connect-form-wrap" autocomplete="off" novalidate onsubmit="event.preventDefault();submitConsulta()">
+            <fieldset>
+              <legend>¿En qué necesitas ayuda?</legend>
+              <p class="cn-help" id="case-type-hint" aria-live="polite">Elige un área. Si tienes dudas, selecciona «Otro».</p>
+              <div class="case-type-grid" id="case-type-grid">
+              <button type="button" class="case-type-btn" data-type="Penal" aria-pressed="false" onclick="selectCaseType(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7 21h10M3 7h18M6 7l-4 8h8L6 7m12 0-4 8h8l-4-8M2 15q4 6 8 0m4 0q4 6 8 0"/></svg>Penal</button>
+              <button type="button" class="case-type-btn" data-type="Civil" aria-pressed="false" onclick="selectCaseType(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg>Civil</button>
+              <button type="button" class="case-type-btn" data-type="Laboral" aria-pressed="false" onclick="selectCaseType(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg>Laboral</button>
+              <button type="button" class="case-type-btn" data-type="Familia" aria-pressed="false" onclick="selectCaseType(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3zM12 18l-3.5-3.5c-2-3 1.5-5 3.5-2.5 2-2.5 5.5-.5 3.5 2.5Z"/></svg>Familia</button>
+              <button type="button" class="case-type-btn" data-type="Inmobiliario" aria-pressed="false" onclick="selectCaseType(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V4l9-2v19m0-14h5v14M9 7h1m-1 4h1m-1 4h1"/></svg>Inmobiliario</button>
+              <button type="button" class="case-type-btn" data-type="Tránsito" aria-pressed="false" onclick="selectCaseType(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16V11l3-6h12l3 6v5H3ZM4 10h16M6 13h2m8 0h2M5 16v3h2v-3m10 0v3h2v-3"/></svg>Tránsito</button>
+              <button type="button" class="case-type-btn" data-type="Empresarial" aria-pressed="false" onclick="selectCaseType(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5H3zm3 3v6m6-6v6m6-6v6M4 18h16M2 21h20"/></svg>Empresarial</button>
+              <button type="button" class="case-type-btn" data-type="Otro" aria-pressed="false" onclick="selectCaseType(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 10h.5m4.5 0h.5m4.5 0h.5"/></svg>Otro</button>
               </div>
-            </div>
-
-            <!-- Nombre -->
-            <div class="form-section-label">Datos personales</div>
-            <div class="g2" style="margin-bottom:14px">
-              <div>
-                <label for="cn-nombre" style="display:block;font-size:10.5px;color:var(--fg3);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em">Nombre completo</label>
-                <input type="text" class="connect-input" maxlength="180" id="cn-nombre" placeholder="Opcional si es anónima">
+              <label class="cn-field" for="cn-desc">Describe tu situación</label>
+              <textarea class="connect-input connect-textarea" required id="cn-desc" minlength="20" maxlength="1500" aria-describedby="cn-privacy cn-count" placeholder="¿Qué ocurrió y cuándo? ¿Qué necesitas resolver?" oninput="updateCharCount()"></textarea>
+              <div class="cn-caption">
+                <span id="cn-privacy">Evita incluir cédulas, contraseñas o datos bancarios.</span>
+                <span id="cn-count">Mín. 20 · <span id="cn-char-count">0</span>/1500</span>
               </div>
-              <div>
-                <label for="cn-provincia" style="display:block;font-size:10.5px;color:var(--fg3);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em">Provincia</label>
-                <select class="connect-input connect-select" id="cn-provincia">
-                  <option value="">— Seleccionar —</option>
-                  <option>Distrito Nacional</option><option>Santo Domingo</option><option>Santiago</option>
-                  <option>La Vega</option><option>San Cristóbal</option><option>Puerto Plata</option>
-                  <option>San Pedro de Macorís</option><option>La Romana</option><option>Duarte</option>
-                  <option>Espaillat</option><option>Peravia</option><option>Azua</option>
-                  <option>Barahona</option><option>Baoruco</option><option>Dajabón</option>
-                  <option>Elías Piña</option><option>El Seibo</option><option>Hato Mayor</option>
-                  <option>Hermanas Mirabal</option><option>Independencia</option><option>La Altagracia</option>
-                  <option>María Trinidad Sánchez</option><option>Monseñor Nouel</option><option>Monte Cristi</option>
-                  <option>Monte Plata</option><option>Ocoa</option><option>Pedernales</option>
-                  <option>Samaná</option><option>Sánchez Ramírez</option><option>San José de Ocoa</option>
-                  <option>San Juan</option><option>Valverde</option>
-                </select>
-              </div>
-            </div>
+            </fieldset>
 
-            <!-- Tipo de caso -->
-            <div class="form-section-label">Tipo de caso</div>
-            <div class="case-type-grid" id="case-type-grid">
-              <button class="case-type-btn" data-type="Penal"       onclick="selectCaseType(this)"><span class="ct-icon">⚖️</span><span class="ct-label">Penal</span></button>
-              <button class="case-type-btn" data-type="Civil"       onclick="selectCaseType(this)"><span class="ct-icon">📜</span><span class="ct-label">Civil</span></button>
-              <button class="case-type-btn" data-type="Laboral"     onclick="selectCaseType(this)"><span class="ct-icon">👷</span><span class="ct-label">Laboral</span></button>
-              <button class="case-type-btn" data-type="Familia"     onclick="selectCaseType(this)"><span class="ct-icon">👨‍👩‍👧</span><span class="ct-label">Familia</span></button>
-              <button class="case-type-btn" data-type="Inmobiliario" onclick="selectCaseType(this)"><span class="ct-icon">🏠</span><span class="ct-label">Inmobiliario</span></button>
-              <button class="case-type-btn" data-type="Tránsito"    onclick="selectCaseType(this)"><span class="ct-icon">🚗</span><span class="ct-label">Tránsito</span></button>
-              <button class="case-type-btn" data-type="Empresarial" onclick="selectCaseType(this)"><span class="ct-icon">🏢</span><span class="ct-label">Empresarial</span></button>
-              <button class="case-type-btn" data-type="Otro"        onclick="selectCaseType(this)"><span class="ct-icon">📋</span><span class="ct-label">Otro</span></button>
-            </div>
-            <div style="font-size:10.5px;color:var(--fg3);margin-bottom:6px;margin-top:4px" id="case-type-hint">Selecciona una categoría</div>
-
-            <!-- Descripción -->
-            <label class="form-section-label" for="cn-desc">Descripción del caso (mínimo 20 caracteres)</label>
-            <textarea class="connect-input connect-textarea" id="cn-desc" maxlength="1500"
-              placeholder="Describe tu situación con el mayor detalle posible. ¿Qué ocurrió? ¿Cuándo? ¿Hay documentos relevantes? Toda la información es confidencial."
-              oninput="updateCharCount()"></textarea>
-            <div class="char-counter"><span id="cn-char-count">0</span>/1500 caracteres</div>
-
-            <!-- Contacto -->
-            <div class="form-section-label">Medio de contacto preferido</div>
-            <div class="contact-toggle" id="contact-toggle">
-              <button class="ct-toggle-btn active" data-ct="tel"      onclick="toggleContact(this)">📞 Teléfono</button>
-              <button class="ct-toggle-btn"        data-ct="whatsapp" onclick="toggleContact(this)">💬 WhatsApp</button>
-              <button class="ct-toggle-btn"        data-ct="email"    onclick="toggleContact(this)">📧 Correo</button>
-            </div>
-
-            <div class="g2" style="margin-bottom:6px">
-              <div id="cn-tel-wrap">
-                <label for="cn-tel" style="display:block;font-size:10.5px;color:var(--fg3);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em">Teléfono</label>
-                <input type="tel" class="connect-input" maxlength="80" id="cn-tel" placeholder="809-000-0000">
+            <fieldset>
+              <legend>¿Cómo te contactamos?</legend>
+              <p class="cn-help">Indica al menos una vía de contacto.</p>
+              <div class="contact-toggle" id="contact-toggle">
+                <button type="button" class="ct-toggle-btn active" data-ct="tel" aria-pressed="true" onclick="toggleContact(this)">Teléfono</button>
+                <button type="button" class="ct-toggle-btn" data-ct="whatsapp" aria-pressed="false" onclick="toggleContact(this)">WhatsApp</button>
+                <button type="button" class="ct-toggle-btn" data-ct="email" aria-pressed="false" onclick="toggleContact(this)">Correo</button>
               </div>
-              <div id="cn-wa-wrap" style="display:none">
-                <label for="cn-wa" style="display:block;font-size:10.5px;color:var(--fg3);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em">WhatsApp</label>
-                <input type="tel" class="connect-input" maxlength="80" id="cn-wa" placeholder="829-000-0000">
-              </div>
-              <div id="cn-email-wrap" style="display:none">
-                <label for="cn-email" style="display:block;font-size:10.5px;color:var(--fg3);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em">Correo electrónico</label>
-                <input type="email" class="connect-input" maxlength="180" id="cn-email" placeholder="tu@correo.com">
-              </div>
-              <div>
-                <label for="cn-horario" style="display:block;font-size:10.5px;color:var(--fg3);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em">Horario de contacto</label>
-                <select class="connect-input connect-select" id="cn-horario">
+              <div class="g2">
+                <div id="cn-tel-wrap">
+                  <label class="cn-field" for="cn-tel">Teléfono</label>
+                  <input type="tel" class="connect-input" maxlength="80" id="cn-tel" placeholder="809 555 0101">
+                </div>
+                <div id="cn-wa-wrap" style="display:none">
+                  <label class="cn-field" for="cn-wa">WhatsApp</label>
+                  <input type="tel" class="connect-input" maxlength="80" id="cn-wa" placeholder="+1 809 555 0101">
+                </div>
+                <div id="cn-email-wrap" style="display:none">
+                  <label class="cn-field" for="cn-email">Correo electrónico</label>
+                  <input type="email" class="connect-input" maxlength="180" id="cn-email" placeholder="tu@correo.com">
+                </div>
+                <div>
+                  <label class="cn-field" for="cn-horario">Horario de contacto</label>
+                  <select class="connect-input connect-select" id="cn-horario">
                   <option>Cualquier hora</option>
                   <option>Mañana (8am – 12pm)</option>
                   <option>Tarde (12pm – 6pm)</option>
                   <option>Noche (6pm – 9pm)</option>
                 </select>
+                </div>
+                <div>
+                  <label class="cn-field" for="cn-nombre">Nombre <span>(opcional)</span></label>
+                  <input type="text" class="connect-input" maxlength="180" id="cn-nombre" placeholder="Tu nombre">
+                </div>
+                <div>
+                  <label class="cn-field" for="cn-provincia">Provincia <span>(opcional)</span></label>
+                  <select class="connect-input connect-select" id="cn-provincia">
+                    <option value="">Selecciona tu provincia</option>
+                    <option>Azua</option>
+                    <option>Baoruco</option>
+                    <option>Barahona</option>
+                    <option>Dajabón</option>
+                    <option>Distrito Nacional</option>
+                    <option>Duarte</option>
+                    <option>El Seibo</option>
+                    <option>Elías Piña</option>
+                    <option>Espaillat</option>
+                    <option>Hato Mayor</option>
+                    <option>Hermanas Mirabal</option>
+                    <option>Independencia</option>
+                    <option>La Altagracia</option>
+                    <option>La Romana</option>
+                    <option>La Vega</option>
+                    <option>María Trinidad Sánchez</option>
+                    <option>Monseñor Nouel</option>
+                    <option>Monte Cristi</option>
+                    <option>Monte Plata</option>
+                    <option>Pedernales</option>
+                    <option>Peravia</option>
+                    <option>Puerto Plata</option>
+                    <option>Samaná</option>
+                    <option>San Cristóbal</option>
+                    <option>San José de Ocoa</option>
+                    <option>San Juan</option>
+                    <option>San Pedro de Macorís</option>
+                    <option>Santiago</option>
+                    <option>Santiago Rodríguez</option>
+                    <option>Santo Domingo</option>
+                    <option>Sánchez Ramírez</option>
+                    <option>Valverde</option>
+                  </select>
+                </div>
               </div>
-            </div>
-
-            <!-- Adjunto -->
-            <div class="form-section-label">Documentos adjuntos</div>
+              <button class="anon-toggle" id="anon-toggle" type="button" role="checkbox" aria-checked="false" onclick="toggleAnon()">
+                <span class="anon-checkbox" id="anon-chk"></span>
+                <span class="anon-toggle-text">Omitir mi nombre. La oficina verá mis datos de contacto.</span>
+              </button>
+            </fieldset>
+            <details class="cn-attachment cn-public">
+              <summary>Adjuntar un documento <span>(opcional)</span></summary>
+              <p class="cn-help">Comparte solo lo necesario para esta primera consulta. Oculta los datos sensibles del archivo.</p>
             <div class="file-drop-zone" id="cn-dropzone" role="button" tabindex="0"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
                  onclick="document.getElementById('cn-file').click()"
                  ondragover="event.preventDefault();this.classList.add('dragging')"
                  ondragleave="this.classList.remove('dragging')"
                  ondrop="handleFileDrop(event)">
-              <div class="fdz-icon" id="fdz-icon">📎</div>
-              <div class="fdz-text" id="fdz-text">Haz clic o arrastra un documento aquí</div>
-              <div class="fdz-sub" id="fdz-sub">PDF, DOC, JPG, PNG · Máx. 10MB · Opcional</div>
+                <div class="fdz-text" id="fdz-text">Selecciona o arrastra un archivo</div>
+              <div class="fdz-sub" id="fdz-sub">PDF, DOC, DOCX, JPG o PNG · Hasta 10 MB</div>
             </div>
             <input type="file" id="cn-file" style="display:none" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="handleFileSelect(this)">
 
-            <button class="btn btn-ghost btn-sm" id="cn-remove" hidden onclick="clearConnectFile()">Quitar adjunto</button>
-            <div role="alert" id="cn-error" style="color:var(--red)"></div>
-            <!-- Submit -->
-            <button class="connect-submit-btn" id="btn-connect-submit" onclick="submitConsulta()">
-              Enviar consulta →
-            </button>
-
-            <div class="privacy-note">
-              🔒 <span>Guardamos el seguimiento en este navegador. Si compartes el dispositivo, quita la consulta del historial local al terminar.</span>
+            <button class="btn btn-ghost btn-sm" id="cn-remove" type="button" hidden onclick="clearConnectFile()">Quitar adjunto</button>
+            </details>
+            <div class="cn-public cn-choices">
+              <label class="cn-option"><input type="checkbox" id="cn-consent" required autocomplete="off">
+                <span>Autorizo a la oficina a usar estos datos para atender mi consulta y contactarme por los medios que indiqué.</span></label>
+              <label class="cn-option"><input type="checkbox" id="cn-remember" autocomplete="off">
+                <span>Guardar el acceso en este navegador hasta 30 días <span>(opcional)</span>.<small>Si marcas esta opción, otras personas que usen este navegador podrían leer tus mensajes. Sin marcar, perderás el acceso al recargar o cerrar la pestaña.</small></span></label>
             </div>
-
-          </div><!-- /form-card -->
-        </div><!-- /form-view -->
+            <div role="alert" id="cn-error" tabindex="-1"></div>
+            <button class="connect-submit-btn" id="btn-connect-submit" type="submit">Enviar consulta →</button>
+          </form>
+        </div>
 
         <!-- LISTA DE CONSULTAS -->
-        <div id="connect-list-view" style="display:none">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-            <div>
-              <div style="font-size:15px;font-weight:700;color:var(--fg)">Mis consultas</div>
-              <div style="font-size:11.5px;color:var(--fg3);margin-top:3px">Historial de solicitudes enviadas desde este dispositivo</div>
-            </div>
-            <button class="btn btn-accent btn-sm" onclick="switchConnectTab('form')">＋ Nueva consulta</button>
+        <div id="connect-list-view" class="connect-form-card" style="display:none">
+          <h2>Mis consultas</h2>
+          <p class="cn-help">Aquí aparecen los accesos de esta pestaña y los que guardaste en este navegador. La referencia por sí sola no abre mensajes.</p>
+          <div class="cn-search">
+            <input id="track-code" class="connect-input" aria-label="Buscar una consulta en este navegador" maxlength="23" placeholder="Escribe tu referencia" onkeydown="if(event.key==='Enter') buscarConsultaPorCodigo()">
+            <button class="btn btn-ghost" onclick="buscarConsultaPorCodigo()">Buscar</button>
           </div>
-          <div class="consultations-list" id="consultations-list">
-            <div style="text-align:center;padding:48px;color:var(--fg3);font-size:13px" id="no-consultations">
-              <div style="font-size:32px;margin-bottom:12px">📋</div>
-              Aún no has enviado ninguna consulta.
-            </div>
+          <p id="cn-lookup" role="status"></p>
+          <div id="no-consultations">
+            <p>No hay accesos disponibles en este navegador.</p>
+            <button class="btn btn-accent" onclick="resetConnectFormIfSent();switchConnectTab('form')">Nueva consulta</button>
           </div>
+          <div class="consultations-list" id="consultations-list"></div>
+          <button hidden id="cn-forget-all" class="btn btn-ghost" onclick="forgetConnectHistory()">Quitar todos los accesos</button>
         </div>
 
         <!-- BANDEJA DE RECEPCIÓN (panel interno abogados) -->
         <div id="connect-inbox-view" style="display:none">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-            <div>
-              <div style="font-size:15px;font-weight:700;color:var(--fg)">📥 Bandeja de consultas</div>
-              <div style="font-size:11.5px;color:var(--fg3);margin-top:3px">Casos recibidos por LEAX | SJT Connect</div>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center">
-              <select id="inbox-filter" onchange="renderInbox()" style="background:var(--card);border:1px solid var(--border-hi);border-radius:var(--radius);padding:6px 10px;color:var(--fg);font-size:12px;font-family:inherit;outline:none">
-                <option value="">Todos los estados</option>
+          <div class="inbox-tools" style="margin-bottom:12px">
+            <strong style="margin-right:auto">Bandeja de consultas</strong>
+        <button type="button" id="inbox-pending" class="btn btn-ghost btn-sm" aria-pressed="false" onclick="filtrarPorAtender(this)">Por atender<span class="inbox-count"></span></button>
+        <select id="inbox-filter" aria-label="Filtrar por estado" class="crm-select" onchange="renderInboxPage()">
+          <option value="">Todos los estados</option>
                 <option value="consulta_recibida">Consulta recibida</option>
                 <option value="asignado">Asignado</option>
                 <option value="en_analisis">En análisis</option>
                 <option value="respuesta_emitida">Respuesta emitida</option>
                 <option value="contratado">Contratado</option>
                 <option value="cerrado">Cerrado</option>
-              </select>
-              <button class="btn btn-ghost btn-sm" onclick="renderInbox()">↻ Actualizar</button>
-            </div>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="inbox-refresh" onclick="_leaxRefrescarInboxEmpresa()">↻ Actualizar</button>
           </div>
-          <div id="inbox-list">
-            <div style="text-align:center;padding:48px;color:var(--fg3);font-size:13px" id="no-inbox">
-              <div style="font-size:32px;margin-bottom:12px">📥</div>
-              No hay consultas recibidas aún.
-            </div>
-          </div>
+      <div id="inbox-status" class="inbox-status" role="status" aria-live="polite"></div>
+      <div id="inbox-list"></div>
         </div>
 
       </div><!-- /main -->
@@ -3261,9 +3216,11 @@ body.connect-public-mode #page-connect { display:flex !important; }
   <!-- ── BANDEJA DE CONSULTAS ── -->
   <div class="page" id="page-inbox">
     <div class="hbar">
-      <span class="hbar-title">📥 Bandeja de consultas — LEAX | SJT Connect</span>
-      <div class="hbar-right">
-        <select id="inbox-page-filter" onchange="renderInboxPage()" style="background:var(--card);border:1px solid var(--border-hi);border-radius:var(--radius);padding:7px 11px;color:var(--fg);font-size:12px;font-family:inherit;outline:none">
+      <span class="hbar-title">Bandeja de consultas · LEAX Connect</span>
+      <div class="inbox-tools">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="copiarEnlaceConnect()" title="Comparte el formulario de la oficina receptora de Connect">Copiar enlace público</button>
+        <button type="button" id="inbox-page-pending" class="btn btn-ghost btn-sm" aria-pressed="false" onclick="filtrarPorAtender(this)">Por atender<span class="inbox-count"></span></button>
+        <select id="inbox-page-filter" aria-label="Filtrar por estado" class="crm-select" onchange="renderInboxPage()">
           <option value="">Todos los estados</option>
                 <option value="consulta_recibida">Consulta recibida</option>
                 <option value="asignado">Asignado</option>
@@ -3272,16 +3229,12 @@ body.connect-public-mode #page-connect { display:flex !important; }
                 <option value="contratado">Contratado</option>
                 <option value="cerrado">Cerrado</option>
         </select>
-        <button class="btn btn-ghost btn-sm" onclick="renderInboxPage()">↻ Actualizar</button>
-        <button class="btn btn-danger btn-sm" onclick="limpiarInbox()">🗑 Limpiar todos</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="inbox-page-refresh" onclick="_leaxRefrescarInboxEmpresa()">↻ Actualizar</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="limpiarInbox()">Vaciar vista</button>
       </div>
     </div>
-    <div style="padding:20px;flex:1;overflow-y:auto" id="inbox-page-body">
-      <div style="text-align:center;padding:60px;color:var(--fg3);font-size:13px" id="no-inbox-page">
-        <div style="font-size:40px;margin-bottom:14px">📥</div>
-        No hay consultas recibidas aún.<br>
-        <span style="font-size:11.5px;margin-top:8px;display:block">Las consultas enviadas desde LEAX | SJT Connect aparecerán aquí.</span>
-      </div>
+    <div id="inbox-page-body">
+      <div id="inbox-page-status" class="inbox-status" role="status" aria-live="polite"></div>
       <div id="inbox-page-list"></div>
     </div>
   </div>
@@ -3534,6 +3487,10 @@ body.connect-public-mode #page-connect { display:flex !important; }
     <div class="modal-body" style="padding:16px 20px">
       <!-- Info del caso -->
       <div id="conv-caso-info" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;font-size:12px;color:var(--fg2)"></div>
+      <details id="conv-docs" style="margin-bottom:12px" ontoggle="if(this.open) cargarAdjuntosConnect()">
+        <summary style="cursor:pointer">Documentos de la consulta</summary>
+        <div id="conv-docs-list" role="status" style="overflow-wrap:anywhere"></div>
+      </details>
       <!-- Hilo de mensajes -->
       <div class="conv-thread" id="conv-thread">
         <div class="conv-empty" id="conv-empty">No hay mensajes aún. Sé el primero en responder.</div>
@@ -3582,6 +3539,7 @@ body.connect-public-mode #page-connect { display:flex !important; }
 
 <!-- Chart.js CDN — cargado al final del body, no necesita defer -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
+        integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD"
         crossorigin="anonymous"></script>
 
 <!--
@@ -3621,7 +3579,7 @@ body.connect-public-mode #page-connect { display:flex !important; }
      1. VERSIÓN CENTRAL DEL SISTEMA
   ────────────────────────────────────────────── */
   window.LEAX_VERSION = Object.freeze({
-    version:          '2.1.0-rc.1',
+    version:          '2.1.0-rc.2',
     codename:         'Llave Maestra',
     autor:            'Grupo RAF',
     pais:             'República Dominicana',
@@ -3634,7 +3592,8 @@ body.connect-public-mode #page-connect { display:flex !important; }
       { version: '1.5.0', fecha: '2025-06-01', descripcion: 'Módulo CONNECT — consultas públicas' },
       { version: '1.8.0', fecha: '2026-06-01', descripcion: 'Integración Supabase — persistencia en la nube' },
       { version: '2.0.0', fecha: '2026-07-08', descripcion: 'Llave Maestra — arquitectura modular oficial' },
-      { version: '2.1.0-rc.1', fecha: '2026-12-15', descripcion: 'Reconciliación de main y develop. Pruebas y requisitos de publicación en LLAVE-MAESTRA.md' }
+      { version: '2.1.0-rc.1', fecha: '2026-12-15', descripcion: 'Reconciliación de main y develop. Pruebas y requisitos de publicación en LLAVE-MAESTRA.md' },
+      { version: '2.1.0-rc.2', fecha: '2026-12-15', descripcion: 'Captación con Connect, seguimiento opcional, privacidad y bandeja de atención.' }
     ]
   });
 
@@ -4105,6 +4064,7 @@ function _limpiarVistaPrivada() {
   contextoVersion++;
   closeModal('modal-ver-aud');
   resetConnectForm();
+  document.getElementById('office-track-code').value = '';
   _convConsultaId = null;
   _tipoActSeleccionado = {};
   audDate = curProc = ctxIdx = null;
@@ -4119,8 +4079,8 @@ function _limpiarVistaPrivada() {
     if (el.type === 'checkbox') el.checked = el.defaultChecked;
     else if (el.type !== 'radio') el.value = '';
   });
-  for (const id of ['editor-area','conv-thread','conv-caso-info','conv-ref','conv-titulo','doc-output','ai-result',
-      'inbox-list','inbox-page-list','dashboard-clientes-recientes','dashboard-casos-alerta','dashboard-actividad',
+  for (const id of ['editor-area','conv-thread','conv-caso-info','conv-docs-list','conv-ref','conv-titulo','doc-output','ai-result',
+      'inbox-list','inbox-page-list','inbox-status','inbox-page-status','dashboard-clientes-recientes','dashboard-casos-alerta','dashboard-actividad',
       'leax-plazos-dashboard','gestion-cli-count','gestion-caso-count','cfg-nombre','cfg-email','cfg-empresa',
       'aud-caso','sa-empresa-sel','sa-quick-actions','sa-content-item','ai-sel','nota-sel','gestion-clientes-list','gestion-casos-list','users-list','sa-users-list',
       'sa-empresas-list','sa-empresa-btns','jcatalogo-list','jfav-list','notas-list','ver-aud-body','track-result',
@@ -4775,6 +4735,7 @@ function doRegister() {
 }
 
 function iniciarSesion(user) {
+  limpiarConnectPublico();
   SESSION = { ...user };
   // Los datos de ejemplo nunca se sincronizan con oficinas reales.
   DB_JURIS = {}; DB_AUDIENCIAS = {}; DB_NOTAS = {}; DB_VINCULOS = {}; DB_CLIENTES_HIST = {};
@@ -5167,7 +5128,7 @@ function goPage(id) {
   if (id === 'config')     updateConfigPage();
   if (id === 'superadmin') renderSuperAdminPage();
   if (id === 'connect')    initConnect();
-  if (id === 'inbox')      renderInboxPage();
+  if (id === 'inbox')      renderInbox();
   if (id === 'gestion')    initGestion();
 }
 
@@ -5187,6 +5148,17 @@ function toast(msg, type = 'ok') {
 ══════════════════════════════════════════ */
 function openModal(id)  { document.getElementById(id).classList.add('open');    }
 function closeModal(id) {
+  if (id === 'public-track-modal') {
+    const input = document.getElementById('pt-input');
+    if (input?.value.trim() && !confirm('El mensaje no se ha enviado. ¿Descartar este borrador?')) return;
+    const ref = _publicTrackingCurrent?.id;
+    _publicTrackingCurrent = null;
+    document.getElementById(id)?.remove();
+    const target = Array.from(document.querySelectorAll('#consultations-list .consultation-card'))
+      .find(card=>card.querySelector('strong').textContent === ref);
+    (target?.querySelector('button') || document.getElementById('ctab-list')).focus();
+    return;
+  }
   if (id === 'modal-ver-aud' && relojAudiencias !== null) {
     safeClearInterval(relojAudiencias);
     relojAudiencias = null;
@@ -6581,7 +6553,7 @@ async function saCrearEmpresa() {
 }
 
 /* ══════════════════════════════════════════
-   LEAX | SJT CONNECT — Marketplace Legal
+   LEAX | SJT CONNECT — Orientación jurídica
    Toda la lógica de la sección de consultas
 ══════════════════════════════════════════ */
 
@@ -6667,6 +6639,7 @@ function _rowToConsulta(row) {
     estado:           row.estado || 'consulta_recibida',
     abogadoAsignado:  row.abogado_asignado || 'Sin asignar',
     observaciones:    row.observaciones || '',
+    horario:          String(row.observaciones || '').match(/^Horario de contacto: ([^\r\n]{1,60})$/)?.[1] || '',
     empresaId:        row.empresa_id || 'raf',
     leida:            row.leida === true,
     noLeida:          row.leida !== true,
@@ -6699,6 +6672,7 @@ async function _supaInsertConsulta(c) {
       body: {
         id: row.id,
         request_nonce: c._nonce,
+        consentimiento_contacto: c.consentimientoContacto === true,
         tipo: row.tipo,
         descripcion: row.descripcion,
         provincia: row.provincia,
@@ -6893,15 +6867,39 @@ async function deleteLegalDocument(documento) {
 /* Leer todas las consultas desde Supabase (autenticado) */
 async function _supaGetConsultas() {
   const empresa = getEmpresaUuid(), vigente = _leaxContexto();
-  if (!_supa || !SESSION || !empresa || !can('write')) return [];
+  if (!_supa || !SESSION || !empresa || !can('write')) return null;
   try {
-    const { data, error } = await _supa.from('consultas').select('id,codigo,tipo,descripcion,provincia,nombre,telefono,whatsapp,email,estado,abogado_asignado,observaciones,empresa_id,leida,fecha_creacion,fecha_actualizacion,convertida_en_caso,cliente_id,caso_id,fecha_conversion')
+    const { data, error, count } = await _supa.from('consultas')
+      .select('id,codigo,tipo,descripcion,provincia,nombre,telefono,whatsapp,email,estado,abogado_asignado,empresa_id,leida,observaciones,fecha_creacion,fecha_actualizacion,convertida_en_caso,cliente_id,caso_id,fecha_conversion',{count:'exact'})
       .eq('empresa_id', empresa).order('fecha_creacion', { ascending: false });
     if (!vigente() || error || !Array.isArray(data)) return null;
-    return data.filter(row => row.empresa_id === empresa).map(_rowToConsulta);
+    const rows = data.filter(row => row?.empresa_id === empresa).map(row => ({
+      ..._rowToConsulta(row), sinFecha:!row.fecha_creacion
+    }));
+    return {rows, parcial:count > rows.length};
   } catch {
     return null; // Error transitorio, distinto de una bandeja vacía.
   }
+}
+
+// Una consulta adicional por oficina, sin descargar textos de conversaciones.
+async function _resumirRespuestasInbox(rows, empresa) {
+  if (!rows.length) return true;
+  try {
+    const {data,error,count} = await _supa.from('consulta_mensajes')
+      .select('empresa_id,consulta_id,autor_tipo,created_at',{count:'exact'})
+      .eq('empresa_id', empresa).order('created_at',{ascending:false}).limit(1000);
+    if (error || !Array.isArray(data)) return false;
+    const porId = new Map(rows.map(c => [c.id, c]));
+    for (const m of data) {
+      if (m?.empresa_id !== empresa || !['cliente','abogado'].includes(m.autor_tipo)) continue;
+      const c = porId.get(m.consulta_id);
+      if (!c) continue;
+      c.ultimoAutor ||= m.autor_tipo;
+      if (m.autor_tipo === 'abogado') c.fechaRespuesta ||= m.created_at;
+    }
+    return !(count > data.length);
+  } catch { return false; }
 }
 
 /* Actualizar campos de una consulta en Supabase */
@@ -6956,7 +6954,7 @@ const CONNECT_ESTADOS = [
 ];
 const CONNECT_ESTADO_LABELS = CONNECT_ESTADOS.reduce((acc, e) => (acc[e.key] = e.label, acc), {});
 const CONNECT_LEGACY_ESTADOS = { nuevo:'consulta_recibida', proceso:'en_analisis', respondido:'respuesta_emitida', cerrado:'cerrado', consulta_recibida:'consulta_recibida', asignado:'asignado', en_analisis:'en_analisis', respuesta_emitida:'respuesta_emitida', contratado:'contratado' };
-function normalizeConnectEstado(estado) { return CONNECT_LEGACY_ESTADOS[estado] || 'consulta_recibida'; }
+function normalizeConnectEstado(estado) { return Object.hasOwn(CONNECT_LEGACY_ESTADOS,estado) ? CONNECT_LEGACY_ESTADOS[estado] : 'consulta_recibida'; }
 function getConnectEstadoLabel(estado) { return CONNECT_ESTADO_LABELS[normalizeConnectEstado(estado)] || 'Consulta recibida'; }
 function getTodayDO() { return new Date().toLocaleDateString('es-DO', { timeZone:'America/Santo_Domingo', day:'2-digit', month:'2-digit', year:'numeric' }); }
 function getCurrentLawyerName() { return SESSION?.nombre || document.getElementById('user-name-display')?.textContent || 'Abogado asignado'; }
@@ -6987,7 +6985,6 @@ function applyConnectVisibility() {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('connect-private-hidden', !privateMode);
   });
-  document.querySelectorAll('.connect-hero-stats').forEach(el => el.classList.toggle('connect-private-hidden', !privateMode));
   if (!privateMode && _connectActiveTab === 'inbox') switchConnectTab('form');
   updateInboxBadge();
 }
@@ -7005,23 +7002,13 @@ function getLeaxEntryRoute() {
   return path === '/app' ? 'interno' : 'connect';
 }
 
-function ensurePublicLoginButton() {
-  if (document.getElementById('connect-public-login')) return;
-  const btn = document.createElement('button');
-  btn.id = 'connect-public-login';
-  btn.className = 'public-login-btn';
-  btn.type = 'button';
-  btn.textContent = 'Acceso interno';
-  btn.onclick = showInternalLogin;
-  document.body.appendChild(btn);
-}
 function showPublicConnectMode() {
   if (SESSION || getLeaxEntryRoute() !== 'connect') return;
   document.getElementById('auth-screen').style.display = 'none';
   document.getElementById('main-app').classList.add('visible');
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-connect')?.classList.add('active');
-  ensurePublicLoginButton();
+  getStoredConsultas(); // Retirar accesos caducados y minimizar el historial heredado.
   document.getElementById('connect-public-login').style.display = '';
   if (_connectActiveTab === 'inbox') _connectActiveTab = 'form';
   switchConnectTab(_connectActiveTab === 'list' ? 'list' : 'form');
@@ -7029,6 +7016,12 @@ function showPublicConnectMode() {
 }
 function showInternalLogin() {
   if (SESSION) return;
+  if (getLeaxEntryRoute() === 'connect') {
+    if (_connectSubmitting) { toast('Espera la confirmación del envío.', 'err'); return; }
+    if ((hayBorradorConnect() || _accesosTemporales.size) &&
+        !confirm('Al entrar se perderán el borrador y los accesos sin guardar de esta pestaña. ¿Continuar?')) return;
+    limpiarConnectPublico();
+  }
   // Si se llegó desde Connect, actualizar a la ruta profesional compartible.
   if (getLeaxEntryRoute() !== 'interno') history.replaceState(null, '', '/app');
   document.body.classList.remove('connect-public-mode');
@@ -7082,52 +7075,95 @@ const AREA_ICONS = {
 
 /* ── Inicializar Connect cuando se entra a la página ── */
 function initConnect() {
-  renderConnectList();
-  updateConnectStats();
-  updateInboxBadge();   // actualizar badge bandeja al entrar
-  applyConnectVisibility();
+  switchConnectTab(SESSION && _connectActiveTab === 'list' ? 'form' : _connectActiveTab);
 }
 
-/* ── Render feed de actividad reciente ── */
-function renderConnectFeed() {
-  const el = document.getElementById('connect-feed');
-  if (!el) return;
-  const recent = getStoredConsultas().slice(0, 5);
-  el.innerHTML = recent.map(item => `
-    <div class="cs-feed-item">
-      <div class="cs-feed-dot" style="background:var(--brand)"></div>
-      <div>
-        <div class="cs-feed-text">Consulta ${escapeHtml(item.id)}</div>
-        <div class="cs-feed-time">${escapeHtml(item.fecha)}</div>
-      </div>
-    </div>`).join('') || '<div class="cs-feed-text">Aún no has enviado consultas desde aquí.</div>';
-}
-
-function updateConnectStats() {
-  const el = document.getElementById('chs-total');
-  if (el) el.textContent = getStoredConsultas().length;
-  renderConnectFeed();
-}
-
-/* ── localStorage helpers ── */
-function getStoredConsultas() {
-  try { return JSON.parse(_storage.getItem(CONNECT_STORAGE_KEY) || '[]').map(normalizeConsulta); }
-  catch { return []; }
-}
-
-function saveConsulta(c) {
-  const list = getStoredConsultas().filter(x => x.id !== c.id);
-  // Mantener la referencia y el seguimiento, sin copiar el relato ni el nombre al disco.
-  const record = _publicHistoryRecord(c);
-  delete record.nombre;
-  delete record.descripcion;
-  delete record.archivo;
-  list.unshift(record);
-  if (list.length > 50) list.splice(50);
+// Ningún dato de una consulta pasa de memoria a disco al refrescar su estado.
+const CONNECT_DEVICE_HISTORY_VERSION = 3;
+const CONNECT_HISTORY_MS = 30 * 86400000;
+const _accesosTemporales = new Map();
+const _estadosConnect = new Map();
+const _borradoresMensaje = new Map();
+const referenciaConnect = id => typeof id === 'string' && /^(LX|NX)-[A-Z0-9]{6,20}$/.test(id);
+function accesosGuardados() {
+  let raw, rows;
   try {
-    _storage.setItem(CONNECT_STORAGE_KEY, JSON.stringify(list));
-    return _storage === window.localStorage;
-  } catch { return false; }
+    raw = _storage.getItem(CONNECT_STORAGE_KEY);
+    if (!raw) return [];
+    rows = JSON.parse(raw);
+    if (!Array.isArray(rows)) return [];
+  } catch { return []; }
+  const now = Date.now();
+  const safe = [];
+  for (const c of rows) {
+    if (!referenciaConnect(c?.id) || safe.some(x=>x.id === c.id)) continue;
+    const token = c._trackingToken;
+    if (token != null && (typeof token !== 'string' || !/^[\w-]{1,200}$/.test(token))) continue;
+    // Accesos históricos: conservar referencias, sin relatos, contactos ni nombres.
+    const legacy = c._v === undefined || c._v === 2;
+    const expires = legacy ? (Date.parse(c.fechaRecepcion) || now) + CONNECT_HISTORY_MS : c.expires;
+    if (!Number.isFinite(expires) || expires <= now || expires > now + CONNECT_HISTORY_MS) continue;
+    safe.push({_v:CONNECT_DEVICE_HISTORY_VERSION, id:c.id, _trackingToken:token || null, expires});
+    if (safe.length === 50) break;
+  }
+  const minimized = JSON.stringify(safe);
+  try {
+    if (minimized !== raw && _storage.getItem(CONNECT_STORAGE_KEY) === raw)
+      _storage.setItem(CONNECT_STORAGE_KEY,minimized);
+  } catch { /* Seguir únicamente con los campos permitidos. */ }
+  return safe;
+}
+function getStoredConsultas() {
+  if (SESSION) return [];
+  const list = [..._accesosTemporales.values()].reverse().concat(accesosGuardados());
+  return list.map(item=>{
+    const info = _estadosConnect.get(item.id);
+    return info?.token === item._trackingToken ? {...item,...info.detalle} : item;
+  });
+}
+
+function saveConsulta(c, remember) {
+  const item = {id:c.id, _trackingToken:c._trackingToken};
+  _estadosConnect.set(c.id,{token:c._trackingToken,detalle:{estado:'consulta_recibida'}});
+  if (remember) {
+    const saved = accesosGuardados().filter(x=>x.id!==item.id);
+    try {
+      if (_storage === window.localStorage) {
+        saved.unshift({_v:CONNECT_DEVICE_HISTORY_VERSION,...item,expires:Date.now()+CONNECT_HISTORY_MS});
+        _storage.setItem(CONNECT_STORAGE_KEY,JSON.stringify(saved.slice(0,50)));
+        return true;
+      }
+    } catch { /* Navegador privado o almacenamiento sin espacio. */ }
+  }
+  _accesosTemporales.set(item.id,item);
+  return false;
+}
+
+function limpiarConnectPublico() {
+  _refreshConnectSeq++;
+  _accesosTemporales.clear();
+  _estadosConnect.clear();
+  _borradoresMensaje.clear();
+  _publicTrackingCurrent = null;
+  _connectActiveTab = 'form';
+  document.getElementById('public-track-modal')?.remove();
+  document.getElementById('consultations-list').replaceChildren();
+  document.getElementById('track-code').value = '';
+  document.getElementById('cn-lookup').textContent = '';
+  resetConnectForm();
+}
+
+async function copiarReferenciaConnect() {
+  const ref = document.getElementById('suc-ref').textContent;
+  if (!referenciaConnect(ref)) return;
+  try { await navigator.clipboard.writeText(ref); toast('Referencia copiada','ok'); }
+  catch { toast('Selecciona la referencia para copiarla.', 'err'); }
+}
+async function copiarEnlaceConnect() {
+  if (!isConnectPrivateMode() || !getEmpresaUuid()) return;
+  const url = new URL('/connect', location.origin).href;
+  try { await navigator.clipboard.writeText(url); toast('Enlace público de Connect copiado','ok'); }
+  catch { prompt('Copia el enlace público de captación',url); }
 }
 
 /* ── Switch sub-tabs ── */
@@ -7143,15 +7179,19 @@ function toggleAnon() {
   if (input) {
     input.disabled    = _connectAnonMode;
     input.value       = _connectAnonMode ? '' : input.value;
-    input.placeholder = _connectAnonMode ? 'Consulta anónima activa' : 'Opcional si es anónima';
+    input.placeholder = _connectAnonMode ? 'Sin nombre' : 'Tu nombre';
     input.style.opacity = _connectAnonMode ? '.4' : '1';
   }
 }
 
 /* ── Seleccionar tipo de caso ── */
 function selectCaseType(btn) {
-  document.querySelectorAll('.case-type-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.case-type-btn').forEach(b => {
+    b.classList.remove('selected');
+    b.setAttribute('aria-pressed','false');
+  });
   btn.classList.add('selected');
+  btn.setAttribute('aria-pressed','true');
   _connectCaseType = btn.dataset.type;
   document.getElementById('case-type-hint').textContent =
     `Categoría seleccionada: ${_connectCaseType}`;
@@ -7162,6 +7202,7 @@ function selectCaseType(btn) {
 function toggleContact(btn) {
   const ct = btn.dataset.ct;
   btn.classList.toggle('active');
+  btn.setAttribute('aria-pressed',String(btn.classList.contains('active')));
   if (btn.classList.contains('active')) _connectContacts.add(ct);
   else _connectContacts.delete(ct);
 
@@ -7194,10 +7235,14 @@ function validateConnectFile(file) {
   };
   const name = String(file?.name || '');
   const ext = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
-  if (!file || file.size <= 0) { toast('El archivo está vacío o no es válido', 'err'); return false; }
+  if (!file || !Number.isSafeInteger(file.size) || file.size <= 0) { toast('El archivo está vacío o no es válido', 'err'); return false; }
   if (file.size > MAX_MB * 1024 * 1024) { toast('El archivo supera los 10MB', 'err'); return false; }
+  if (name.length > 180 || name !== name.trim() || !name.slice(0,name.lastIndexOf('.')).trim() ||
+      /[\\/\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(name)) {
+    toast('Cambia el nombre del archivo por uno sencillo y vuelve a elegirlo.', 'err'); return false;
+  }
   if (!Object.hasOwn(allowed,ext)) { toast('Tipo de archivo no permitido. Usa PDF, DOC, DOCX, JPG o PNG', 'err'); return false; }
-  if (!file.type || !allowed[ext].includes(file.type.toLowerCase())) { toast('El tipo real del archivo no coincide con su extensión', 'err'); return false; }
+  if (!file.type || !allowed[ext].includes(file.type.toLowerCase())) { toast('El formato indicado no coincide con la extensión del archivo', 'err'); return false; }
   return true;
 }
 
@@ -7249,8 +7294,8 @@ function clearConnectFile() {
   const sub  = document.getElementById('fdz-sub');
   if (dz)   dz.classList.remove('file-attached');
   if (icon) icon.textContent = '📎';
-  if (text) text.textContent = 'Haz clic o arrastra un documento aquí';
-  if (sub)  sub.textContent  = 'PDF, DOC, JPG, PNG · Máx. 10MB · Opcional';
+  if (text) text.textContent = 'Selecciona o arrastra un archivo';
+  if (sub)  sub.textContent  = 'PDF, DOC, DOCX, JPG o PNG · Hasta 10 MB';
 }
 
 /* ── Generar código de referencia ── */
@@ -7267,7 +7312,11 @@ function genRef() {
 /* ── Resetear formulario ── */
 function resetConnectForm() {
   _connectAttempt = null;
-  document.getElementById('cn-error').textContent = '';
+  document.getElementById('cn-consent').checked = false;
+  document.getElementById('cn-remember').checked = false;
+  for (const id of ['cn-error','suc-area','suc-ref','suc-notice']) document.getElementById(id).textContent = '';
+  document.querySelectorAll('.cn-attachment').forEach(el=>el.open=false);
+  document.querySelectorAll('#connect-form-wrap [aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
   // Campos de texto
   ['cn-nombre','cn-desc','cn-tel','cn-wa','cn-email'].forEach(id => {
     const el = document.getElementById(id);
@@ -7288,12 +7337,16 @@ function resetConnectForm() {
   const anonC = document.getElementById('anon-chk');
   if (anonC) anonC.textContent = '';
 
-  document.querySelectorAll('.case-type-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.case-type-btn').forEach(b => {
+    b.classList.remove('selected');
+    b.setAttribute('aria-pressed','false');
+  });
   const hint = document.getElementById('case-type-hint');
-  if (hint) { hint.textContent = 'Selecciona una categoría'; hint.style.color = 'var(--fg3)'; }
+  if (hint) { hint.textContent = 'Elige un área. Si tienes dudas, selecciona «Otro».'; hint.style.color = 'var(--fg3)'; }
 
   document.querySelectorAll('.ct-toggle-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.ct === 'tel');
+    b.setAttribute('aria-pressed',String(b.dataset.ct === 'tel'));
   });
 
   document.getElementById('cn-tel-wrap').style.display   = '';
@@ -7304,63 +7357,40 @@ function resetConnectForm() {
 
   document.getElementById('cn-char-count').textContent = '0';
   const nInput = document.getElementById('cn-nombre');
-  if (nInput) { nInput.disabled = false; nInput.style.opacity = '1'; nInput.placeholder = 'Opcional si es anónima'; }
+  if (nInput) { nInput.disabled = false; nInput.style.opacity = '1'; nInput.placeholder = 'Tu nombre'; }
 
   // Ocultar success, mostrar form
   document.getElementById('connect-success').classList.remove('visible');
   document.getElementById('connect-form-wrap').style.display = '';
 }
 
-/* ── Renderizar lista de consultas enviadas ── */
-const CONNECT_DEVICE_HISTORY_VERSION = 2;
-
-function _publicHistoryRecord(c) {
-  return {
-    _v: CONNECT_DEVICE_HISTORY_VERSION,
-    id: c.id,
-    fecha: c.fecha,
-    tipo: c.tipo,
-    provincia: c.provincia,
-    nombre: c.nombre,
-    anonima: c.anonima === true,
-    descripcion: c.descripcion || '',
-    archivo: c.archivo || null,
-    estado: c.estado || 'consulta_recibida',
-    estadoInterno: c.estadoInterno || c.estado || 'consulta_recibida',
-    abogadoAsignado: c.abogadoAsignado || 'Sin asignar',
-    fechaAsignacion: c.fechaAsignacion || '',
-    fechaRecepcion: c.fechaRecepcion || new Date().toISOString(),
-    _trackingToken: c._trackingToken || null,
-  };
+function resetConnectFormIfSent() {
+  if (document.getElementById('connect-success').classList.contains('visible')) resetConnectForm();
 }
 
+let _refreshConnectSeq = 0;
 async function refreshPublicHistory() {
   if (!_supa || SESSION) return;
-  const list = getStoredConsultas();
-  const updates = new Map();
-  for (const item of list) {
-    if (!item?._trackingToken || !item?.id) continue;
+  const seq = ++_refreshConnectSeq;
+  for (const item of getStoredConsultas()) {
+    if (SESSION || seq !== _refreshConnectSeq) return;
+    if (!item._trackingToken) continue;
+    if (!getStoredConsultas().some(x=>x.id===item.id && x._trackingToken===item._trackingToken)) continue;
     try {
-      const { data, error } = await _supa.functions.invoke('leax-connect-portal', {
-        body:{ action:'status', consulta_id:item.id, token:item._trackingToken }
+      // La lista no debe descargar conversaciones ni marcar mensajes como leídos.
+      const {data,error} = await _supa.functions.invoke('leax-connect-portal',{
+        body:{action:'summary',consulta_id:item.id,token:item._trackingToken}
       });
-      if (error || data?.error || !data?.consulta) continue;
-      updates.set(item.id, {token:item._trackingToken, remote:data.consulta});
-    } catch {}
+      if (SESSION || seq !== _refreshConnectSeq) return;
+      if (!getStoredConsultas().some(x=>x.id===item.id && x._trackingToken===item._trackingToken)) continue;
+      const q = data?.consulta;
+      if (error || !data?.ok || q?.id !== item.id) throw error;
+      _estadosConnect.set(item.id,{token:item._trackingToken,detalle:{estado:q.estado,fecha:q.fecha_creacion}});
+    } catch {
+      if (seq === _refreshConnectSeq && !SESSION)
+        _estadosConnect.delete(item.id);
+    }
   }
-  if (!updates.size || SESSION) return;
-  // Releer al terminar para no borrar envíos recientes ni restaurar consultas retiradas.
-  const merged = getStoredConsultas().map(item => {
-    const update = updates.get(item.id);
-    if (!update || item._trackingToken !== update.token) return item;
-    const remote = update.remote;
-    return _publicHistoryRecord({
-      ...item, estado:remote.estado || item.estado, estadoInterno:remote.estado || item.estadoInterno,
-      abogadoAsignado:remote.abogado_asignado || item.abogadoAsignado,
-      fechaRecepcion:remote.fecha_creacion || item.fechaRecepcion
-    });
-  });
-  try { _storage.setItem(CONNECT_STORAGE_KEY, JSON.stringify(merged)); } catch {}
 }
 
 function ensurePublicTrackingModal() {
@@ -7369,27 +7399,35 @@ function ensurePublicTrackingModal() {
   wrap.className = 'overlay';
   wrap.id = 'public-track-modal';
   wrap.innerHTML = `
-    <div class="modal conv-modal" style="max-width:640px">
+    <div class="modal conv-modal" role="dialog" aria-modal="true" aria-labelledby="pt-title">
       <div class="modal-header">
         <div><h3 id="pt-title">Seguimiento de consulta</h3><div id="pt-ref" style="font-size:10px;color:var(--fg3);margin-top:3px"></div></div>
-        <button class="close-btn" onclick="closeModal('public-track-modal')">×</button>
+        <button class="close-btn" aria-label="Cerrar seguimiento" onclick="closeModal('public-track-modal')">×</button>
       </div>
       <div class="modal-body">
         <div id="pt-status" style="margin-bottom:12px"></div>
         <div class="conv-thread" id="pt-thread"><div class="conv-empty">No hay mensajes todavía.</div></div>
         <div class="conv-input-wrap">
-          <textarea class="conv-textarea" id="pt-input" placeholder="Escribe un mensaje al equipo legal..." rows="2"></textarea>
+          <textarea class="conv-textarea" id="pt-input" maxlength="5000" aria-label="Mensaje para la oficina" placeholder="Escribe un mensaje al equipo legal..." rows="2"></textarea>
           <button class="btn btn-accent" id="pt-send" onclick="sendPublicMessage()">Enviar</button>
         </div>
-        <div style="font-size:10.5px;color:var(--fg3);margin-top:7px">Este seguimiento queda identificado automáticamente en este navegador. No necesitas anotar el código para volver a verlo aquí.</div>
+        <div style="font-size:10.5px;color:var(--fg3);margin-top:7px">Mantén privado el acceso a tus mensajes. Cierra el seguimiento cuando termines.</div>
       </div>
     </div>`;
+  wrap.addEventListener('keydown',event=>{
+    if (event.key === 'Escape') { event.preventDefault(); closeModal(wrap.id); return; }
+    if (event.key !== 'Tab') return;
+    const items = wrap.querySelectorAll('button:enabled,textarea:enabled,a[href]');
+    const first = items[0], last = items[items.length-1];
+    if (event.shiftKey && event.target === first) { event.preventDefault(); last.focus(); }
+    if (!event.shiftKey && event.target === last) { event.preventDefault(); first.focus(); }
+  });
   document.body.appendChild(wrap);
 }
 
 let _publicTrackingCurrent = null;
 async function openPublicTracking(id) {
-  if (SESSION) return;
+  if (SESSION || !referenciaConnect(id)) return;
   const item = getStoredConsultas().find(x => x.id === id);
   if (!item) return;
   if (!item._trackingToken) {
@@ -7402,11 +7440,14 @@ async function openPublicTracking(id) {
       !confirm('Hay un mensaje sin enviar. ¿Descartarlo para cambiar de consulta?')) return;
   if (_publicTrackingCurrent?.id !== item.id) input.value = '';
   _publicTrackingCurrent = { id:item.id, token:item._trackingToken };
-  document.getElementById('pt-title').textContent = `${item.tipo || 'Consulta'} · ${item.provincia || ''}`;
+  document.getElementById('pt-title').textContent = 'Seguimiento de consulta';
   document.getElementById('pt-ref').textContent = `Ref: ${item.id}`;
   document.getElementById('pt-status').innerHTML = '<span style="color:var(--fg3)">Actualizando seguimiento…</span>';
   document.getElementById('pt-thread').innerHTML = '<div class="conv-empty">Cargando mensajes…</div>';
+  _refreshConnectSeq++;
   openModal('public-track-modal');
+  document.querySelector('#public-track-modal .close-btn').focus();
+  document.getElementById('pt-send').disabled = true;
   await loadPublicTracking();
 }
 
@@ -7417,9 +7458,10 @@ async function loadPublicTracking() {
     const {data,error}=await _supa.functions.invoke('leax-connect-portal',{
       body:{action:'status',consulta_id:_publicTrackingCurrent.id,token:_publicTrackingCurrent.token}
     });
-    if(error||data?.error) throw error || new Error(data.error);
+    if(error || !data?.ok || data.consulta?.id !== current.id) throw error || new Error('Seguimiento no disponible');
     if (current !== _publicTrackingCurrent || SESSION) return;
-    const q=data.consulta || {};
+    const q=data.consulta;
+    document.getElementById('pt-send').disabled = false;
     const estado=normalizeConnectEstado(q.estado);
     document.getElementById('pt-status').innerHTML = `
       <div class="track-result-card">
@@ -7462,7 +7504,7 @@ async function loadPublicTracking() {
 
     const msgs=Array.isArray(data.mensajes)?data.mensajes:[];
     const thread=document.getElementById('pt-thread');
-    if(!msgs.length) thread.innerHTML='<div class="conv-empty">No hay mensajes todavía. Cuando el equipo legal responda, aparecerá aquí y recibirás aviso por correo si suministraste uno.</div>';
+    if(!msgs.length) thread.innerHTML='<div class="conv-empty">Aún no hay mensajes. Las respuestas de la oficina aparecerán aquí.</div>';
     else thread.innerHTML=msgs.map(m=>`
       <div class="conv-msg ${m.autor_tipo==='cliente'?'cliente':'abogado'}">
         <div class="conv-who">${m.autor_tipo==='cliente'?'Tú':'Equipo legal'}</div>
@@ -7471,17 +7513,18 @@ async function loadPublicTracking() {
       </div>`).join('');
     thread.scrollTop=thread.scrollHeight;
 
-    const list=getStoredConsultas();
-    const item=list.find(x=>x.id===_publicTrackingCurrent.id);
-    if(item){
-      item.estado=q.estado||item.estado;
-      item.estadoInterno=q.estado||item.estadoInterno;
-      item.abogadoAsignado=q.abogado_asignado||item.abogadoAsignado;
-      try{_storage.setItem(CONNECT_STORAGE_KEY,JSON.stringify(list.map(_publicHistoryRecord)))}catch{}
-    }
+    _estadosConnect.set(current.id,{token:current.token,detalle:{estado:q.estado,fecha:q.fecha_creacion}});
+    renderConnectList();
   } catch(e) {
     if (current !== _publicTrackingCurrent || SESSION) return;
-    document.getElementById('pt-status').innerHTML='<div class="track-result-card" style="color:var(--red)">No se pudo actualizar el seguimiento en este momento.</div>';
+    const status = e?.context?.status;
+    document.getElementById('pt-status').textContent = status === 403
+      ? 'El acceso caducó o ya no está disponible. Contacta a la oficina con tu referencia.'
+      : status === 429 ? 'Demasiadas solicitudes. Espera unos minutos antes de volver a intentarlo.'
+      : 'No se pudo actualizar el seguimiento. Cierra esta vista y vuelve a intentarlo.';
+    document.getElementById('pt-thread').textContent = '';
+    current.denied = true;
+    document.getElementById('pt-send').disabled = true;
   }
 }
 
@@ -7493,54 +7536,93 @@ async function sendPublicMessage() {
   if(!mensaje) return;
   const btn=document.getElementById('pt-send');
   if (btn?.disabled) return;
+  let attempt = _borradoresMensaje.get(current.id);
+  if (!attempt || attempt.text !== mensaje) {
+    attempt = {text:mensaje, nonce:crypto.randomUUID()};
+    _borradoresMensaje.set(current.id,attempt);
+  }
   if(btn){btn.disabled=true;btn.textContent='Enviando…';}
   try{
     const {data,error}=await _supa.functions.invoke('leax-connect-portal',{
-      body:{action:'message',consulta_id:_publicTrackingCurrent.id,token:_publicTrackingCurrent.token,mensaje}
+      body:{action:'message',consulta_id:current.id,token:current.token,mensaje,request_nonce:attempt.nonce}
     });
-    if(error||data?.error) throw error||new Error(data.error);
+    if(error || !data?.ok) throw error || new Error('Mensaje sin confirmar');
+    if (_borradoresMensaje.get(current.id) === attempt) _borradoresMensaje.delete(current.id);
     if (current !== _publicTrackingCurrent || SESSION) return;
     if (input.value.trim() === mensaje) input.value='';
     await loadPublicTracking();
     if (current === _publicTrackingCurrent && !SESSION) toast('Mensaje enviado al equipo legal','ok');
-  } catch {
-    if (current === _publicTrackingCurrent && !SESSION) toast('No se confirmó el envío. Revisa el historial antes de reintentar.','err');
+  } catch (error) {
+    if (current === _publicTrackingCurrent && !SESSION) toast(error?.context?.status===429
+      ? 'Espera unos minutos antes de enviar otro mensaje.'
+      : 'No se confirmó el envío. Revisa el historial antes de reintentar.','err');
   }
-  finally{if(btn){btn.disabled=false;btn.textContent='Enviar';}}
+  finally{if(btn){btn.disabled=!!current.denied;btn.textContent='Enviar';}}
 }
 
 function renderConnectList() {
-  const list     = getStoredConsultas();
-  const el       = document.getElementById('consultations-list');
-  const noEl     = document.getElementById('no-consultations');
-  if (!el) return;
-  if (!list.length) { if (noEl) noEl.style.display = ''; el.innerHTML = ''; return; }
-  if (noEl) noEl.style.display = 'none';
-  el.innerHTML = list.map(raw => {
-    const c = normalizeConsulta(raw);
-    const icon = AREA_ICONS[c.tipo] || '??';
-    const estadoKey = normalizeConnectEstado(c.estadoInterno || c.estado);
-    const statusClass = estadoKey === 'consulta_recibida' ? 'status-nuevo' : ['asignado','en_analisis','respuesta_emitida'].includes(estadoKey) ? 'status-proceso' : 'status-cerrado';
-    const contactLine = [c.contactos?.tel ? `?? ${escapeHtml(c.contactos.tel)}` : '', c.contactos?.wa ? `?? ${escapeHtml(c.contactos.wa)}` : '', c.contactos?.email ? `?? ${escapeHtml(c.contactos.email)}` : ''].filter(Boolean).join(' ? ');
-    return `<div class="consultation-card"><div class="cc-left"><div class="cc-badge">${icon}</div></div><div class="cc-body"><div class="cc-title">${escapeHtml(c.tipo)} &middot; ${escapeHtml(c.provincia)}</div><div class="cc-meta"><span>${escapeHtml(c.fecha)}</span><span class="cc-status ${statusClass}">${getConnectEstadoLabel(estadoKey)}</span>${c.anonima ? '<span style="font-size:10px;color:var(--fg3)">Anónima</span>' : ''}</div><div class="cc-desc">${escapeHtml(c.descripcion)}</div><div style="font-size:11px;color:var(--fg3);margin-top:7px">Abogado asignado: <strong style="color:var(--fg2)">${escapeHtml(c.abogadoAsignado || 'Sin asignar')}</strong>${c.fechaAsignacion ? ` &middot; ${escapeHtml(c.fechaAsignacion)}` : ''}</div>${contactLine ? `<div style="font-size:11px;color:var(--fg3);margin-top:7px">${contactLine}</div>` : ''}</div><div style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div style="font-size:10px;color:var(--fg3);font-weight:700">Ref: ${escapeHtml(c.id)}</div>${c.archivo ? `<div style="font-size:10px;color:var(--brand)">Adjunto ${escapeHtml(c.archivo)}</div>` : ''}<button class="btn btn-accent btn-sm" style="font-size:10px;padding:4px 9px" onclick="openPublicTracking('${c.id}')">Ver seguimiento</button><button class="btn btn-danger btn-sm" style="font-size:10px;padding:3px 8px" onclick="deleteConsulta('${c.id}')">Quitar de este dispositivo</button></div></div>`;
-  }).join('');
+  const list = getStoredConsultas();
+  const el = document.getElementById('consultations-list');
+  el.replaceChildren();
+  document.getElementById('no-consultations').hidden = !!list.length;
+  document.getElementById('cn-forget-all').hidden = !list.length;
+  for (const item of list) {
+    const card = document.createElement('div');
+    card.className = 'consultation-card';
+    card.innerHTML = '<div><strong></strong><div class="cn-detail"></div><div class="cn-detail"></div></div>' +
+      '<div class="cn-actions"><button class="btn btn-accent">Ver seguimiento</button>' +
+      '<button class="btn btn-ghost">Quitar acceso</button></div>';
+    card.querySelector('strong').textContent = item.id;
+    const [status, access] = card.querySelectorAll('.cn-detail');
+    status.textContent = item.estado ? getConnectEstadoLabel(item.estado) : 'Estado sin verificar';
+    if (item.fecha) status.textContent += ' · ' + formatCRMDate(item.fecha);
+    access.textContent = !item._trackingToken ? 'Referencia sin acceso automático' :
+      item.expires ? 'Guardado hasta el ' + formatCRMDate(new Date(item.expires)) : 'Solo en esta pestaña';
+    const [open, remove] = card.querySelectorAll('button');
+    open.disabled = !item._trackingToken;
+    open.onclick = () => openPublicTracking(item.id);
+    remove.onclick = () => deleteConsulta(item.id);
+    el.appendChild(card);
+  }
 }
-
-/* ?? Eliminar consulta ── */
-function deleteConsulta(id) {
-  if (!confirm('¿Eliminar esta consulta de tu historial local?')) return;
-  let list = getStoredConsultas();
-  list = list.filter(c => c.id !== id);
-  try { _storage.setItem(CONNECT_STORAGE_KEY, JSON.stringify(list)); }
-  catch { toast('No se pudo actualizar el historial de este dispositivo', 'err'); return; }
-  if (_publicTrackingCurrent?.id === id) {
+function deleteConsulta(id) { forgetConnectHistory(id); }
+function forgetConnectHistory(id) {
+  if (SESSION || !confirm('¿Quitar ' + (id ? 'este acceso' : 'todos los accesos') +
+      ' del navegador? La solicitud seguirá en la oficina. Solo con la referencia no podrás volver a leer los mensajes.')) return;
+  if (!id || !_accesosTemporales.has(id)) {
+    try {
+      if (!id) _storage.removeItem(CONNECT_STORAGE_KEY);
+      else _storage.setItem(CONNECT_STORAGE_KEY,JSON.stringify(accesosGuardados().filter(x=>x.id!==id)));
+    } catch { toast('No se pudo actualizar el historial de este dispositivo.', 'err'); return; }
+  }
+  if (id) _accesosTemporales.delete(id);
+  else _accesosTemporales.clear();
+  actualizarAccesosConnect();
+  toast('Acceso retirado del dispositivo.', 'ok');
+}
+function actualizarAccesosConnect() {
+  _refreshConnectSeq++;
+  const accesos = getStoredConsultas();
+  const sigue = id => accesos.some(a=>a.id===id);
+  for (const map of [_estadosConnect,_borradoresMensaje]) {
+    for (const id of map.keys()) if (!sigue(id)) map.delete(id);
+  }
+  if (_publicTrackingCurrent && !accesos.some(a=>a.id===_publicTrackingCurrent.id && a._trackingToken===_publicTrackingCurrent.token)) {
     _publicTrackingCurrent = null;
     document.getElementById('public-track-modal')?.remove();
   }
+  const ref = document.getElementById('suc-ref').textContent;
+  if (ref && !sigue(ref)) resetConnectFormIfSent();
+  document.getElementById('track-code').value = '';
+  document.getElementById('cn-lookup').textContent = '';
   renderConnectList();
-  updateConnectStats();
-  toast('Consulta retirada de este dispositivo', 'ok');
 }
+window.addEventListener('storage', event=>{
+  if (!SESSION && (event.key === CONNECT_STORAGE_KEY || event.key === null)) actualizarAccesosConnect();
+});
+window.addEventListener('pageshow', event=>{
+  if (event.persisted && !SESSION) actualizarAccesosConnect();
+});
 
 /* ══════════════════════════════════════════
    BANDEJA DE RECEPCIÓN — Panel interno
@@ -7550,18 +7632,24 @@ const INBOX_KEY = 'nexlex_inbox_v1';
 let _inboxCache = [];
 let _inboxRevision = 0;
 let _inboxCacheEmpresaUuid = null;
+let _inboxActor = null;
+let _inboxEstado = 'inicial';
+let _inboxParcial = false, _resumenParcial = false;
 function _asegurarEmpresaInbox() {
-  const empresa = SESSION ? getEmpresaUuid() : null;
-  if (!empresa) return null;
-  if (_inboxCacheEmpresaUuid !== empresa) {
-    if (_inboxCacheEmpresaUuid === null) {
-      _inboxCache = Array.isArray(_inboxCache)
-        ? _inboxCache.filter(c => c && (c.empresaId === empresa || c.empresa_id === empresa))
-        : [];
-    } else {
-      _inboxCache = [];
-    }
+  const empresa = SESSION && can('write') ? getEmpresaUuid() : null;
+  const actor = SESSION?.authUserId || SESSION?.id;
+  if (_inboxCacheEmpresaUuid !== empresa || _inboxActor !== actor) {
+    _inboxRevision++;
+    _inboxCache = [];
+    _inboxEstado = 'inicial';
+    _inboxParcial = _resumenParcial = false;
+    _inboxActor = actor;
     _inboxCacheEmpresaUuid = empresa;
+    for (const prefijo of ['inbox','inbox-page']) {
+      const filtro = document.getElementById(prefijo+'-filter');
+      if (filtro) filtro.value = '';
+      document.getElementById(prefijo+'-pending')?.setAttribute?.('aria-pressed','false');
+    }
   }
   return empresa;
 }
@@ -7570,19 +7658,30 @@ function saveInboxCache(list) {
   const empresa = _asegurarEmpresaInbox();
   if (!empresa) return;
   _inboxRevision++;
+  _inboxEstado = 'lista';
   _inboxCache = (Array.isArray(list) ? list : [])
     .filter(c => c && ((!c.empresaId && !c.empresa_id) || (c.empresaId || c.empresa_id) === empresa))
     .map(c => normalizeConsulta({ ...c, empresaId: empresa }));
 }
 async function _leaxRefrescarInboxEmpresa() {
-  const empresa = getEmpresaUuid();
-  if (!_supa || !SESSION || !can('write') || !empresa) return;
+  const empresa = _asegurarEmpresaInbox();
+  if (!empresa) { renderInboxPage(); return; }
   const vigente = _leaxContexto(), revision = ++_inboxRevision;
-  const rows = await _supaGetConsultas();
-  if (!vigente() || revision !== _inboxRevision || rows === null) return;
-  saveInboxCache(rows);
+  _inboxEstado = 'cargando';
+  renderInboxPage();
+  const resultado = await _supaGetConsultas();
+  if (!vigente() || revision !== _inboxRevision) return;
+  if (!resultado) {
+    _inboxEstado = 'error';
+  } else {
+    const resumen = await _resumirRespuestasInbox(resultado.rows,empresa);
+    if (!vigente() || revision !== _inboxRevision) return;
+    _inboxParcial = resultado.parcial;
+    _resumenParcial = !resumen;
+    saveInboxCache(resultado.rows);
+  }
   updateInboxBadge();
-  if (document.getElementById('page-inbox')?.classList.contains('active')) renderInboxPage();
+  renderInboxPage();
 }
 
 async function saveToInbox(consulta) {
@@ -7637,28 +7736,8 @@ function updateInboxBadge() {
 
 function renderInbox() {
   if (!isConnectPrivateMode()) { applyConnectVisibility(); return; }
-  const filter = document.getElementById('inbox-filter')?.value || '';
-  const el     = document.getElementById('inbox-list');
-  const noEl   = document.getElementById('no-inbox');
-  if (!el) return;
-  const vigente = _leaxContexto(), revision = ++_inboxRevision;
-  _supaGetConsultas().then(supaList => {
-    if (!vigente() || revision !== _inboxRevision) return;
-    const merged = supaList ?? getInboxConsultas();
-    if (supaList) {
-      saveInboxCache(merged);
-      updateInboxBadge();
-    }
-    const list = merged;
-    const filtered = filter ? list.filter(c => normalizeConnectEstado(c.estadoInterno) === filter) : list;
-    if (!filtered.length) { if (noEl) noEl.style.display = ''; el.innerHTML = ''; return; }
-    if (noEl) noEl.style.display = 'none';
-    el.innerHTML = filtered.map(raw => {
-      const c = normalizeConsulta(raw); const estadoKey = normalizeConnectEstado(c.estadoInterno || c.estado); const icon = AREA_ICONS[c.tipo] || 'Caso'; const eBadge = `estado-badge-${estadoKey}`; const eLabel = getConnectEstadoLabel(estadoKey);
-      const contactLine = [c.contactos?.tel ? `Tel. ${escapeHtml(c.contactos.tel)}` : '', c.contactos?.wa ? `WhatsApp ${escapeHtml(c.contactos.wa)}` : '', c.contactos?.email ? `Email ${escapeHtml(c.contactos.email)}` : ''].filter(Boolean).join(' · ');
-      return `<div class="inbox-card estado-${estadoKey} ${!c.leida ? 'no-leida' : ''}" id="inbox-card-${c.id}"><div class="inbox-top"><div><div class="inbox-title">${icon} ${escapeHtml(c.tipo)} &middot; ${escapeHtml(c.provincia)} ${!c.leida ? '<span class="crm-notif-pill">No leída</span>' : ''}</div><div class="inbox-ref">Ref: ${escapeHtml(c.id)} &middot; ${escapeHtml(c.fecha)}</div></div><span class="badge ${eBadge}" style="font-size:10px;padding:3px 10px">${eLabel}</span></div><div class="inbox-meta">${c.anonima ? '<span>Anónima</span>' : `<span>${escapeHtml(c.nombre)}</span>`}<span>${escapeHtml(c.horario||'')}</span>${c.archivo ? `<span>Adjunto ${escapeHtml(c.archivo)}</span>` : ''}</div><div class="crm-date-grid"><span>Recepción: ${formatCRMDate(c.fechaRecepcion)}</span><span>Lectura: ${formatCRMDate(c.fechaLectura)}</span><span>Respuesta: ${formatCRMDate(c.fechaRespuesta)}</span></div><div class="crm-assignment-box"><div class="crm-assignment-item"><div class="crm-assignment-label">Abogado asignado</div><div class="crm-assignment-value">${escapeHtml(c.abogadoAsignado || 'Sin asignar')}</div></div><div class="crm-assignment-item"><div class="crm-assignment-label">Fecha asignación</div><div class="crm-assignment-value">${c.fechaAsignacion ? escapeHtml(c.fechaAsignacion) : 'Pendiente'}</div></div><div class="crm-assignment-item"><div class="crm-assignment-label">Estado actual</div><div class="crm-assignment-value">${eLabel}</div></div></div><div class="inbox-desc">${escapeHtml(c.descripcion)}</div>${contactLine ? `<div class="inbox-contact">${contactLine}</div>` : ''}<div class="inbox-actions"><select class="crm-select" onchange="cambiarEstadoInbox('${c.id}',this.value)">${renderEstadoOptions(estadoKey)}</select><button class="btn btn-accent btn-sm" onclick="asignarmeCaso('${c.id}')">Asignarme</button><select class="crm-select" id="reassign-${c.id}">${getLawyerOptionsHtml(c.abogadoAsignado)}</select><button class="btn btn-ghost btn-sm" onclick="reasignarCaso('${c.id}')">Reasignar</button>${!c.leida ? `<button class="btn btn-ghost btn-sm" onclick="marcarConsultaLeida('${c.id}')">Marcar leída</button>` : ''}${estadoKey === 'contratado' && !c.convertidaEnCaso ? `<button class="btn btn-sm" style="background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.3);font-weight:700" onclick="convertirConsultaEnCaso('${c.id}')">📁 Convertir en caso</button>` : ''}${c.convertidaEnCaso ? `<span style="font-size:10px;color:var(--green);font-weight:700">✓ Caso ${escapeHtml(c.casoId||'')} creado</span>` : ''}${c.contactos?.wa ? `<a href="https://wa.me/${c.contactos.wa.replace(/\D/g,'')}" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">WhatsApp</a>` : ''}${c.contactos?.tel ? `<a href="tel:${escapeHtml(c.contactos.tel)}" class="btn btn-ghost btn-sm">Llamar</a>` : ''}${c.contactos?.email ? `<a href="mailto:${escapeHtml(c.contactos.email)}" class="btn btn-ghost btn-sm">Email</a>` : ''}<button class="btn btn-danger btn-sm" onclick="eliminarDeInbox('${c.id}')">Eliminar</button></div></div>`;
-    }).join('');
-  });
+  if (_inboxEstado !== 'cargando') return _leaxRefrescarInboxEmpresa();
+  renderInboxPage();
 }
 
 const _inboxPendientes = new Set();
@@ -7673,7 +7752,7 @@ async function _mutarConsulta(id, cambios, aviso) {
     const ok = eliminar ? await _supaDeleteConsulta(id) : await _supaUpdateConsulta(id, cambios);
     if (!vigente()) return false;
     if (!ok) {
-      renderInboxPage(); renderInbox();
+      renderInboxPage();
       toast('No se confirmó el cambio. Comprueba el estado antes de reintentar.', 'err');
       return false;
     }
@@ -7685,7 +7764,7 @@ async function _mutarConsulta(id, cambios, aviso) {
       if (cambios.estadoInterno === 'respuesta_emitida') item.fechaRespuesta ||= new Date().toISOString();
     }
     saveInboxCache(eliminar ? list.filter(c => c.id !== id) : list);
-    updateInboxBadge(); renderInboxPage(); renderInbox();
+    updateInboxBadge(); renderInboxPage();
     if (aviso) toast(aviso, 'ok');
     return true;
   } finally { _inboxPendientes.delete(clave); }
@@ -7707,24 +7786,28 @@ function reasignarCaso(id) {
 }
 function marcarConsultaLeida(id) { return _mutarConsulta(id,{leida:true}); }
 function buildTimeline(c) { c = normalizeConsulta(c); const estado = normalizeConnectEstado(c.estadoInterno || c.estado); const idx = CONNECT_ESTADOS.findIndex(e => e.key === estado); return CONNECT_ESTADOS.map((step, i) => { const done = i <= idx; const current = i === idx; let title = step.label; let sub = ''; if (step.key === 'asignado') { title = c.abogadoAsignado && c.abogadoAsignado !== 'Sin asignar' ? `Asignado a ${escapeHtml(c.abogadoAsignado)}` : 'Asignado'; sub = c.fechaAsignacion ? `Fecha de asignación: ${escapeHtml(c.fechaAsignacion)}` : 'Pendiente de asignación'; } return `<div class="legal-step ${done ? 'done' : ''} ${current ? 'current' : ''}"><div class="legal-dot">${done ? '&#10003;' : '&#9633;'}</div><div><div class="legal-step-title">${title}</div>${sub ? `<div class="legal-step-sub">${sub}</div>` : ''}</div></div>`; }).join(''); }
-function buscarConsultaPorCodigo() {
-  const code = document.getElementById('track-code')?.value.trim().toUpperCase();
-  const out  = document.getElementById('track-result');
-  if (!out) return;
-  if (!code) { out.innerHTML = '<div class="track-result-card" style="color:var(--fg3)">Ingresa tu código de seguimiento.</div>'; return; }
-  out.innerHTML = '<div class="track-result-card" style="color:var(--fg3)">Buscando...</div>';
-  // El historial de seguimiento público permanece separado de la bandeja.
-  const inbox  = getInboxConsultas();
-  const stored = getStoredConsultas();
-  const local  = inbox.find(x => String(x.id).toUpperCase() === code) || stored.find(x => String(x.id).toUpperCase() === code);
-  if (local) {
-    _renderTrackResult(out, local); return;
+async function buscarConsultaPorCodigo() {
+  if (!SESSION) {
+    const ref = document.getElementById('track-code').value.trim().toUpperCase();
+    const out = document.getElementById('cn-lookup');
+    out.textContent = '';
+    if (!getStoredConsultas().some(x=>x.id===ref && x._trackingToken)) {
+      out.textContent = 'No hay un acceso para esta referencia en este navegador. Revisa el dispositivo desde el que enviaste la consulta.';
+      return;
+    }
+    return openPublicTracking(ref);
   }
-  // Si no está en local, buscar en Supabase
-  _supaFindByCodigo(code).then(found => {
-    if (!found) { out.innerHTML = '<div class="track-result-card" style="color:var(--fg3)">No encontramos una consulta con ese código. Verifica que esté escrito exactamente como lo recibiste.</div>'; return; }
-    _renderTrackResult(out, found);
-  });
+  if (!isConnectPrivateMode()) return;
+  const vigente = _leaxContexto();
+  const input = document.getElementById('office-track-code');
+  const code = input.value.trim().toUpperCase();
+  const out = document.getElementById('track-result');
+  if (!code) { out.textContent = 'Escribe la referencia.'; return; }
+  out.textContent = 'Buscando…';
+  const c = getInboxConsultas().find(x=>x.id===code) || await _supaFindByCodigo(code);
+  if (!vigente() || input.value.trim().toUpperCase() !== code) return;
+  if (c) _renderTrackResult(out,c);
+  else out.textContent = 'No se pudo localizar la consulta en esta oficina.';
 }
 function _renderTrackResult(out, found) {
   const c = normalizeConsulta(found); const estadoKey = normalizeConnectEstado(c.estadoInterno || c.estado);
@@ -7789,9 +7872,16 @@ function hideClienteSug() {
    PATCH: switchConnectTab — agregar inbox
 ══════════════════════════════════════════ */
 function switchConnectTab(tab) {
-  if (tab === 'inbox' && !isConnectPrivateMode()) tab = 'form';
+  if (_connectSubmitting && tab !== _connectActiveTab) return;
+  if ((tab === 'list' && SESSION) || (tab === 'inbox' && !isConnectPrivateMode())) tab = 'form';
+  if (tab !== 'list') _refreshConnectSeq++;
+  else document.getElementById('cn-lookup').textContent = '';
+  if (tab === 'form' && _connectActiveTab === 'list') resetConnectFormIfSent();
   _connectActiveTab = tab;
-  document.querySelectorAll('.connect-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.connect-tab').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed',String(b.id === 'ctab-' + tab));
+  });
   document.getElementById('ctab-' + tab)?.classList.add('active');
   document.getElementById('connect-form-view').style.display  = tab === 'form'  ? '' : 'none';
   document.getElementById('connect-list-view').style.display  = tab === 'list'  ? '' : 'none';
@@ -7808,9 +7898,11 @@ function switchConnectTab(tab) {
 // Sólo en memoria. Un reintento del mismo borrador conserva referencia y prueba de posesión.
 let _connectAttempt = null;
 let _connectSubmitting = false;
+function hayBorradorConnect() {
+  return _connectFile || ['cn-desc','cn-nombre','cn-tel','cn-wa','cn-email','pt-input'].some(id => document.getElementById(id)?.value.trim());
+}
 window.addEventListener('beforeunload', event => {
-  if (!_connectSubmitting && !_connectFile &&
-      !['cn-desc','cn-nombre','cn-tel','cn-wa','cn-email'].some(id => document.getElementById(id)?.value.trim())) return;
+  if (!_connectSubmitting && !hayBorradorConnect()) return;
   event.preventDefault();
   event.returnValue = true;
 });
@@ -7820,36 +7912,37 @@ async function submitConsulta() {
   if (_connectSubmitting || success.classList.contains('visible')) return;
   const errorBox = document.getElementById('cn-error');
   errorBox.textContent = '';
-  if (!_connectCaseType) {
-    toast('Selecciona el tipo de caso', 'err');
-    document.getElementById('case-type-grid').scrollIntoView({ behavior:'smooth', block:'center' });
-    return;
-  }
+  document.querySelectorAll('#connect-form-wrap [aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  const reject = (id, msg) => {
+    errorBox.textContent = msg;
+    const field = id ? document.getElementById(id) : document.querySelector('#case-type-grid button');
+    field?.setAttribute('aria-invalid','true');
+    field?.focus();
+    toast(msg,'err');
+  };
+  if (!_connectCaseType) return reject(null, 'Selecciona el área de tu consulta.');
   const desc = document.getElementById('cn-desc').value.trim();
-  if (desc.length < 20) {
-    toast('Describe tu caso con más detalle (mín. 20 caracteres)', 'err');
-    document.getElementById('cn-desc').focus();
-    return;
-  }
+  if (desc.length < 20 || desc.length > 1500) return reject('cn-desc','Escribe entre 20 y 1500 caracteres sobre tu situación.');
   const contact = (channel, id) => _connectContacts.has(channel) ? document.getElementById(id).value.trim() : '';
   const tel = contact('tel', 'cn-tel');
   const wa = contact('whatsapp', 'cn-wa');
   const email = contact('email', 'cn-email');
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    toast('Revisa el correo electrónico', 'err');
-    document.getElementById('cn-email').focus();
-    return;
-  }
-  if (SESSION && _connectFile) {
-    toast('Quita el adjunto para registrar la consulta interna. Puedes agregarlo desde el expediente.', 'err');
-    return;
-  }
+  const validNumber = value => /^\+?[0-9 ().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g,''));
+  if (tel && !validNumber(tel)) return reject('cn-tel','Revisa el teléfono. Debe tener entre 7 y 15 dígitos.');
+  if (wa && !validNumber(wa)) return reject('cn-wa','Revisa el número de WhatsApp. Debe tener entre 7 y 15 dígitos.');
+  if (email && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return reject('cn-email','Revisa el correo electrónico.');
   if (!tel && !wa && !email) {
-    toast('Ingresa al menos un medio de contacto', 'err');
-    return;
+    if (!_connectContacts.size) toggleContact(document.querySelector('[data-ct="tel"]'));
+    const id = _connectContacts.has('tel') ? 'cn-tel' : _connectContacts.has('whatsapp') ? 'cn-wa' : 'cn-email';
+    return reject(id,'Indica al menos una vía de contacto.');
   }
+  if (SESSION && _connectFile) return reject('cn-remove','Quita el adjunto para registrar la consulta interna.');
+  if (!SESSION && !document.getElementById('cn-consent').checked)
+    return reject('cn-consent','Para atenderte necesitamos tu autorización de contacto.');
+  const remember = !SESSION && document.getElementById('cn-remember').checked;
   const consulta = {
     fecha:       new Date().toLocaleDateString('es-DO', {timeZone:'America/Santo_Domingo', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }),
+    consentimientoContacto: !SESSION,
     anonima:     _connectAnonMode,
     nombre:      _connectAnonMode ? 'Anónimo' : (document.getElementById('cn-nombre').value.trim() || 'Sin nombre'),
     provincia:   document.getElementById('cn-provincia').value || 'No especificada',
@@ -7902,19 +7995,28 @@ async function submitConsulta() {
     if (session !== SESSION || (session && empresa !== getEmpresaUuid())) return;
     if (!persisted) throw new Error('Sin confirmación');
     const notices = [];
-    if (!session && !saveConsulta(consulta)) notices.push('No se pudo guardar el seguimiento permanente en este navegador.');
+    const saved = !session && saveConsulta(consulta, remember);
+    if (remember && !saved) notices.push('Tu navegador no permitió guardar el acceso.');
+    const access = session ? '' : saved
+      ? 'Abre Mis consultas en este navegador durante los próximos 30 días para ver el seguimiento.'
+      : 'Tu acceso a los mensajes termina al cerrar o recargar esta pestaña. La referencia por sí sola no abre el seguimiento.';
     if (consulta._attachmentFailed) notices.push('No se confirmó el adjunto. Contacta al equipo para compartirlo sin repetir la consulta.');
+    resetConnectForm();
     document.getElementById('suc-area').textContent = consulta.tipo;
     document.getElementById('suc-ref').textContent = consulta.id;
-    document.getElementById('suc-notice').textContent = notices.join(' ');
-    resetConnectForm();
+    document.getElementById('suc-notice').textContent = [...notices,access].join(' ');
     form.style.display = 'none';
     success.classList.add('visible');
     success.focus();
-    updateConnectStats();
+    success.scrollIntoView?.({block:'center'});
     if (notices.length) toast(notices.join(' '), 'err');
     else toast('Consulta registrada.', 'ok');
   } catch {
+    if (consulta._status === 400 || consulta._status === 413) {
+      _connectAttempt = null;
+      errorBox.textContent = 'La oficina no pudo aceptar estos datos. Revisa los campos y el archivo adjunto.';
+      return;
+    }
     errorBox.textContent = consulta._status === 429
       ? 'Alcanzaste el límite de envíos. Conserva esta pestaña y vuelve a intentarlo más tarde.'
       : 'No se confirmó la solicitud ' + consulta.id + '. Reintenta desde esta pestaña sin cambiar los datos para conservar la referencia.';
@@ -7934,95 +8036,292 @@ async function submitConsulta() {
    BANDEJA — Página completa de consultas
    (diferente a la vista inline de Connect)
 ══════════════════════════════════════════ */
+function _porAtender(c) {
+  const estado = normalizeConnectEstado(c.estadoInterno);
+  if (estado === 'cerrado' || c.convertidaEnCaso) return false;
+  if (c.ultimoAutor) return c.ultimoAutor === 'cliente';
+  return ['consulta_recibida','en_analisis','asignado'].includes(estado);
+}
+
+function filtrarPorAtender(btn) {
+  btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'));
+  renderInboxPage();
+}
+
+function _fechaInbox(value) {
+  if (typeof value !== 'string') return '—';
+  const local = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (local) value = local[3] + '-' + local[2].padStart(2,'0') + '-' + local[1].padStart(2,'0');
+  if (!/^\d{4}-\d{2}-\d{2}(T.+)?$/.test(value) || !Number.isFinite(Date.parse(value))) return '—';
+  return escapeHtml(formatCRMDate(value));
+}
+
+function _contactosInbox(contactos) {
+  const enlaces = [];
+  for (const key of ['tel','wa','email']) {
+    const value = contactos?.[key];
+    if (typeof value !== 'string' || !value.trim()) continue;
+    const dato = value.trim(), titulo = {tel:'Llamar',wa:'WhatsApp',email:'Correo'}[key];
+    let url = '';
+    if (key === 'email') {
+      if (/^[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,63}$/i.test(dato)) url = 'mailto:' + dato;
+    } else if (/^\+?[\d ().-]+$/.test(dato)) {
+      let numero = dato.replace(/\D/g,'');
+      if (/^(809|829|849)\d{7}$/.test(numero)) numero = '1'+numero;
+      if (/^[1-9]\d{6,14}$/.test(numero)) {
+        url = key === 'wa' ? 'https://wa.me/'+numero : 'tel:' + (dato.startsWith('+') || numero.length===11 ? '+' : '') + numero;
+      }
+    }
+    const texto = titulo + ' · ' + escapeHtml(dato);
+    enlaces.push(url ? `<a href="${escapeHtml(url)}" ${key==='wa'?'target="_blank" rel="noopener noreferrer"':''}>${texto}</a>` : `<span>${texto}</span>`);
+  }
+  return enlaces.join('');
+}
+
+function _tarjetaInbox(c, pagina) {
+  const estado = CONNECT_ESTADOS.some(e => e.key===c.estadoInterno) ? c.estadoInterno : 'consulta_recibida';
+  const icono = Object.hasOwn(AREA_ICONS,c.tipo) ? AREA_ICONS[c.tipo] : '📋';
+  // Las referencias heredadas fuera del formato seguro se muestran sin acciones.
+  const valida = typeof c.id==='string' && /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,79}$/.test(c.id);
+  const contactos = _contactosInbox(c.contactos);
+  return `<article class="inbox-card estado-${estado} ${!c.leida?'no-leida':''}" data-consulta="${escapeHtml(c.id)}">
+    <div class="inbox-top">
+      <div>
+        <div class="inbox-title">${icono} ${c.anonima?'Anónima':escapeHtml(c.nombre || 'Sin nombre')} · ${escapeHtml(c.tipo || 'Consulta')} ${!c.leida?'<span class="crm-notif-pill">No leída</span>':''}</div>
+        <div class="inbox-ref">${escapeHtml(c.id)} · ${escapeHtml(c.provincia)} · ${c.sinFecha?'Fecha no disponible':_fechaInbox(c.fechaRecepcion)}</div>
+      </div>
+      <span class="badge estado-badge-${estado}">${getConnectEstadoLabel(estado)}</span>
+    </div>
+    <div class="inbox-meta">
+      ${_porAtender(c)?'<span class="inbox-priority">Por atender</span>':''}
+      <span>${escapeHtml(c.abogadoAsignado)}</span>
+      ${c.horario?'<span>'+escapeHtml(c.horario)+'</span>':''}
+      ${c.archivo?'<span>Adjunto · '+escapeHtml(c.archivo)+'</span>':''}
+    </div>
+    <div class="inbox-desc">${escapeHtml(c.descripcion)}</div>
+    ${contactos?'<div class="inbox-contact">'+contactos+'</div>':''}
+    ${!valida ? '<div class="inbox-status" data-alert="true">Referencia inválida. Verifica los datos de la consulta.</div>' : `
+    <div class="inbox-actions">
+      <button type="button" class="btn btn-accent btn-sm" onclick="abrirConversacion('${c.id}')">Conversación</button>
+      <select class="crm-select" aria-label="Estado de la consulta" onchange="cambiarEstadoInbox('${c.id}',this.value)">${renderEstadoOptions(estado)}</select>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="asignarmeCaso('${c.id}')">Asignarme</button>
+      ${!c.leida?`<button type="button" class="btn btn-ghost btn-sm" onclick="marcarConsultaLeida('${c.id}')">Marcar leída</button>`:''}
+      ${estado==='contratado'&&!c.convertidaEnCaso?`<button type="button" class="btn btn-green btn-sm" onclick="convertirConsultaEnCaso('${c.id}')">Convertir en caso</button>`:''}
+      ${c.convertidaEnCaso?`<span class="inbox-priority">Caso ${escapeHtml(c.casoId)} creado</span>`:''}
+    </div>
+    <details class="inbox-secondary">
+      <summary>Asignación y seguimiento</summary>
+      <div class="crm-date-grid">
+        <span>Asignación · ${_fechaInbox(c.fechaAsignacion)}</span>
+        <span>Lectura · ${_fechaInbox(c.fechaLectura)}</span>
+        <span>Última respuesta · ${_fechaInbox(c.fechaRespuesta)}</span>
+      </div>
+      <div class="inbox-actions">
+        <select class="crm-select" aria-label="Profesional asignado" id="${pagina?'page-':''}reassign-${c.id}">${getLawyerOptionsHtml(c.abogadoAsignado)}</select>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="reasignarCaso('${c.id}')">Reasignar</button>
+        ${can('delete')?`<button type="button" class="btn btn-danger btn-sm" onclick="eliminarDeInbox('${c.id}')">Eliminar</button>`:''}
+      </div>
+    </details>`}
+  </article>`;
+}
+
 function renderInboxPage() {
-  if (!isConnectPrivateMode()) return;
-  const filterVal = document.getElementById('inbox-page-filter')?.value || ''; let list = getInboxConsultas(); if (filterVal) list = list.filter(c => normalizeConnectEstado(c.estadoInterno) === filterVal);
-  const noEl = document.getElementById('no-inbox-page'); const listEl = document.getElementById('inbox-page-list'); if (!listEl) return;
-  if (!list.length) { if (noEl) noEl.style.display = ''; listEl.innerHTML = ''; return; } if (noEl) noEl.style.display = 'none';
-  const stColors = { consulta_recibida:'var(--green)', asignado:'#22d3ee', en_analisis:'var(--brand)', respuesta_emitida:'var(--amber)', contratado:'var(--orange)', cerrado:'var(--fg3)' };
-  listEl.innerHTML = list.map(raw => { const c = normalizeConsulta(raw); const estadoKey = normalizeConnectEstado(c.estadoInterno || c.estado); const icon = AREA_ICONS[c.tipo] || '??'; const sc = stColors[estadoKey] || 'var(--fg3)'; const sl = getConnectEstadoLabel(estadoKey); const cLine = [c.contactos?.tel ? `Tel. ${escapeHtml(c.contactos.tel)}` : '', c.contactos?.wa ? `WhatsApp ${escapeHtml(c.contactos.wa)}` : '', c.contactos?.email ? `Email ${escapeHtml(c.contactos.email)}` : ''].filter(Boolean).join(' ? ');
-    return `<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:12px;border-left:4px solid ${sc}"><div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap"><div style="width:44px;height:44px;border-radius:var(--radius);background:rgba(79,124,255,.1);border:1px solid var(--brand-line);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${icon}</div><div style="flex:1;min-width:200px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><span style="font-size:13px;font-weight:700;color:var(--fg)">${escapeHtml(c.tipo)} &middot; ${escapeHtml(c.provincia)}</span><span style="font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;background:${sc}22;color:${sc};border:1px solid ${sc}44">${sl}</span>${c.anonima ? '<span style="font-size:10px;color:var(--fg3)">Anónimo</span>' : ''}</div>${!c.leida ? '<span class="crm-notif-pill">No leída</span>' : ''}<div class="crm-date-grid"><span>Recepción: ${formatCRMDate(c.fechaRecepcion)}</span><span>Lectura: ${formatCRMDate(c.fechaLectura)}</span><span>Respuesta: ${formatCRMDate(c.fechaRespuesta)}</span></div><div class="crm-assignment-box" style="margin:8px 0 10px"><div class="crm-assignment-item"><div class="crm-assignment-label">Abogado asignado</div><div class="crm-assignment-value">${escapeHtml(c.abogadoAsignado || 'Sin asignar')}</div></div><div class="crm-assignment-item"><div class="crm-assignment-label">Fecha asignación</div><div class="crm-assignment-value">${c.fechaAsignacion ? escapeHtml(c.fechaAsignacion) : 'Pendiente'}</div></div><div class="crm-assignment-item"><div class="crm-assignment-label">Estado actual</div><div class="crm-assignment-value">${sl}</div></div></div><div style="font-size:12px;color:var(--fg2);line-height:1.65;margin-bottom:8px">${escapeHtml(c.descripcion)}</div>${cLine ? `<div style="font-size:11px;color:var(--fg3);margin-bottom:8px">${cLine}</div>` : ''}<div style="font-size:10.5px;color:var(--fg3)">${escapeHtml(c.fecha)} &middot; Ref: <strong style="color:var(--brand)">${escapeHtml(c.id)}</strong>${c.archivo ? ` &middot; Adjunto ${escapeHtml(c.archivo)}` : ''}</div></div><div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;min-width:180px"><select class="crm-select" onchange="cambiarEstadoInbox('${c.id}', this.value)">${renderEstadoOptions(estadoKey)}</select><button class="btn btn-accent btn-sm" onclick="asignarmeCaso('${c.id}')">Asignarme</button><select class="crm-select" id="page-reassign-${c.id}">${getLawyerOptionsHtml(c.abogadoAsignado)}</select><button class="btn btn-ghost btn-sm" onclick="reasignarCaso('${c.id}')">Reasignar</button>${estadoKey === 'contratado' && !c.convertidaEnCaso ? `<button class="btn btn-sm" style="background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.3);font-weight:700" onclick="convertirConsultaEnCaso('${c.id}')">📁 Convertir en caso</button>` : ''}${c.convertidaEnCaso ? `<span style="font-size:10px;color:var(--green);font-weight:700">✓ Caso ${escapeHtml(c.casoId||'')} creado</span>` : ''}${c.contactos?.wa ? `<a href="https://wa.me/${c.contactos.wa.replace(/\D/g,'')}" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">WhatsApp</a>` : ''}${c.contactos?.tel ? `<a href="tel:${escapeHtml(c.contactos.tel)}" class="btn btn-ghost btn-sm">Llamar</a>` : ''}${c.contactos?.email ? `<a href="mailto:${escapeHtml(c.contactos.email)}" class="btn btn-ghost btn-sm">Email</a>` : ''}<button class="btn btn-danger btn-sm" onclick="eliminarDeInbox('${c.id}');renderInboxPage()">Eliminar</button></div></div></div>`; }).join('');
+  const list = getInboxConsultas();
+  const privada = isConnectPrivateMode() && !!getEmpresaUuid();
+  const cargando = _inboxEstado === 'cargando';
+  for (const prefijo of ['inbox-page','inbox']) {
+    const destino = document.getElementById(prefijo+'-list');
+    const aviso = document.getElementById(prefijo+'-status');
+    const pendientes = document.getElementById(prefijo+'-pending');
+    if (!destino || !aviso || !pendientes) continue;
+    const soloPendientes = pendientes.getAttribute('aria-pressed') === 'true';
+    const estado = document.getElementById(prefijo+'-filter').value;
+    const porEstado = estado ? list.filter(c=>c.estadoInterno===estado) : list;
+    const porAtender = porEstado.filter(_porAtender);
+    const visibles = soloPendientes ? porAtender : porEstado;
+    document.getElementById(prefijo+'-refresh').disabled = cargando || !privada;
+    const tieneDatos = list.length || _inboxEstado === 'lista';
+    pendientes.querySelector('.inbox-count').textContent = tieneDatos ? porAtender.length : '';
+    destino.setAttribute('aria-busy', String(cargando));
+    aviso.dataset.alert = String(_inboxEstado==='error' || _inboxParcial || _resumenParcial || !privada);
+    if (!privada) aviso.textContent = 'Selecciona una oficina con acceso a la bandeja.';
+    else if (cargando) aviso.textContent = 'Actualizando consultas…';
+    else if (_inboxEstado==='error') aviso.textContent = 'No se pudo actualizar la bandeja. '+(list.length?'Se muestran los datos anteriores. ':'')+'Vuelve a intentarlo.';
+    else if (_inboxEstado!=='lista') aviso.textContent = 'Pulsa Actualizar para consultar la bandeja.';
+    else {
+      const resumen = !list.length ? 'Aún no hay consultas en esta oficina.'
+        : !visibles.length ? 'Ninguna consulta coincide con estos filtros.'
+        : visibles.length+' de '+list.length+' consultas';
+      aviso.textContent = resumen + (_inboxParcial?' · Solo se muestran las consultas más recientes.':'')
+        + (_resumenParcial?' · Historial parcial. Cuando falta el último mensaje se usa el estado.':'');
+    }
+    // Conservar la selección de un profesional pendiente al actualizar la lista.
+    const abiertos = new Map();
+    for (const el of destino.querySelectorAll('details[open]')) {
+      const select = el.querySelector('select');
+      abiertos.set(el.closest('article').dataset.consulta, select.value);
+    }
+    destino.innerHTML = privada ? visibles.map(c=>_tarjetaInbox(c,prefijo==='inbox-page')).join('') : '';
+    for (const el of destino.querySelectorAll('details')) {
+      const previo = abiertos.get(el.closest('article').dataset.consulta);
+      if (previo === undefined) continue;
+      el.open = true;
+      const select = el.querySelector('select');
+      if (Array.from(select.options).some(o=>o.value===previo)) select.value=previo;
+    }
+  }
 }
 
 /* ── Modal conversación abogado ↔ cliente ── */
-let _convConsultaId = null;
-async function abrirConversacion(id) {
-  const vigente = _leaxContexto();
-  if (!can('write') || !getEmpresaUuid()) return;
-  if (_convConsultaId !== id) document.getElementById('conv-input').value = '';
-  _convConsultaId = id;
-  const inbox = getInboxConsultas();
-  const c = inbox.find(x => x.id === id);
-  if (!c) return;
-  document.getElementById('conv-titulo').textContent = `${c.tipo} — ${c.provincia}`;
-  document.getElementById('conv-ref').textContent    = `Ref: ${c.id}`;
-  document.getElementById('conv-caso-info').innerHTML =
-    `<strong>${escapeHtml(c.nombre||'Anónimo')}</strong> · ${escapeHtml(c.tipo)} · ${getConnectEstadoLabel(c.estadoInterno||c.estado)}`;
-  document.getElementById('conv-estado-sel').value = normalizeConnectEstado(c.estadoInterno||c.estado);
-  const canalSel = document.getElementById('conv-canal-sel');
-  if (canalSel) canalSel.value = _leaxNotificationSettings.canal_respuesta_default || 'portal_email';
-  const badge = document.getElementById('conv-estado-badge');
-  if (badge) badge.innerHTML = `<span class="badge estado-badge-${normalizeConnectEstado(c.estadoInterno)}">${getConnectEstadoLabel(c.estadoInterno)}</span>`;
-  renderConvThread(c);
-  openModal('modal-conversacion');
-  try {
-    const {data,error}=await _supa.from('consulta_mensajes')
-      .select('id,autor_tipo,autor_nombre,mensaje,created_at')
-      .eq('empresa_id',getEmpresaUuid()).eq('consulta_id',id).order('created_at',{ascending:true});
-    if (!vigente() || _convConsultaId !== id) return;
-    if(!error){
-      c.conversacion=(data||[]).map(m=>({rol:m.autor_tipo==='cliente'?'cliente':'abogado',texto:m.mensaje,fecha:m.created_at,usuario:m.autor_nombre}));
-      renderConvThread(c);
-    }
-  } catch {}
-  setTimeout(() => document.getElementById('conv-input')?.focus(), 100);
+let _convConsultaId = null, _convLectura = 0;
+const _enviosConv = new Set();
+
+function _estadoEnvioConv() {
+  const btn = document.querySelector('#modal-conversacion .conv-input-wrap .btn');
+  if (!btn) return;
+  btn.disabled = _enviosConv.has(contextoVersion + ':' + _convConsultaId);
+  btn.textContent = btn.disabled ? 'Enviando…' : 'Enviar';
 }
 
-function renderConvThread(c) {
+async function abrirConversacion(id) {
+  if (!SESSION || !can('write') || !getEmpresaUuid()) return;
+  const vigente = _leaxContexto(), empresa = getEmpresaUuid(), lectura = ++_convLectura;
+  if (!getInboxConsultas().some(c=>c.id===id)) await _leaxRefrescarInboxEmpresa();
+  if (!vigente() || lectura!==_convLectura) return;
+  const c = getInboxConsultas().find(x=>x.id===id);
+  if (!c) return toast('La consulta no está disponible en esta oficina.', 'err');
+
+  const input = document.getElementById('conv-input');
+  const cambio = _convConsultaId !== id;
+  if (cambio && input.value.trim() && !confirm('Hay una respuesta sin enviar. ¿Descartarla y abrir la otra consulta?')) return;
+  if (cambio) {
+    input.value = '';
+    document.getElementById('conv-canal-sel').value = _leaxNotificationSettings.canal_respuesta_default || 'portal_email';
+  }
+  _convConsultaId = id;
+  document.getElementById('conv-docs').open = false;
+  document.getElementById('conv-docs-list').textContent = '';
+  _estadoEnvioConv();
+  const estado = CONNECT_ESTADOS.some(e=>e.key===c.estadoInterno) ? c.estadoInterno : 'consulta_recibida';
+  document.getElementById('conv-titulo').textContent = [c.tipo,c.provincia].filter(Boolean).join(' · ') || 'Consulta';
+  document.getElementById('conv-ref').textContent = 'Ref. ' + id;
+  document.getElementById('conv-caso-info').innerHTML =
+    `<strong>${escapeHtml(c.anonima?'Anónimo':c.nombre)}</strong> · ${escapeHtml(c.descripcion)}`;
+  if (cambio || !document.getElementById('modal-conversacion').classList.contains('open')) {
+    document.getElementById('conv-estado-sel').value = estado;
+  }
+  document.getElementById('conv-estado-badge').innerHTML = `<span class="badge estado-badge-${estado}">${getConnectEstadoLabel(estado)}</span>`;
   const thread = document.getElementById('conv-thread');
-  const empty  = document.getElementById('conv-empty');
-  const msgs   = c.conversacion || [];
-  if (!thread) return;
-  if (!msgs.length) { if (empty) empty.style.display = ''; thread.innerHTML = ''; return; }
-  if (empty) empty.style.display = 'none';
+  thread.setAttribute('role','log');
+  thread.textContent = 'Cargando conversación…';
+  openModal('modal-conversacion');
+  input.focus();
+  try {
+    const {data,error}=await _supa.from('consulta_mensajes')
+      .select('empresa_id,consulta_id,autor_tipo,mensaje,created_at')
+      .eq('empresa_id',empresa).eq('consulta_id',id).order('created_at',{ascending:false}).limit(100);
+    if (!vigente() || _convConsultaId!==id || lectura!==_convLectura) return;
+    if (error || !Array.isArray(data)) throw new Error();
+    const mensajes = data.filter(m=>m?.empresa_id===empresa && m.consulta_id===id)
+      .map(m=>({rol:m.autor_tipo==='cliente'?'cliente':'abogado',texto:m.mensaje,fecha:m.created_at})).reverse();
+    renderConvThread(mensajes);
+  } catch {
+    if (vigente() && _convConsultaId===id && lectura===_convLectura) {
+      thread.textContent = 'No se pudo cargar la conversación. ';
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-ghost btn-sm';
+      btn.textContent = 'Reintentar';
+      btn.onclick = () => abrirConversacion(id);
+      thread.appendChild(btn);
+    }
+  }
+}
+
+async function cargarAdjuntosConnect() {
+  const empresa = getEmpresaUuid(), id = _convConsultaId, lectura = _convLectura;
+  const vigente = _leaxContexto();
+  const activo = () => vigente() && can('write') && id && _convConsultaId === id && lectura === _convLectura &&
+    document.getElementById('modal-conversacion').classList.contains('open') &&
+    document.getElementById('conv-docs').open && getInboxConsultas().some(c=>c.id===id);
+  if (!activo()) return;
+  const panel = document.getElementById('conv-docs-list');
+  panel.textContent = 'Buscando adjuntos…';
+  try {
+    const docs = await listLegalDocuments({modulo:'connect',consultaId:id});
+    if (!activo()) return;
+    const verificados = docs.filter(d=>d.empresa_id===empresa && d.consulta_id===id && d.modulo==='connect' &&
+      _rutaDocumentoValida(d.storage_path,empresa) && d.storage_path.startsWith(empresa+'/connect/'+id+'/'));
+    panel.textContent = !docs.length ? 'No hay adjuntos registrados.' : !verificados.length ?
+      'No se pudo verificar la ubicación de los adjuntos.' : 'Archivos enviados por el solicitante. Ábrelos con precaución.';
+    for (const doc of verificados) {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-ghost btn-sm';
+      btn.textContent = doc.nombre_original || 'Abrir adjunto';
+      btn.onclick = async () => {
+        if (!activo() || btn.disabled) return;
+        btn.disabled = true;
+        try {
+          const {data,error} = await _supa.storage.from('leax-documentos').createSignedUrl(doc.storage_path,60);
+          if (!activo()) return;
+          const src = _enlaceDocumento(data?.signedUrl);
+          if (error || decodeURIComponent(src.pathname) !== '/storage/v1/object/sign/leax-documentos/'+doc.storage_path) throw new Error();
+          abrirVisorDocumento(src.href,doc.nombre_original,doc.mime_type);
+        } catch { if (activo()) toast('No se pudo abrir el adjunto privado.', 'err'); }
+        finally { btn.disabled = false; }
+      };
+      panel.appendChild(btn);
+    }
+  } catch { if (activo()) panel.textContent = 'No se pudieron consultar los adjuntos. Cierra y abre esta sección para reintentar.'; }
+}
+
+function renderConvThread(msgs) {
+  const thread = document.getElementById('conv-thread');
+  if (!msgs.length) {
+    thread.innerHTML = '<div class="conv-empty">Aún no hay mensajes. Puedes enviar la primera respuesta.</div>';
+    return;
+  }
   thread.innerHTML = msgs.map(m => `
-    <div class="conv-msg ${m.rol||'abogado'}">
-      <div class="conv-who">${m.rol==='cliente'?'Cliente':'Abogado'}</div>
+    <div class="conv-msg ${m.rol==='cliente'?'cliente':'abogado'}">
+      <div class="conv-who">${m.rol==='cliente'?'Cliente':'Equipo legal'}</div>
       <div>${escapeHtml(m.texto)}</div>
-      <div class="conv-time">${m.fecha?new Date(m.fecha).toLocaleTimeString('es-DO',{timeZone:'America/Santo_Domingo',hour:'2-digit',minute:'2-digit'}):''}</div>
+      <div class="conv-time">${_fechaInbox(m.fecha)}</div>
     </div>`).join('');
   thread.scrollTop = thread.scrollHeight;
 }
 
 async function enviarMensajeConv() {
-  if (!can('write')) { toast('Sin permiso', 'err'); return; }
+  if (!SESSION || !can('write')) return toast('Sin permiso', 'err');
   const input = document.getElementById('conv-input');
-  const texto = input?.value.trim();
-  if (!texto || !_convConsultaId) return;
-  const inbox = getInboxConsultas();
-  const c = inbox.find(x => x.id === _convConsultaId);
-  if (!c) return;
-  const btn = document.querySelector('#modal-conversacion .conv-input-wrap .btn');
-  if (btn?.disabled) return;
-  const vigente = _leaxContexto(), id = _convConsultaId;
-  if(btn){btn.disabled=true;btn.textContent='Enviando…';}
+  const texto = input.value.trim(), id = _convConsultaId;
+  const clave = contextoVersion + ':' + id;
+  if (!texto || !id || _enviosConv.has(clave)) return;
+  if (!getInboxConsultas().some(c=>c.id===id)) return toast('Consulta no disponible en esta oficina.', 'err');
+  const canal = document.getElementById('conv-canal-sel').value;
+  if (!['portal','email','portal_email'].includes(canal)) return toast('Selecciona un canal de respuesta.', 'err');
+  const vigente = _leaxContexto();
+  _enviosConv.add(clave);
+  _estadoEnvioConv();
   try {
-    const canal=document.getElementById('conv-canal-sel')?.value||_leaxNotificationSettings.canal_respuesta_default||'portal_email';
-    const {data,error}=await _supa.functions.invoke('leax-consulta-message',{
-      body:{consulta_id:_convConsultaId,mensaje:texto,canal}
-    });
-    if(error||data?.error) throw error||new Error(data.error);
-    if (!vigente() || id !== _convConsultaId) return;
-    if (input?.value.trim() === texto) input.value='';
-    if (document.getElementById('modal-conversacion').classList.contains('open')) await abrirConversacion(id);
+    const {data,error} = await _supa.functions.invoke('leax-consulta-message',{body:{consulta_id:id,mensaje:texto,canal}});
+    if (error || !data?.ok || data.error) throw new Error();
     if (!vigente()) return;
-    if(data?.email_sent) toast(`Mensaje enviado por LEAX y ${data.email_provider==='gmail'?'Gmail':'correo'}.`, 'ok');
+    const actual = getInboxConsultas().find(c=>c.id===id);
+    if (actual) {
+      actual.ultimoAutor = 'abogado';
+      renderInboxPage();
+    }
+    if (id !== _convConsultaId) return;
+    if (input.value.trim() === texto) input.value = '';
+    if (document.getElementById('modal-conversacion').classList.contains('open')) await abrirConversacion(id);
+    if (!vigente() || id!==_convConsultaId) return;
+    if(data.email_sent) toast(`Mensaje enviado por LEAX y ${data.email_provider==='gmail'?'Gmail':'correo'}.`, 'ok');
     else if(canal==='portal') toast('Mensaje enviado por LEAX Connect.', 'ok');
     else toast('Mensaje guardado en LEAX. El envío por correo no se confirmó.', 'err');
-  } catch(e) {
-    toast(e?.message||'No se pudo enviar el mensaje','err');
+  } catch {
+    if (vigente() && id===_convConsultaId) toast('No se confirmó el envío. Revisa la conversación antes de reintentar.', 'err');
   } finally {
-    if(btn){btn.disabled=false;btn.textContent='Enviar';}
+    _enviosConv.delete(clave);
+    if (vigente()) _estadoEnvioConv();
   }
 }
 
@@ -8038,6 +8337,7 @@ function limpiarInbox() {
   if (!can('write')) { toast('Sin permiso', 'err'); return; }
   if (!confirm('¿Vaciar esta vista temporalmente? Las consultas seguirán en la oficina y volverán a aparecer al actualizar.')) return;
   saveInboxCache([]);
+  _inboxEstado = 'vaciada';
   updateInboxBadge();
   renderInboxPage();
   toast('Vista local vaciada', 'ok');
