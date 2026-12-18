@@ -4842,12 +4842,21 @@ async function doLogout() {
   document.getElementById('sa-bar').classList.add('hidden');
   document.getElementById('l-email').value = '';
   document.getElementById('l-pass').value  = '';
-  document.getElementById('login-err').classList.remove('show');
+  const loginError = document.getElementById('login-err');
+  loginError.textContent = '';
+  loginError.classList.remove('show');
   if (window.sChart) { window.sChart.destroy(); window.sChart = null; }
 
   if (activeClient) {
-    try { await activeClient.auth.signOut(); }
-    catch (e) { console.warn('[LEAX] No se pudo cerrar la sesión remota:', e); }
+    try {
+      const { error } = await activeClient.auth.signOut();
+      if (error) throw error;
+    } catch (e) {
+      console.warn('[LEAX] No se pudo cerrar la sesión remota:', e);
+      const err = document.getElementById('login-err');
+      err.textContent = 'No se pudo confirmar el cierre de sesión. Intenta nuevamente antes de compartir este dispositivo.';
+      err.classList.add('show');
+    }
   }
 }
 
