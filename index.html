@@ -14,6 +14,28 @@
 <meta property="og:description" content="Solicita orientación jurídica en República Dominicana y da seguimiento a tu consulta con LEAX Connect.">
 <meta property="og:locale"      content="es_DO">
 
+<meta name="referrer" content="no-referrer">
+<script id="leax-difusion-init">
+// Los códigos de campaña nunca incluyen identidad, materia ni referencia de consulta.
+(() => {
+  const canales = Object.freeze({facebook:'Facebook', instagram:'Instagram', whatsapp:'WhatsApp', web:'Página web'});
+  const piezas = Object.freeze({guia:'Orientación', privacidad:'Privacidad', contacto:'Contacto'});
+  const valida = (canal,pieza) => Object.hasOwn(canales,canal) && Object.hasOwn(piezas,pieza);
+  window.leaxDifusion = Object.freeze({canales,piezas,valida});
+  if (!/^\/(connect\/?)?$/i.test(location.pathname)) return;
+  const params = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  if (params.get('portal')==='1' || params.get('reset')==='1' || params.get('type')==='recovery'
+      || fragment.get('type')==='recovery' || fragment.has('access_token') || params.has('code')) return;
+  if (![...params.keys()].some(k => /^(utm_|fbclid$|gclid$|msclkid$|igshid$|igsh$)/i.test(k))) return;
+  const source = params.getAll('utm_source'), campaign = params.getAll('utm_campaign');
+  if (source.length===1 && campaign.length===1 && valida(source[0],campaign[0])) {
+    window.leaxProcedencia = Object.freeze({canal:source[0],pieza:campaign[0]});
+  }
+  try { history.replaceState(null,'',location.pathname); } catch { /* Referrer-Policy sigue activa. */ }
+})();
+</script>
+
 <!-- Preconexiones para CDNs -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1365,6 +1387,45 @@ body.connect-public-mode #page-connect { display:flex !important; }
 #page-connect :focus-visible, #public-track-modal :focus-visible {outline:2px solid #b3ccff;outline-offset:3px}
 #page-connect [hidden], body.connect-public-mode .cn-office,
 body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-list) {display:none !important}
+#cn-campaign-open[hidden],#cn-campaign [hidden] {display:none!important}
+#cn-campaign {
+  width:min(780px,calc(100% - 24px));max-height:92vh;max-height:92dvh;margin:auto;overflow:auto;
+  background:#131a2b;color:#f4f6ff;border:1px solid #384567;border-radius:18px;padding:clamp(16px,3vw,28px);
+  font-size:14px;line-height:1.5;box-shadow:0 28px 90px #0007;overscroll-behavior:contain
+}
+#cn-campaign::backdrop {background:#030616cc}
+#cn-campaign header,.campaign-field,.campaign-selects,.campaign-body {display:flex;justify-content:space-between;gap:12px;align-items:center}
+#cn-campaign header {padding-bottom:18px;border-bottom:1px solid #35405c}
+#cn-campaign h2 {font-size:22px;line-height:1.2;margin-top:4px}
+#cn-campaign small {color:#e4c498;letter-spacing:.12em;font-weight:700}
+#cn-campaign p {color:#c1cbe2;font-size:13px}
+.campaign-body {align-items:flex-start;gap:24px;padding:20px 0}
+.campaign-editor,.campaign-selects label {min-width:0;flex:1}
+.campaign-editor {display:grid;gap:14px}
+.campaign-art {flex:0 0 32%}
+.campaign-art img {width:100%;height:auto;border-radius:10px;border:1px solid #45547c}
+.campaign-art a {display:block;text-align:center;color:#b5cbff;padding:9px 0;text-underline-offset:3px}
+.campaign-field {flex-wrap:wrap;row-gap:5px}
+#cn-campaign label {font-weight:600}
+#cn-campaign :is(input,select,textarea) {display:block;width:100%;min-width:0;border:1px solid #3b4b70;background:#0b1120;
+  color:inherit;border-radius:8px;padding:10px;font-family:inherit;font-size:14px;line-height:1.45;resize:vertical}
+#cn-campaign select {margin-top:8px}
+#cn-campaign :focus-visible {outline:2px solid #a4bcff;outline-offset:2px}
+#cn-campaign section {border-top:1px solid #35405c;padding-top:16px}
+#cn-insights {margin-top:10px;color:#c5d6ff}
+#cn-insights div {display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #29334d}
+#cn-copied:empty {display:none}
+@media(max-width:640px) {
+  .campaign-body {display:grid;grid-template-columns:100%;gap:12px}
+  .campaign-art {display:flex;align-items:center;gap:12px}
+  .campaign-art img {width:32%}
+  .campaign-art a {text-align:left}
+  #cn-campaign :is(input,textarea,select) {font-size:16px}
+  #cn-campaign h2 {font-size:18px}
+  .campaign-selects {flex-wrap:wrap}
+  .campaign-selects label {min-width:122px}
+}
+
 .cn-header, .connect-body {width:min(100% - 64px,1100px);margin-inline:auto}
 .cn-header {display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff1f}
 .cn-wordmark {display:flex;align-items:center;gap:13px;line-height:1;font-size:19px;letter-spacing:-.025em;color:var(--brand)}
@@ -2023,6 +2084,11 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
 #connect-inbox-view { min-width:0; }
 .inbox-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .inbox-tools .btn, .inbox-tools .crm-select, .inbox-actions .btn, .inbox-actions .crm-select { min-height:34px; max-width:100%; }
+#page-inbox .inbox-tools [hidden] { display:none; }
+#page-inbox .inbox-tools .crm-select { min-width:0; max-width:min(240px,100%); }
+.inbox-actions .inbox-take { background:var(--brand-glow); color:var(--fg); border-color:var(--brand-line); }
+.inbox-reference { color:var(--fg2); font-size:12px; margin:12px 0; }
+.inbox-reference summary { cursor:pointer; }
 .inbox-tools [aria-pressed=true] { background:var(--brand-glow); color:var(--fg); border-color:var(--brand); }
 .inbox-tools .inbox-count { margin-left:5px; color:var(--green); font-variant-numeric:tabular-nums; }
 .inbox-status { color:var(--fg2); font-size:12px; line-height:1.5; margin-bottom:12px; }
@@ -2977,7 +3043,7 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
         <div class="cn-intro">
           <div class="cn-locale">República Dominicana</div>
           <h1>Tu consulta legal,<br><em>en privado.</em></h1>
-          <p>Cuéntanos qué ocurrió. Un abogado de la oficina revisará tu solicitud y podrá contactarte por el medio que elijas.</p>
+          <p>Cuéntanos qué necesitas resolver. LEAX revisará tu solicitud en línea y podrá asignarla a un abogado que trabaje en esa materia.</p>
         </div>
         <svg class="cn-art" viewBox="0 0 380 200" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
           <defs>
@@ -3006,7 +3072,7 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
         </svg>
         <div class="cn-info">
           <h2>Después del envío</h2>
-          <p>Guarda tu referencia. En <strong>Mis consultas</strong> podrás ver el estado y enviar mensajes a la oficina.</p>
+          <p>Tu relato no se publica. Guarda tu referencia y entra en <strong>Mis consultas</strong> para ver el estado y enviar mensajes a LEAX.</p>
           <p>Enviar una consulta no implica contratar servicios ni suspende plazos legales. Si tienes un vencimiento próximo, busca asistencia inmediata.</p>
         </div>
         <div class="cs-info-card cn-office">
@@ -3034,7 +3100,7 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
           <div class="connect-success" id="connect-success" role="status" tabindex="-1">
             <div class="success-icon-wrap" aria-hidden="true">✓</div>
             <h2 class="success-title">Consulta recibida</h2>
-            <p class="success-sub">La oficina recibió tu consulta de <strong id="suc-area"></strong>. Guarda esta referencia para identificarla.</p>
+            <p class="success-sub">LEAX recibió tu consulta de <strong id="suc-area"></strong>. Guarda esta referencia para identificarla.</p>
             <div class="success-ref"><strong id="suc-ref"></strong>
               <button class="btn btn-ghost" onclick="copiarReferenciaConnect()">Copiar</button>
             </div>
@@ -3142,7 +3208,7 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
               </div>
               <button class="anon-toggle" id="anon-toggle" type="button" role="checkbox" aria-checked="false" onclick="toggleAnon()">
                 <span class="anon-checkbox" id="anon-chk"></span>
-                <span class="anon-toggle-text">Omitir mi nombre. La oficina verá mis datos de contacto.</span>
+                <span class="anon-toggle-text">Omitir mi nombre. LEAX verá mis datos de contacto.</span>
               </button>
             </fieldset>
             <details class="cn-attachment cn-public">
@@ -3163,7 +3229,9 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
             </details>
             <div class="cn-public cn-choices">
               <label class="cn-option"><input type="checkbox" id="cn-consent" required autocomplete="off">
-                <span>Autorizo a la oficina a usar estos datos para atender mi consulta y contactarme por los medios que indiqué.</span></label>
+                <span>Autorizo a LEAX a revisar mi consulta, asignarla a un abogado autorizado de su equipo y contactarme por los medios que indiqué.</span></label>
+              <label class="cn-option" id="cn-measure-row" hidden><input type="checkbox" id="cn-measure" autocomplete="off">
+                <span>Permitir que LEAX cuente esta solicitud como recibida desde <strong id="cn-source"></strong> (opcional).<small>Solo se suma el canal y el anuncio al total mensual. LEAX no envía tu consulta a redes sociales.</small></span></label>
               <label class="cn-option"><input type="checkbox" id="cn-remember" autocomplete="off">
                 <span>Guardar el acceso en este navegador hasta 30 días <span>(opcional)</span>.<small>Si marcas esta opción, otras personas que usen este navegador podrían leer tus mensajes. Sin marcar, perderás el acceso al recargar o cerrar la pestaña.</small></span></label>
             </div>
@@ -3218,7 +3286,17 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
     <div class="hbar">
       <span class="hbar-title">Bandeja de consultas · LEAX Connect</span>
       <div class="inbox-tools">
-        <button type="button" class="btn btn-ghost btn-sm" onclick="copiarEnlaceConnect()" title="Comparte el formulario de la oficina receptora de Connect">Copiar enlace público</button>
+        <button type="button" id="cn-campaign-open" class="btn btn-accent btn-sm" hidden onclick="abrirDifusionConnect()">Preparar anuncio</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="copiarEnlaceConnect()" title="Comparte el formulario público de LEAX Connect">Copiar enlace público</button>
+        <select id="inbox-page-materia" aria-label="Filtrar por materia" class="crm-select" onchange="renderInboxPage()">
+          <option value="">Todas las materias</option>
+        </select>
+        <select hidden id="inbox-page-disposicion" aria-label="Filtrar por asignación" class="crm-select" onchange="renderInboxPage()">
+          <option value="">Todas las consultas</option>
+          <option value="pendientes">Por seleccionar</option>
+          <option value="mias">Para mí</option>
+          <option value="asignadas">Asignadas</option>
+        </select>
         <button type="button" id="inbox-page-pending" class="btn btn-ghost btn-sm" aria-pressed="false" onclick="filtrarPorAtender(this)">Por atender<span class="inbox-count"></span></button>
         <select id="inbox-page-filter" aria-label="Filtrar por estado" class="crm-select" onchange="renderInboxPage()">
           <option value="">Todos los estados</option>
@@ -3236,8 +3314,59 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
     <div id="inbox-page-body">
       <div id="inbox-page-status" class="inbox-status" role="status" aria-live="polite"></div>
       <div id="inbox-page-list"></div>
+      <div id="inbox-page-referencias" class="inbox-reference"></div>
     </div>
   </div>
+
+  <dialog id="cn-campaign" aria-labelledby="cn-campaign-title" onclose="document.getElementById('cn-insights').replaceChildren()">
+    <header>
+      <div><small>LEAX CONNECT</small><h2 id="cn-campaign-title">Preparar anuncio</h2></div>
+      <button class="btn btn-ghost" type="button" aria-label="Cerrar" onclick="this.closest('dialog').close()">Cerrar ×</button>
+    </header>
+    <div class="campaign-body">
+      <div class="campaign-editor">
+        <div class="campaign-selects">
+          <label>Canal
+            <select id="cn-channel" onchange="editarDifusionConnect()">
+              <option value="facebook">Facebook</option><option value="instagram">Instagram</option>
+              <option value="web">Página web</option><option value="whatsapp">WhatsApp</option>
+            </select>
+          </label>
+          <label>Mensaje
+            <select id="cn-piece" onchange="editarDifusionConnect()">
+              <option value="guia">Orientación</option><option value="privacidad">Privacidad</option>
+              <option value="contacto">Contacto</option>
+            </select>
+          </label>
+        </div>
+        <div class="campaign-field"><label for="cn-link">Enlace público</label>
+          <button type="button" class="btn btn-ghost btn-sm" aria-label="Copiar enlace del anuncio" onclick="copiarDifusionConnect('cn-link')">Copiar</button>
+          <input id="cn-link" type="url" readonly>
+        </div>
+        <div class="campaign-field"><label for="cn-copy">Texto sugerido</label>
+          <button type="button" class="btn btn-ghost btn-sm" aria-label="Copiar texto sugerido" onclick="copiarDifusionConnect('cn-copy')">Copiar</button>
+          <textarea id="cn-copy" rows="5" readonly></textarea>
+        </div>
+        <div class="campaign-field" id="cn-web" hidden><label for="cn-embed">Enlace HTML para tu web</label>
+          <button type="button" class="btn btn-ghost btn-sm" aria-label="Copiar código HTML" onclick="copiarDifusionConnect('cn-embed')">Copiar</button>
+          <textarea id="cn-embed" rows="3" readonly></textarea>
+        </div>
+        <p id="cn-instruction"></p>
+        <p id="cn-copied" role="status"></p>
+      </div>
+      <div class="campaign-art">
+        <img id="cn-preview" alt="" width="1080" height="1350">
+        <div>
+          <a id="cn-feed" download>Descargar publicación</a>
+          <a id="cn-story" download>Descargar historia</a>
+        </div>
+      </div>
+    </div>
+    <section><h3>Consultas por anuncio este mes</h3>
+      <p>Hora dominicana. Solo se cuentan los envíos confirmados con autorización para la medición.</p>
+      <div id="cn-insights" role="status" aria-live="polite"></div>
+    </section>
+  </dialog>
 
   <!-- FOOTER -->
   <div class="app-footer">
@@ -4061,6 +4190,9 @@ function _leaxContexto() {
   return () => !!sesion && sesion === SESSION && empresa === getEmpresaUuid() && version === contextoVersion;
 }
 function _limpiarVistaPrivada() {
+  _profesionalesInbox = null;
+  document.getElementById('cn-campaign')?.close?.();
+  document.getElementById('cn-insights')?.replaceChildren?.();
   contextoVersion++;
   closeModal('modal-ver-aud');
   resetConnectForm();
@@ -4080,7 +4212,7 @@ function _limpiarVistaPrivada() {
     else if (el.type !== 'radio') el.value = '';
   });
   for (const id of ['editor-area','conv-thread','conv-caso-info','conv-docs-list','conv-ref','conv-titulo','doc-output','ai-result',
-      'inbox-list','inbox-page-list','inbox-status','inbox-page-status','dashboard-clientes-recientes','dashboard-casos-alerta','dashboard-actividad',
+      'inbox-list','inbox-page-list','inbox-page-referencias','inbox-page-materia','inbox-status','inbox-page-status','dashboard-clientes-recientes','dashboard-casos-alerta','dashboard-actividad',
       'leax-plazos-dashboard','gestion-cli-count','gestion-caso-count','cfg-nombre','cfg-email','cfg-empresa',
       'aud-caso','sa-empresa-sel','sa-quick-actions','sa-content-item','ai-sel','nota-sel','gestion-clientes-list','gestion-casos-list','users-list','sa-users-list',
       'sa-empresas-list','sa-empresa-btns','jcatalogo-list','jfav-list','notas-list','ver-aud-body','track-result',
@@ -6673,6 +6805,7 @@ async function _supaInsertConsulta(c) {
         id: row.id,
         request_nonce: c._nonce,
         consentimiento_contacto: c.consentimientoContacto === true,
+        ...(c._difusion ? {difusion:c._difusion} : {}),
         tipo: row.tipo,
         descripcion: row.descripcion,
         provincia: row.provincia,
@@ -6866,20 +6999,45 @@ async function deleteLegalDocument(documento) {
 
 /* Leer todas las consultas desde Supabase (autenticado) */
 async function _supaGetConsultas() {
-  const empresa = getEmpresaUuid(), vigente = _leaxContexto();
-  if (!_supa || !SESSION || !empresa || !can('write')) return null;
+  const empresa = _oficinaInbox(), vigente = _leaxContexto();
+  if (!_supa || !empresa) return null;
+  const abogado = SESSION.rol === 'abogado', actor = SESSION.authUserId || SESSION.id;
+  const columnas = 'id,codigo,tipo,descripcion,provincia,nombre,telefono,whatsapp,email,estado,abogado_asignado,empresa_id,leida,observaciones,fecha_creacion,fecha_actualizacion,convertida_en_caso,cliente_id,caso_id,fecha_conversion';
   try {
-    const { data, error, count } = await _supa.from('consultas')
-      .select('id,codigo,tipo,descripcion,provincia,nombre,telefono,whatsapp,email,estado,abogado_asignado,empresa_id,leida,observaciones,fecha_creacion,fecha_actualizacion,convertida_en_caso,cliente_id,caso_id,fecha_conversion',{count:'exact'})
-      .eq('empresa_id', empresa).order('fecha_creacion', { ascending: false });
+    const leer = (campos) => {
+      let q = _supa.from('consultas').select(campos,{count:'exact'}).eq('empresa_id', empresa);
+      if (abogado) q = q.eq('profesional_asignado_id', actor);
+      return q.order('fecha_creacion', {ascending:false});
+    };
+    let resultado = await leer(columnas+',profesional_asignado_id,fecha_asignacion');
+    if (!vigente()) return null;
+    // Esquema anterior: mantener lectura administrativa sin asignar por nombre.
+    const legado = _adminInbox() && ['42703','PGRST204'].includes(resultado.error?.code);
+    if (legado) resultado = await leer(columnas);
+    const {data,error,count} = resultado;
     if (!vigente() || error || !Array.isArray(data)) return null;
-    const rows = data.filter(row => row?.empresa_id === empresa).map(row => ({
-      ..._rowToConsulta(row), sinFecha:!row.fecha_creacion
-    }));
-    return {rows, parcial:count > rows.length};
+    const rows = data.filter(row => row?.empresa_id === empresa &&
+      (!abogado || (actor && row.profesional_asignado_id === actor))).map(_filaInbox);
+    return {rows, parcial:count > rows.length, legado};
   } catch {
     return null; // Error transitorio, distinto de una bandeja vacía.
   }
+}
+
+function _adminInbox() {
+  return ['admin','superadmin'].includes(SESSION?.rol) && can('write') && !!getEmpresaUuid()
+    && (SESSION.empresaUuid || SESSION.empresaId) === getEmpresaUuid();
+}
+
+function _oficinaInbox() {
+  if (!SESSION || !can('write')) return null;
+  if (['admin','superadmin'].includes(SESSION.rol) && !_adminInbox()) return null;
+  return getEmpresaUuid();
+}
+
+function _filaInbox(row) {
+  return {..._rowToConsulta(row), sinFecha:!row.fecha_creacion,
+    profesionalId:row.profesional_asignado_id || null, fechaAsignacion:row.fecha_asignacion || ''};
 }
 
 // Una consulta adicional por oficina, sin descargar textos de conversaciones.
@@ -6904,30 +7062,34 @@ async function _resumirRespuestasInbox(rows, empresa) {
 
 /* Actualizar campos de una consulta en Supabase */
 async function _supaUpdateConsulta(id, fields) {
-  const empresa = SESSION ? getEmpresaUuid() : null;
-  if (!_supa || !SESSION || !can('write') || !empresa) return;
+  const empresa = _oficinaInbox();
+  if (!_supa || !empresa) return false;
   try {
     const row = {};
     if (fields.estadoInterno !== undefined) row.estado = fields.estadoInterno;
     if (fields.estado !== undefined) row.estado = fields.estado;
-    if (fields.abogadoAsignado !== undefined) row.abogado_asignado = fields.abogadoAsignado;
     if (fields.leida !== undefined) row.leida = fields.leida;
     if (fields.observaciones !== undefined) row.observaciones = fields.observaciones;
     row.fecha_actualizacion = new Date().toISOString();
-    const { data, error } = await _supa.from('consultas').update(row)
-      .eq('id', id).eq('empresa_id', empresa).select('id,empresa_id').single();
+    let q = _supa.from('consultas').update(row).eq('id',id).eq('empresa_id',empresa);
+    if (SESSION.rol==='abogado') q = q.eq('profesional_asignado_id', SESSION.authUserId || SESSION.id);
+    const {data,error} = await q.select('id,empresa_id').single();
     return !error && data?.id === id && data.empresa_id === empresa;
   } catch { return false; }
 }
 
 async function _supaFindByCodigo(codigo) {
-  const empresa = getEmpresaUuid(), vigente = _leaxContexto();
-  if (!_supa || !SESSION || !can('write') || !empresa) return null;
+  const empresa = _oficinaInbox(), vigente = _leaxContexto();
+  if (!_supa || !empresa) return null;
   try {
-    const { data, error } = await _supa.from('consultas')
-      .select('id,codigo,tipo,provincia,nombre,estado,abogado_asignado,fecha_creacion,empresa_id')
-      .eq('empresa_id',empresa).eq('id', codigo.toUpperCase()).maybeSingle();
-    if (!vigente() || error || data?.empresa_id !== empresa) return null;
+    const abogado = SESSION.rol === 'abogado', actor = SESSION.authUserId || SESSION.id;
+    const columnas = 'id,codigo,tipo,provincia,nombre,estado,abogado_asignado,fecha_creacion,empresa_id';
+    let q = _supa.from('consultas').select(abogado ? columnas+',profesional_asignado_id' : columnas)
+      .eq('empresa_id',empresa).eq('id', codigo.toUpperCase());
+    if (abogado) q = q.eq('profesional_asignado_id',actor);
+    const {data,error} = await q.maybeSingle();
+    if (!vigente() || error || data?.empresa_id !== empresa ||
+        (abogado && (!actor || data.profesional_asignado_id !== actor))) return null;
     return _rowToConsulta(data);
   } catch { return null; }
 }
@@ -7008,6 +7170,10 @@ function showPublicConnectMode() {
   document.getElementById('main-app').classList.add('visible');
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-connect')?.classList.add('active');
+  if (window.leaxProcedencia) {
+    document.getElementById('cn-source').textContent = window.leaxDifusion.canales[window.leaxProcedencia.canal];
+    document.getElementById('cn-measure-row').hidden = false;
+  }
   getStoredConsultas(); // Retirar accesos caducados y minimizar el historial heredado.
   document.getElementById('connect-public-login').style.display = '';
   if (_connectActiveTab === 'inbox') _connectActiveTab = 'form';
@@ -7139,7 +7305,15 @@ function saveConsulta(c, remember) {
   return false;
 }
 
+function olvidarProcedenciaConnect() {
+  window.leaxProcedencia = null;
+  document.getElementById('cn-measure').checked = false;
+  document.getElementById('cn-measure-row').hidden = true;
+  document.getElementById('cn-source').textContent = '';
+}
+
 function limpiarConnectPublico() {
+  olvidarProcedenciaConnect();
   _refreshConnectSeq++;
   _accesosTemporales.clear();
   _estadosConnect.clear();
@@ -7159,9 +7333,88 @@ async function copiarReferenciaConnect() {
   try { await navigator.clipboard.writeText(ref); toast('Referencia copiada','ok'); }
   catch { toast('Selecciona la referencia para copiarla.', 'err'); }
 }
+function enlacePublicoConnect() {
+  const origin = document.getElementById('leax-public-origin')?.content || location.origin;
+  const url = new URL('/connect',origin);
+  if (url.protocol !== 'https:' && !['localhost','127.0.0.1'].includes(url.hostname)) throw new Error('Origen no seguro');
+  return url;
+}
+
+function administraDifusionConnect() {
+  return _adminInbox();
+}
+
+function editarDifusionConnect() {
+  if (!administraDifusionConnect()) return;
+  const el = id => document.getElementById(id);
+  const canal = el('cn-channel').value, pieza = el('cn-piece').value;
+  if (!window.leaxDifusion.valida(canal,pieza)) return;
+  const url = enlacePublicoConnect();
+  url.searchParams.set('utm_source',canal);
+  url.searchParams.set('utm_campaign',pieza);
+  const textos = {
+    guia:'Orientación jurídica en línea en República Dominicana. Describe tu situación en LEAX Connect y elige cómo recibir respuesta. Puedes comenzar sin crear una cuenta.',
+    privacidad:'Tu consulta legal, en privado. LEAX revisa cada solicitud para identificar al abogado adecuado. Envía tu consulta desde el formulario privado de LEAX Connect.',
+    contacto:'Teléfono, WhatsApp o correo electrónico. Elige cómo prefieres que LEAX te contacte y sigue tu consulta jurídica en línea desde el mismo navegador.'
+  };
+  const instrucciones = {
+    instagram:'Coloca el enlace en tu biografía o usa el adhesivo de enlace en la historia.',
+    facebook:'Usa el enlace como destino del anuncio o añádelo a tu publicación.',
+    whatsapp:'Comparte el texto y el enlace solo con personas que deseen recibirlos.',
+    web:'Pega el código HTML en tu página. El formulario se abre directamente en LEAX.'
+  };
+  el('cn-copied').textContent = '';
+  el('cn-link').value = url.href;
+  el('cn-copy').value = textos[pieza] + ' Por tu privacidad, evita compartir detalles en comentarios públicos.';
+  el('cn-web').hidden = canal !== 'web';
+  el('cn-embed').value = '<a href="' + url.href.replaceAll('&','&amp;') + '" rel="noreferrer">Solicitar orientación en LEAX Connect</a>';
+  el('cn-instruction').textContent = instrucciones[canal] + ' Comprueba el destino antes de publicar.';
+  el('cn-preview').src = el('cn-feed').href = '/media/' + pieza + '.png';
+  el('cn-preview').alt = 'LEAX Connect · ' + window.leaxDifusion.piezas[pieza];
+  el('cn-story').href = '/media/' + pieza + '-historia.png';
+}
+
+async function copiarDifusionConnect(id) {
+  if (!administraDifusionConnect() || !['cn-link','cn-copy','cn-embed'].includes(id)) return;
+  const campo = document.getElementById(id), estado = document.getElementById('cn-copied');
+  try { await navigator.clipboard.writeText(campo.value); estado.textContent = 'Copiado al portapapeles.'; }
+  catch { campo.focus(); campo.select(); estado.textContent = 'Copia el contenido seleccionado en tu dispositivo.'; }
+}
+
+let _lecturaDifusion = 0;
+async function abrirDifusionConnect() {
+  if (!administraDifusionConnect()) return;
+  const panel = document.getElementById('cn-campaign'), lista = document.getElementById('cn-insights');
+  const vigente = _leaxContexto(), lectura = ++_lecturaDifusion;
+  editarDifusionConnect();
+  panel.showModal();
+  lista.textContent = 'Consultando totales…';
+  const actual = () => vigente() && panel.open && lectura === _lecturaDifusion && administraDifusionConnect();
+  try {
+    const {data,error} = await _supa.rpc('leax_connect_metricas',{p_empresa_id:getEmpresaUuid()});
+    if (!actual()) return;
+    if (error || !Array.isArray(data)) throw new Error('Métricas no disponibles');
+    const mes = _leaxHoyRD().slice(0,7) + '-01';
+    const {valida,canales,piezas} = window.leaxDifusion;
+    lista.replaceChildren();
+    for (const fila of data) {
+      if (fila?.mes !== mes || !valida(fila.canal,fila.pieza) || !Number.isSafeInteger(fila.total) || fila.total<=0) continue;
+      const linea = document.createElement('div'), total = document.createElement('strong');
+      linea.textContent = canales[fila.canal] + ' · ' + piezas[fila.pieza];
+      total.textContent = String(fila.total);
+      linea.append(total);
+      lista.append(linea);
+    }
+    if (!lista.childElementCount) lista.textContent = 'Este mes aún no hay consultas atribuidas a anuncios.';
+  } catch {
+    if (actual()) lista.textContent = 'No se pudieron consultar los totales. Puedes seguir preparando el anuncio.';
+  }
+}
+
+
 async function copiarEnlaceConnect() {
   if (!isConnectPrivateMode() || !getEmpresaUuid()) return;
-  const url = new URL('/connect', location.origin).href;
+  const url = enlacePublicoConnect().href;
   try { await navigator.clipboard.writeText(url); toast('Enlace público de Connect copiado','ok'); }
   catch { prompt('Copia el enlace público de captación',url); }
 }
@@ -7408,7 +7661,7 @@ function ensurePublicTrackingModal() {
         <div id="pt-status" style="margin-bottom:12px"></div>
         <div class="conv-thread" id="pt-thread"><div class="conv-empty">No hay mensajes todavía.</div></div>
         <div class="conv-input-wrap">
-          <textarea class="conv-textarea" id="pt-input" maxlength="5000" aria-label="Mensaje para la oficina" placeholder="Escribe un mensaje al equipo legal..." rows="2"></textarea>
+          <textarea class="conv-textarea" id="pt-input" maxlength="5000" aria-label="Mensaje para LEAX" placeholder="Escribe un mensaje al equipo legal..." rows="2"></textarea>
           <button class="btn btn-accent" id="pt-send" onclick="sendPublicMessage()">Enviar</button>
         </div>
         <div style="font-size:10.5px;color:var(--fg3);margin-top:7px">Mantén privado el acceso a tus mensajes. Cierra el seguimiento cuando termines.</div>
@@ -7504,7 +7757,7 @@ async function loadPublicTracking() {
 
     const msgs=Array.isArray(data.mensajes)?data.mensajes:[];
     const thread=document.getElementById('pt-thread');
-    if(!msgs.length) thread.innerHTML='<div class="conv-empty">Aún no hay mensajes. Las respuestas de la oficina aparecerán aquí.</div>';
+    if(!msgs.length) thread.innerHTML='<div class="conv-empty">Aún no hay mensajes. Las respuestas de LEAX aparecerán aquí.</div>';
     else thread.innerHTML=msgs.map(m=>`
       <div class="conv-msg ${m.autor_tipo==='cliente'?'cliente':'abogado'}">
         <div class="conv-who">${m.autor_tipo==='cliente'?'Tú':'Equipo legal'}</div>
@@ -7519,7 +7772,7 @@ async function loadPublicTracking() {
     if (current !== _publicTrackingCurrent || SESSION) return;
     const status = e?.context?.status;
     document.getElementById('pt-status').textContent = status === 403
-      ? 'El acceso caducó o ya no está disponible. Contacta a la oficina con tu referencia.'
+      ? 'El acceso caducó o ya no está disponible. Contacta a LEAX con tu referencia.'
       : status === 429 ? 'Demasiadas solicitudes. Espera unos minutos antes de volver a intentarlo.'
       : 'No se pudo actualizar el seguimiento. Cierra esta vista y vuelve a intentarlo.';
     document.getElementById('pt-thread').textContent = '';
@@ -7588,7 +7841,7 @@ function renderConnectList() {
 function deleteConsulta(id) { forgetConnectHistory(id); }
 function forgetConnectHistory(id) {
   if (SESSION || !confirm('¿Quitar ' + (id ? 'este acceso' : 'todos los accesos') +
-      ' del navegador? La solicitud seguirá en la oficina. Solo con la referencia no podrás volver a leer los mensajes.')) return;
+      ' del navegador? LEAX conservará la solicitud. Solo con la referencia no podrás volver a leer los mensajes.')) return;
   if (!id || !_accesosTemporales.has(id)) {
     try {
       if (!id) _storage.removeItem(CONNECT_STORAGE_KEY);
@@ -7626,23 +7879,29 @@ window.addEventListener('pageshow', event=>{
 
 /* ══════════════════════════════════════════
    BANDEJA DE RECEPCIÓN — Panel interno
-   Abogados ven todas las consultas recibidas
+   La oficina distribuye las consultas. Cada abogado recibe únicamente las suyas.
 ══════════════════════════════════════════ */
 const INBOX_KEY = 'nexlex_inbox_v1';
 let _inboxCache = [];
 let _inboxRevision = 0;
 let _inboxCacheEmpresaUuid = null;
 let _inboxActor = null;
+let _profesionalesInbox = null;
 let _inboxEstado = 'inicial';
 let _inboxParcial = false, _resumenParcial = false;
 function _asegurarEmpresaInbox() {
-  const empresa = SESSION && can('write') ? getEmpresaUuid() : null;
-  const actor = SESSION?.authUserId || SESSION?.id;
+  const empresa = _oficinaInbox();
+  const actor = (SESSION?.authUserId || SESSION?.id) + ':' + SESSION?.rol;
   if (_inboxCacheEmpresaUuid !== empresa || _inboxActor !== actor) {
     _inboxRevision++;
     _inboxCache = [];
     _inboxEstado = 'inicial';
     _inboxParcial = _resumenParcial = false;
+    _profesionalesInbox = null;
+    for (const id of ['inbox-page-materia','inbox-page-disposicion']) {
+      const filtro = document.getElementById(id);
+      if (filtro) filtro.value = '';
+    }
     _inboxActor = actor;
     _inboxCacheEmpresaUuid = empresa;
     for (const prefijo of ['inbox','inbox-page']) {
@@ -7661,8 +7920,22 @@ function saveInboxCache(list) {
   _inboxEstado = 'lista';
   _inboxCache = (Array.isArray(list) ? list : [])
     .filter(c => c && ((!c.empresaId && !c.empresa_id) || (c.empresaId || c.empresa_id) === empresa))
+    .filter(c => SESSION.rol !== 'abogado' || (c.profesionalId && c.profesionalId === (SESSION.authUserId || SESSION.id)))
     .map(c => normalizeConsulta({ ...c, empresaId: empresa }));
 }
+async function _directorioInbox(empresa) {
+  if (!_adminInbox()) return null;
+  try {
+    const {data,error} = await _supa.rpc('leax_connect_profesionales',{p_empresa_id:empresa});
+    if (error || !Array.isArray(data)) return null;
+    // La RPC devuelve exclusivamente miembros activos autorizados de la oficina.
+    return data.filter(p => typeof p?.nombre === 'string' && p.nombre.trim() &&
+      typeof p.user_id === 'string' && /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(p.user_id) &&
+      (p.activo === undefined || p.activo === true) && (!p.empresa_id || p.empresa_id === empresa) &&
+      (!p.rol || ['admin','abogado','superadmin'].includes(p.rol)));
+  } catch { return null; }
+}
+
 async function _leaxRefrescarInboxEmpresa() {
   const empresa = _asegurarEmpresaInbox();
   if (!empresa) { renderInboxPage(); return; }
@@ -7674,11 +7947,25 @@ async function _leaxRefrescarInboxEmpresa() {
   if (!resultado) {
     _inboxEstado = 'error';
   } else {
-    const resumen = await _resumirRespuestasInbox(resultado.rows,empresa);
+    const [resumen,profesionales] = await Promise.all([
+      _resumirRespuestasInbox(resultado.rows,empresa),
+      resultado.legado ? null : _directorioInbox(empresa)
+    ]);
     if (!vigente() || revision !== _inboxRevision) return;
+    _profesionalesInbox = profesionales;
     _inboxParcial = resultado.parcial;
     _resumenParcial = !resumen;
     saveInboxCache(resultado.rows);
+    // Al reasignarse una consulta el abogado anterior pierde también el hilo abierto.
+    if (SESSION.rol==='abogado' && _convConsultaId && !_inboxCache.some(c=>c.id===_convConsultaId)) {
+      _convConsultaId = null;
+      ++_convLectura;
+      closeModal('modal-conversacion');
+      document.getElementById('conv-input').value = '';
+      for (const id of ['conv-titulo','conv-ref','conv-caso-info','conv-thread','conv-docs-list']) {
+        document.getElementById(id)?.replaceChildren();
+      }
+    }
   }
   updateInboxBadge();
   renderInboxPage();
@@ -7772,14 +8059,81 @@ async function _mutarConsulta(id, cambios, aviso) {
 function cambiarEstadoInbox(id, valor) {
   if (!Object.hasOwn(CONNECT_LEGACY_ESTADOS,valor)) return toast('Estado no válido','err');
   const estado = normalizeConnectEstado(valor);
+  const consulta = getInboxConsultas().find(c=>c.id===id);
+  if (estado==='asignado' && !consulta?.profesionalId) {
+    renderInboxPage();
+    toast('Primero asigna un profesional de la oficina.', 'err');
+    return false;
+  }
   return _mutarConsulta(id,{estadoInterno:estado, leida:true},'Estado actualizado a ' + getConnectEstadoLabel(estado));
 }
-function asignarCaso(id, abogado) {
-  const nombre = (abogado || '').trim();
-  if (!nombre) return toast('Selecciona un abogado', 'err');
-  return _mutarConsulta(id,{estadoInterno:'asignado', abogadoAsignado:nombre, fechaAsignacion:getTodayDO(), leida:true},'Caso asignado a ' + nombre);
+
+function _asignadaInbox(c) {
+  const nombre = String(c.abogadoAsignado || '').trim();
+  // El nombre legado se conserva como referencia, nunca como autorización.
+  return !!c.profesionalId || (!!nombre && nombre.toLowerCase() !== 'sin asignar');
 }
-function asignarmeCaso(id) { return asignarCaso(id, getCurrentLawyerName()); }
+
+function _asignableInbox(c) {
+  return c && !c.convertidaEnCaso && !c.casoId && !c.clienteId &&
+    ['consulta_recibida','asignado','en_analisis','respuesta_emitida'].includes(c.estadoInterno);
+}
+
+async function asignarCaso(id, profesionalId) {
+  if (!_adminInbox()) return false;
+  const consulta = getInboxConsultas().find(c=>c.id===id);
+  const profesional = _profesionalesInbox?.find(p=>p.user_id===profesionalId);
+  const clave = contextoVersion + ':' + id;
+  if (_inboxPendientes.has(clave)) return false;
+  if (!profesional || !_asignableInbox(consulta) || consulta.profesionalId===profesionalId || _inboxEstado!=='lista') {
+    toast('Verifica la consulta y selecciona un profesional activo de tu oficina.', 'err');
+    return false;
+  }
+  const empresa = getEmpresaUuid(), vigente = _leaxContexto();
+  const previa = _asignadaInbox(consulta) ? ' Se reemplazará la asignación anterior.' : '';
+  if (!confirm('¿Asignar la consulta ' + id + ' a ' + profesional.nombre + '?' + previa)) return false;
+  _inboxPendientes.add(clave);
+  try {
+    const {data,error} = await _supa.rpc('leax_connect_asignar',{
+      p_empresa_id:empresa, p_consulta_id:id, p_profesional_id:profesionalId,
+      p_asignado_anterior:consulta.profesionalId || null
+    });
+    if (!vigente() || !_adminInbox()) return false;
+    if (error?.code==='40001' || error?.code==='42501') {
+      await _leaxRefrescarInboxEmpresa();
+      if (vigente()) toast(error.code==='40001' ? 'Otra persona actualizó la asignación. Revisa la bandeja.'
+        : 'No tienes permiso para esta asignación.', 'err');
+      return false;
+    }
+    const esperado = consulta.estadoInterno==='consulta_recibida' ? 'asignado' : consulta.estadoInterno;
+    if (error || !data || data.id!==id || data.empresa_id!==empresa ||
+        data.profesional_asignado_id!==profesionalId || typeof data.abogado_asignado!=='string' ||
+        !data.abogado_asignado.trim() || normalizeConnectEstado(data.estado)!==esperado) {
+      throw new Error();
+    }
+    const lista = getInboxConsultas();
+    const actual = lista.find(x=>x.id===id);
+    if (!actual) return false;
+    Object.assign(actual, {
+      profesionalId, abogadoAsignado:data.abogado_asignado, estadoInterno:esperado,
+      fechaAsignacion:data.fecha_asignacion || '', leida:data.leida===true
+    });
+    saveInboxCache(lista);
+    updateInboxBadge();
+    renderInboxPage();
+    toast('Consulta asignada a ' + data.abogado_asignado, 'ok');
+    return true;
+  } catch {
+    if (vigente()) toast('No se confirmó la asignación. Actualiza la bandeja antes de reintentar.', 'err');
+    return false;
+  } finally { _inboxPendientes.delete(clave); }
+}
+
+function asignarmeCaso(id) {
+  const consulta = getInboxConsultas().find(c=>c.id===id);
+  if (!consulta || _asignadaInbox(consulta)) return false;
+  return asignarCaso(id, SESSION.authUserId || SESSION.id);
+}
 function reasignarCaso(id) {
   const prefijo = document.getElementById('page-inbox')?.classList.contains('active') ? 'page-reassign-' : 'reassign-';
   return asignarCaso(id, document.getElementById(prefijo + id)?.value);
@@ -7990,10 +8344,18 @@ async function submitConsulta() {
     } else {
       consulta._pendingFile = _connectFile;
       consulta._nonce = _connectAttempt.nonce;
+      const origen = window.leaxProcedencia;
+      if (origen && document.getElementById('cn-measure').checked && window.leaxDifusion.valida(origen.canal,origen.pieza)) {
+        consulta._difusion = {canal:origen.canal, pieza:origen.pieza};
+      }
       persisted = await _supaInsertConsulta(consulta);
     }
     if (session !== SESSION || (session && empresa !== getEmpresaUuid())) return;
     if (!persisted) throw new Error('Sin confirmación');
+    if (!session) {
+      delete consulta._difusion;
+      olvidarProcedenciaConnect();
+    }
     const notices = [];
     const saved = !session && saveConsulta(consulta, remember);
     if (remember && !saved) notices.push('Tu navegador no permitió guardar el acceso.');
@@ -8014,7 +8376,7 @@ async function submitConsulta() {
   } catch {
     if (consulta._status === 400 || consulta._status === 413) {
       _connectAttempt = null;
-      errorBox.textContent = 'La oficina no pudo aceptar estos datos. Revisa los campos y el archivo adjunto.';
+      errorBox.textContent = 'LEAX no pudo aceptar estos datos. Revisa los campos y el archivo adjunto.';
       return;
     }
     errorBox.textContent = consulta._status === 429
@@ -8078,12 +8440,63 @@ function _contactosInbox(contactos) {
   return enlaces.join('');
 }
 
+function _referenciasInbox() {
+  const panel = document.getElementById('inbox-page-referencias');
+  if (!panel) return;
+  panel.innerHTML = '';
+  if (!_adminInbox() || SESSION.rol!=='superadmin' || !_adminDirectory.loaded) return;
+  const nombres = (_adminDirectory.profiles || []).filter(p=>p.activo===true && p.empresa_id &&
+    p.empresa_id!==getEmpresaUuid() && p.nombre && ['admin','abogado'].includes(_adminRoleKey(p.rol)))
+    .map(p=>p.nombre);
+  if (!nombres.length) return;
+  panel.innerHTML = `<details><summary>Referencias externas</summary>
+    <p>Solo para consulta. Estas personas no reciben avisos ni acceso a los casos.</p>
+    <ul>${nombres.map(n=>'<li>'+escapeHtml(n)+'</li>').join('')}</ul></details>`;
+}
+
+function _filtrarInbox(list) {
+  const materia = document.getElementById('inbox-page-materia');
+  const disposicion = document.getElementById('inbox-page-disposicion');
+  const seleccion = materia.value;
+  const materias = [...new Set(list.map(c=>String(c.tipo || '').trim()).filter(Boolean))]
+    .sort((a,b)=>a.localeCompare(b,'es'));
+  materia.innerHTML = '<option value="">Todas las materias</option>' +
+    materias.map(m=>`<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+  materia.value = materias.includes(seleccion) ? seleccion : '';
+  disposicion.hidden = !_adminInbox();
+  const filtro = disposicion.hidden ? '' : disposicion.value;
+  return list.filter(c => {
+    if (materia.value && String(c.tipo || '').trim()!==materia.value) return false;
+    if (filtro==='pendientes') return !_asignadaInbox(c) && _asignableInbox(c);
+    if (filtro==='mias') return c.profesionalId===(SESSION.authUserId || SESSION.id);
+    if (filtro==='asignadas') return _asignadaInbox(c);
+    return true;
+  });
+}
+
+function _opcionesProfesionalInbox(profesionales) {
+  const nombres = new Set();
+  const repetidos = new Set();
+  for (const {nombre} of profesionales) {
+    if (nombres.has(nombre)) repetidos.add(nombre);
+    nombres.add(nombre);
+  }
+  return '<option value="">Selecciona un profesional</option>' + profesionales.map(p => {
+    const etiqueta = p.nombre + (repetidos.has(p.nombre) ? ' · '+p.user_id.slice(-6) : '');
+    return `<option value="${escapeHtml(p.user_id)}">${escapeHtml(etiqueta)}</option>`;
+  }).join('');
+}
+
 function _tarjetaInbox(c, pagina) {
   const estado = CONNECT_ESTADOS.some(e => e.key===c.estadoInterno) ? c.estadoInterno : 'consulta_recibida';
   const icono = Object.hasOwn(AREA_ICONS,c.tipo) ? AREA_ICONS[c.tipo] : '📋';
   // Las referencias heredadas fuera del formato seguro se muestran sin acciones.
   const valida = typeof c.id==='string' && /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,79}$/.test(c.id);
   const contactos = _contactosInbox(c.contactos);
+  const asignada = _asignadaInbox(c);
+  const equipo = _adminInbox() && _inboxEstado==='lista' && _asignableInbox(c)
+    ? (_profesionalesInbox || []).filter(p=>p.user_id!==c.profesionalId) : [];
+  const puedoTomar = !asignada && equipo.some(p=>p.user_id===(SESSION.authUserId || SESSION.id));
   return `<article class="inbox-card estado-${estado} ${!c.leida?'no-leida':''}" data-consulta="${escapeHtml(c.id)}">
     <div class="inbox-top">
       <div>
@@ -8104,7 +8517,7 @@ function _tarjetaInbox(c, pagina) {
     <div class="inbox-actions">
       <button type="button" class="btn btn-accent btn-sm" onclick="abrirConversacion('${c.id}')">Conversación</button>
       <select class="crm-select" aria-label="Estado de la consulta" onchange="cambiarEstadoInbox('${c.id}',this.value)">${renderEstadoOptions(estado)}</select>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="asignarmeCaso('${c.id}')">Asignarme</button>
+      ${puedoTomar?`<button type="button" class="btn btn-ghost btn-sm inbox-take" onclick="asignarmeCaso('${c.id}')">Tomar consulta</button>`:''}
       ${!c.leida?`<button type="button" class="btn btn-ghost btn-sm" onclick="marcarConsultaLeida('${c.id}')">Marcar leída</button>`:''}
       ${estado==='contratado'&&!c.convertidaEnCaso?`<button type="button" class="btn btn-green btn-sm" onclick="convertirConsultaEnCaso('${c.id}')">Convertir en caso</button>`:''}
       ${c.convertidaEnCaso?`<span class="inbox-priority">Caso ${escapeHtml(c.casoId)} creado</span>`:''}
@@ -8117,8 +8530,8 @@ function _tarjetaInbox(c, pagina) {
         <span>Última respuesta · ${_fechaInbox(c.fechaRespuesta)}</span>
       </div>
       <div class="inbox-actions">
-        <select class="crm-select" aria-label="Profesional asignado" id="${pagina?'page-':''}reassign-${c.id}">${getLawyerOptionsHtml(c.abogadoAsignado)}</select>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="reasignarCaso('${c.id}')">Reasignar</button>
+        ${equipo.length?`<select class="crm-select" aria-label="Profesional de la oficina" id="${pagina?'page-':''}reassign-${c.id}">${_opcionesProfesionalInbox(equipo)}</select>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="reasignarCaso('${c.id}')">${asignada?'Reasignar':'Asignar'}</button>`:''}
         ${can('delete')?`<button type="button" class="btn btn-danger btn-sm" onclick="eliminarDeInbox('${c.id}')">Eliminar</button>`:''}
       </div>
     </details>`}
@@ -8127,8 +8540,13 @@ function _tarjetaInbox(c, pagina) {
 
 function renderInboxPage() {
   const list = getInboxConsultas();
-  const privada = isConnectPrivateMode() && !!getEmpresaUuid();
+  const privada = isConnectPrivateMode() && !!_oficinaInbox();
+  const anuncio = document.getElementById('cn-campaign-open');
+  if (anuncio) anuncio.hidden = !_adminInbox();
+  const filtradas = _filtrarInbox(list);
+  _referenciasInbox();
   const cargando = _inboxEstado === 'cargando';
+  const sinDirectorio = _adminInbox() && list.length>0 && !_profesionalesInbox?.length;
   for (const prefijo of ['inbox-page','inbox']) {
     const destino = document.getElementById(prefijo+'-list');
     const aviso = document.getElementById(prefijo+'-status');
@@ -8136,14 +8554,15 @@ function renderInboxPage() {
     if (!destino || !aviso || !pendientes) continue;
     const soloPendientes = pendientes.getAttribute('aria-pressed') === 'true';
     const estado = document.getElementById(prefijo+'-filter').value;
-    const porEstado = estado ? list.filter(c=>c.estadoInterno===estado) : list;
+    const base = prefijo==='inbox-page' ? filtradas : list;
+    const porEstado = estado ? base.filter(c=>c.estadoInterno===estado) : base;
     const porAtender = porEstado.filter(_porAtender);
     const visibles = soloPendientes ? porAtender : porEstado;
     document.getElementById(prefijo+'-refresh').disabled = cargando || !privada;
     const tieneDatos = list.length || _inboxEstado === 'lista';
     pendientes.querySelector('.inbox-count').textContent = tieneDatos ? porAtender.length : '';
     destino.setAttribute('aria-busy', String(cargando));
-    aviso.dataset.alert = String(_inboxEstado==='error' || _inboxParcial || _resumenParcial || !privada);
+    aviso.dataset.alert = String(_inboxEstado==='error' || _inboxParcial || _resumenParcial || sinDirectorio || !privada);
     if (!privada) aviso.textContent = 'Selecciona una oficina con acceso a la bandeja.';
     else if (cargando) aviso.textContent = 'Actualizando consultas…';
     else if (_inboxEstado==='error') aviso.textContent = 'No se pudo actualizar la bandeja. '+(list.length?'Se muestran los datos anteriores. ':'')+'Vuelve a intentarlo.';
@@ -8153,13 +8572,16 @@ function renderInboxPage() {
         : !visibles.length ? 'Ninguna consulta coincide con estos filtros.'
         : visibles.length+' de '+list.length+' consultas';
       aviso.textContent = resumen + (_inboxParcial?' · Solo se muestran las consultas más recientes.':'')
-        + (_resumenParcial?' · Historial parcial. Cuando falta el último mensaje se usa el estado.':'');
+        + (_resumenParcial?' · Historial parcial. Cuando falta el último mensaje se usa el estado.':'')
+        + (sinDirectorio?' · Asignación no disponible. Actualiza para verificar los profesionales activos.':'');
     }
+    // No desmontar los controles seleccionados al comenzar una actualización.
+    if (cargando && privada && list.length) continue;
     // Conservar la selección de un profesional pendiente al actualizar la lista.
     const abiertos = new Map();
     for (const el of destino.querySelectorAll('details[open]')) {
       const select = el.querySelector('select');
-      abiertos.set(el.closest('article').dataset.consulta, select.value);
+      abiertos.set(el.closest('article').dataset.consulta, select?.value || '');
     }
     destino.innerHTML = privada ? visibles.map(c=>_tarjetaInbox(c,prefijo==='inbox-page')).join('') : '';
     for (const el of destino.querySelectorAll('details')) {
@@ -8167,7 +8589,7 @@ function renderInboxPage() {
       if (previo === undefined) continue;
       el.open = true;
       const select = el.querySelector('select');
-      if (Array.from(select.options).some(o=>o.value===previo)) select.value=previo;
+      if (select && Array.from(select.options).some(o=>o.value===previo)) select.value=previo;
     }
   }
 }

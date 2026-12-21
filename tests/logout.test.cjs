@@ -15,13 +15,14 @@ for(const mode of ['success','returned-error','rejection','no-client']){
   const ctx={
     contextoVersion:0, _tareaSinGuardar:()=>false, closeModal(){}, resetConnectForm(){}, _notificationDefaults:{},editorModificado:false,
     savedDocs:{},borradoresPorOficina:new Map(),_leaxPlazosAvisos:new Set(['fake']),
-    _inboxCache:[{id:'secret'}], _gestionCasosCache:[{id:'secret'}],
+    _profesionalesInbox:[{nombre:'privado'}], _inboxCache:[{id:'secret'}], _gestionCasosCache:[{id:'secret'}],
     _adminDirectory:{loaded:true,profiles:['secret']}, DB_NOTAS:{secret:1},
     SESSION:{empresaUuid:'fictional-office-A'},window:{_saViewEmpresa:'fake',_saViewEmpresaUuid:'fictional-office-A',sChart:{destroy(){destroyed++;}}},document:{getElementById:get,querySelectorAll:()=>[],querySelector:get},stopInternalNotifications(){stopped++;},clearAllIntervals(){cleared++;},console:{warn(){}},_supa:mode==='no-client'?null:{auth:{async signOut(){calls++;if(mode==='rejection')throw Error('fake');return {error:mode==='returned-error'?Error('fake'):null};}}}};
   vm.createContext(ctx);
   const inicio = html.indexOf('function _limpiarVistaPrivada()');
   vm.runInContext(html.slice(inicio,html.indexOf('\n}', inicio)+2),ctx);
-  get('editor-area').textContent='privado';
+  const datos=['editor-area','inbox-page-referencias','inbox-page-materia','cn-insights'];
+  for (const id of datos) get(id).textContent='privado';
   await vm.runInContext(match[0]+'\ndoLogout()',ctx);
   assert.equal(ctx.SESSION,null);
   assert.equal(ctx.contextoVersion,1);
@@ -31,7 +32,8 @@ for(const mode of ['success','returned-error','rejection','no-client']){
   assert.equal(ctx._inboxCache.length,0);
   assert.equal(ctx._gestionCasosCache.length,0);
   assert.equal(Object.keys(ctx.DB_NOTAS).length,0);
-  assert.equal(get('editor-area').textContent,'');
+  assert.equal(ctx._profesionalesInbox,null);
+  for (const id of datos) assert.equal(get(id).textContent,'');
   assert.equal(ctx.window._saViewEmpresa,null);
   assert.equal(ctx.window._saViewEmpresaUuid,null);
   assert.equal(stopped,1);assert.equal(cleared,1);assert.equal(destroyed,1);

@@ -18,7 +18,7 @@
         },
         {
           "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
+          "value": "no-referrer"
         },
         {
           "key": "Permissions-Policy",
@@ -49,6 +49,14 @@
   ],
   "rewrites": [
     {
+      "source": "/connect",
+      "destination": "/connect/index.html"
+    },
+    {
+      "source": "/connect/",
+      "destination": "/connect/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -58,7 +66,7 @@
       "integration/main-develop-20261211": false
     }
   },
-  "buildCommand": "mkdir -p dist && cp index.html dist/index.html",
+  "buildCommand": "node scripts/build.cjs",
   "outputDirectory": "dist",
   "installCommand": ""
 }

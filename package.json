@@ -1,12 +1,13 @@
 {
   "name": "leax-sjt",
   "private": true,
-  "version": "2.1.0-rc.2",
+  "version": "2.1.0-rc.3",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "build": "node scripts/build.cjs",
+    "media": "node scripts/media.cjs",
     "test": "node --test --test-isolation=none tests/*.test.cjs",
     "test:browser": "node tests/browser.cjs"
   },

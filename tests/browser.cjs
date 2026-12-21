@@ -37,6 +37,11 @@ function installFixtures() {
           async signInWithPassword({email, password}) {
             log.push(['login',email]);
             if (password === 'invalida') return { error:new Error('Credenciales no válidas') };
+            if (window.testRole) {
+              user.id = profile.user_id = '00000000-0000-4000-8000-000000000001';
+              profile.rol = window.testRole;
+              localStorage.setItem('nexlex_onboarding_v1_' + user.id, '{"completed":true}');
+            }
             profile.activo = email !== 'inactivo@example.test';
             return { data:{user:{...user,email}} };
           },
@@ -48,6 +53,10 @@ function installFixtures() {
         },
         channel() { return { on(){return this;}, subscribe(){return this;} }; },
         removeChannel() {},
+        async rpc(name, params) {
+          log.push(['rpc',name,params]);
+          return {data:[]};
+        },
         from(table) {
           log.push(['query',table]);
           return {
@@ -63,6 +72,7 @@ function installFixtures() {
             if (name === 'leax-connect-submit') {
               const attempts = window.submissions ||= [];
               attempts.push({id:body.id, nonce:body.request_nonce});
+              (window.publicBodies ||= []).push(structuredClone(body));
               if (window.loseFirstReply && attempts.length===1) return {error:new Error('Respuesta perdida')};
               if (window.deferSubmit) await new Promise(resolve=>window.finishSubmit=resolve);
               return {data:{ok:true, tracking_token:'seguimiento-ficticio', id:body.id,
@@ -97,7 +107,7 @@ function installFixtures() {
   };
 }
 
-async function open(t, width, route) {
+async function open(t, width, route, {campaign=false}={}) {
   const context = await browser.newContext({
     offline:true, serviceWorkers:'block', viewport:{width,height:844}, isMobile:width<600, hasTouch:width<600
   });
@@ -106,6 +116,19 @@ async function open(t, width, route) {
     const url = new URL(request.request().url());
     if (url.origin === origin && request.request().resourceType()==='document')
       return request.fulfill({headers,contentType:'text/html; charset=utf-8',body:html});
+    if (url.origin === origin && /^\/media\/(?:portada|(?:guia|privacidad|contacto)(?:-historia)?)\.png$/.test(url.pathname) && !url.search) {
+      const file = path.join(__dirname,'..',url.pathname);
+      if (fs.existsSync(file)) return request.fulfill({path:file,contentType:'image/png'});
+      unexpected.push(url.pathname);
+      return request.abort();
+    }
+    if (campaign) {
+      const kind = request.request().resourceType();
+      const asset = (kind === 'script' && ['cdn.jsdelivr.net','cdnjs.cloudflare.com'].includes(url.hostname)) ||
+        (kind === 'stylesheet' && url.hostname==='fonts.googleapis.com') ||
+        (kind === 'font' && url.hostname==='fonts.gstatic.com');
+      if (!asset || /fbclid|utm_|click-ficticio|detalle-ficticio/i.test(url.href)) unexpected.push([kind,url.origin]);
+    }
     if (['xhr','fetch'].includes(request.request().resourceType())) unexpected.push(url.origin);
     return request.abort();
   });
@@ -470,8 +493,8 @@ test('Connect · bandeja privada, horario, adjuntos de la consulta y firma tempo
     const ruta=empresa_id+'/connect/'+id+'/prueba.pdf';
     const valido={modulo:'connect',empresa_id,consulta_id:id,storage_path:ruta,nombre_original:'Adjunto ficticio.pdf',mime_type:'application/pdf'};
     const rows={
-      consultas:[{id,empresa_id,estado:'consulta_recibida',nombre:'Pilar Ficticia',tipo:'Civil',observaciones:'Horario de contacto: Mañana (8am – 12pm)'},
-        {id:'LX-OTRAPRUEBA',empresa_id,estado:'cerrado',nombre:'Cerrada'}],
+      consultas:[{id,empresa_id,profesional_asignado_id:SESSION.authUserId,estado:'consulta_recibida',nombre:'Pilar Ficticia',tipo:'Civil',observaciones:'Horario de contacto: Mañana (8am – 12pm)'},
+        {id:'LX-OTRAPRUEBA',empresa_id,profesional_asignado_id:SESSION.authUserId,estado:'cerrado',nombre:'Cerrada'}],
       consulta_mensajes:[],
       documentos:[valido,{...valido,consulta_id:'LX-OTRA'},{...valido,empresa_id:'B'},{...valido,storage_path:empresa_id+'/connect/LX-OTRA/otra.pdf'}]
     };
@@ -509,4 +532,263 @@ test('Connect · al retirar el archivo no se envía el formulario, incluso con t
   assert.equal(await p.evaluate(()=>calls.length),0);
   assert.equal(await p.inputValue('#cn-desc'),story);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+});
+
+const campaignQuery = 'utm_source=facebook&utm_campaign=privacidad&fbclid=click-ficticio&utm_content=detalle-ficticio';
+const trackingExtras = /fbclid|utm_|click-ficticio|detalle-ficticio/i;
+
+async function noCampaignStorage(p) {
+  assert.deepEqual(await p.context().cookies(),[]);
+  const data = await p.evaluate(() => JSON.stringify([localStorage,sessionStorage,history.state]));
+  assert.doesNotMatch(data,trackingExtras);
+  assert.doesNotMatch(data,/facebook|instagram|privacidad|difusion/i);
+}
+
+test('Difusión · consentimiento separado, atribución mínima una sola vez y sin rastreo', async t=>{
+  const p = await open(t,390,'/connect?' + campaignQuery,{campaign:true});
+  await p.waitForSelector('#cn-measure');
+  assert.equal(p.url(),origin+'/connect');
+  assert.equal(await p.isChecked('#cn-measure'),false);
+  assert.equal(await p.isVisible('#cn-campaign-open'),false);
+  await p.evaluate(() => document.getElementById('cn-campaign-open')?.click());
+  assert.equal(await p.isVisible('#cn-campaign'),false);
+  assert.equal(await p.evaluate(() => calls.length),0);
+  await noCampaignStorage(p);
+  await fillConnect(p);
+  await p.check('#cn-measure');
+  await p.check('#cn-remember');
+  await p.click('#btn-connect-submit');
+  assert.equal(await p.evaluate(() => calls.length),0,'Medición y contacto requieren decisiones separadas');
+  await p.check('#cn-consent');
+  await p.click('#btn-connect-submit');
+  const first=await submittedRef(p);
+  const body=await p.evaluate(() => publicBodies[0]);
+  assert.deepEqual(body.difusion,{canal:'facebook',pieza:'privacidad'});
+  assert.doesNotMatch(JSON.stringify(body),trackingExtras);
+  await inspectStorage(p,first,true);
+  await noCampaignStorage(p);
+
+  await p.locator('#connect-success').getByRole('button',{name:'Nueva consulta'}).click();
+  assert.equal(await p.isVisible('#cn-measure'),false);
+  await fillConnect(p);
+  await p.check('#cn-consent');
+  await p.click('#btn-connect-submit');
+  assert.notEqual(await submittedRef(p),first);
+  const second=await p.evaluate(() => publicBodies[1]);
+  assert.equal(second.difusion ?? null,null);
+  assert.doesNotMatch(JSON.stringify(second),/facebook|privacidad|fbclid|utm_/i);
+  await noCampaignStorage(p);
+});
+
+test('Difusión · enlaces válidos sin permiso de medición no comparten la campaña',async t=>{
+  const p=await open(t,1280,'/connect?' + campaignQuery,{campaign:true});
+  await p.waitForSelector('#cn-measure');
+  await fillConnect(p);
+  await p.check('#cn-consent');
+  await p.click('#btn-connect-submit');
+  await submittedRef(p);
+  const body=await p.evaluate(() => publicBodies[0]);
+  assert.equal(body.difusion ?? null,null);
+  assert.doesNotMatch(JSON.stringify(body),/facebook|privacidad|fbclid|utm_/i);
+  await noCampaignStorage(p);
+});
+
+test('Difusión · lista de canales y piezas, entradas incompletas y rutas protegidas',async t=>{
+  const p=await open(t,390,'/connect',{campaign:true});
+  for(const [query,valid] of [
+    ['utm_source=instagram&utm_campaign=guia',true],
+    ['utm_source=whatsapp&utm_campaign=contacto',true],
+    ['utm_source=web&utm_campaign=privacidad',true],
+    ['utm_source=facebook',false],
+    ['utm_source=facebook&utm_source=web&utm_campaign=guia',false],
+    ['utm_source=facebook&utm_campaign=guia&utm_campaign=contacto',false],
+    ['utm_campaign=guia',false],
+    ['utm_source=desconocido&utm_campaign=contacto',false],
+    ['utm_source=web&utm_campaign=desconocida',false],
+    ['utm_source=%3Ciframe%3E&utm_campaign=privacidad',false],
+  ]) {
+    await p.goto(origin+'/connect?'+query);
+    await p.waitForSelector('#cn-nombre');
+    assert.equal(p.url(),origin+'/connect');
+    assert.equal(await p.isVisible('#cn-measure'),valid,query);
+    if (valid) assert.equal(await p.isChecked('#cn-measure'),false);
+    assert.equal(await p.evaluate(() => calls.length),0);
+  }
+  await p.goto(origin+'/app?reset=1&'+campaignQuery);
+  await p.waitForSelector('#leax-recovery-email');
+  assert.equal(await p.evaluate(() => authOptions.detectSessionInUrl),true);
+  assert.equal(await p.isVisible('#cn-measure'),false);
+  await p.goto(origin+'/?portal=1&'+campaignQuery);
+  await p.waitForSelector('#cp-email');
+  assert.equal(await p.isVisible('#main-app'),false);
+  assert.equal(await p.isVisible('#cn-measure'),false);
+  await noCampaignStorage(p);
+});
+
+async function openOffice(t, width, role) {
+  const p=await open(t,width,'/app',{campaign:true});
+  await p.evaluate(role=>window.testRole=role,role);
+  await p.fill('#l-email','profesional@example.test');
+  await p.fill('#l-pass','clave-ficticia');
+  await p.press('#l-pass','Enter');
+  await p.waitForSelector('#page-inicio.active');
+  return p;
+}
+
+for(const width of [1280,390]) test('Difusión ' + width + ' · enlace y texto de LEAX, inserción segura y métricas del mes dominicano',async t=>{
+  const p=await openOffice(t,width,'admin');
+  // En Santo Domingo aún es 31 de diciembre.
+  await p.clock.setFixedTime(new Date('2027-01-01T02:00:00Z'));
+  await p.evaluate(()=>{
+    window.metricRequests=[];
+    const original = _supa.rpc;
+    _supa.rpc=async(name,params)=>{
+      if(name!=='leax_connect_metricas') return original(name,params);
+      metricRequests.push({name,params});
+      return {data:[
+        {mes:'2026-12-01',canal:'facebook',pieza:'guia',total:3},
+        {mes:'2026-11-01',canal:'web',pieza:'contacto',total:817},
+        {mes:'2027-01-01',canal:'instagram',pieza:'privacidad',total:919}
+      ]};
+    };
+    goPage('inbox');
+  });
+  await p.click('#page-inbox #cn-campaign-open');
+  const panel=p.locator('#cn-campaign');
+  await panel.waitFor();
+  assert.equal(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+  const insights=p.locator('#cn-insights');
+  await p.waitForFunction(()=>/\b3\b/.test(document.getElementById('cn-insights')?.innerText || ''));
+  assert.deepEqual(await p.evaluate(()=>metricRequests),[{
+    name:'leax_connect_metricas',params:{p_empresa_id:'00000000-0000-4000-8000-00000000000a'}
+  }]);
+  assert.match(await insights.innerText(),/facebook/i);
+  assert.doesNotMatch(await insights.innerText(),/817|919/);
+  await p.selectOption('#cn-channel','facebook');
+  for(const piece of ['guia','contacto','privacidad']) {
+    await p.selectOption('#cn-piece',piece);
+    const preview=p.locator('#cn-preview');
+    await preview.evaluate(el=>el.decode());
+    assert.equal(await preview.getAttribute('src'),'/media/'+piece+'.png');
+    assert.equal(await p.getAttribute('#cn-feed','href'),'/media/'+piece+'.png');
+    assert.equal(await p.getAttribute('#cn-story','href'),'/media/'+piece+'-historia.png');
+  }
+  assert.equal(await p.isVisible('#cn-embed'),false);
+  for (const channel of ['facebook','web']) {
+    await p.selectOption('#cn-channel',channel);
+    const link=await p.inputValue('#cn-link');
+    const url=new URL(link);
+    assert.equal(url.origin+url.pathname,origin+'/connect');
+    assert.equal(url.hash,'');
+    assert.equal(url.searchParams.size,2);
+    assert.equal(url.searchParams.get('utm_source'),channel);
+    assert.equal(url.searchParams.get('utm_campaign'),'privacidad');
+    for (const selector of ['#cn-link','#cn-copy',...(channel==='web'?['#cn-embed']:[])]) {
+      assert.equal(await p.isVisible(selector),true);
+      assert.equal(await p.locator(selector).evaluate(el=>el.readOnly),true);
+      const content=await p.inputValue(selector);
+      assert.ok(content.trim());
+      assert.doesNotMatch(content,/iframe|<script|@example\.test|00000000-0000|Alba Simulada|profesional-prueba|fbclid|utm_content/i);
+    }
+  }
+  const embed=await p.inputValue('#cn-embed');
+  assert.ok(embed.replaceAll('&amp;','&').includes(await p.inputValue('#cn-link')));
+  assert.equal(await panel.locator('iframe,script').count(),0);
+  await p.keyboard.press('Escape');
+  await panel.waitFor({state:'hidden'});
+});
+
+const officeId='00000000-0000-4000-8000-00000000000a';
+const ownId='00000000-0000-4000-8000-000000000001';
+const colleagueId='00000000-0000-4000-8000-000000000002';
+
+async function openAssignments(t, role) {
+  const p=await openOffice(t,1280,role);
+  await p.evaluate(({officeId,ownId,colleagueId})=>{
+    // Las filas fuera de alcance comprueban la vista defensiva. RLS requiere pruebas separadas.
+    const base={empresa_id:officeId,estado:'consulta_recibida',tipo:'Civil',leida:false,
+      fecha_creacion:'2026-12-01T12:00:00Z',profesional_asignado_id:null,abogado_asignado:'Sin asignar'};
+    const rows=[
+      {...base,id:'LX-PRUEBA',nombre:'Paula Disponible'},
+      {...base,id:'LX-SEGUNDA',nombre:'Samuel Pendiente',tipo:'Laboral'},
+      {...base,id:'LX-TERCERA',nombre:'Marcela Asignada',tipo:'Penal',estado:'asignado',
+        profesional_asignado_id:ownId,abogado_asignado:'Alba Simulada'},
+      {...base,id:'LX-CUARTA',nombre:'Elena Derivada',estado:'en_analisis',
+        profesional_asignado_id:colleagueId,abogado_asignado:'Andrea Ficticia'},
+      {...base,id:'LX-QUINTA',nombre:'Camila Cerrada',estado:'cerrado'},
+      {...base,id:'LX-AJENA',nombre:'Otra Oficina',empresa_id:'00000000-0000-4000-8000-00000000000b'}
+    ];
+    const staff=[{user_id:ownId,nombre:'Alba Simulada'},{user_id:colleagueId,nombre:'Andrea Ficticia'}];
+    window.assignments=[];
+    const from=_supa.from.bind(_supa);
+    _supa.from=table=>{
+      const query=from(table);
+      if (table==='consultas') query.data=structuredClone(rows);
+      return query;
+    };
+    const original=_supa.rpc.bind(_supa);
+    _supa.rpc=async(name,params)=>{
+      if(name==='leax_connect_profesionales') return {data:staff};
+      if(name!=='leax_connect_asignar') return original(name,params);
+      assignments.push(params);
+      const row=rows.find(item=>item.id===params.p_consulta_id);
+      const target=staff.find(user=>user.user_id===params.p_profesional_id);
+      if (!row || !target || row.empresa_id!==params.p_empresa_id ||
+          row.profesional_asignado_id!==params.p_asignado_anterior) return {error:new Error('Conflicto')};
+      Object.assign(row,{profesional_asignado_id:target.user_id,abogado_asignado:target.nombre,
+        fecha_asignacion:'2026-12-12T13:00:00Z',leida:true,estado:'asignado'});
+      return {data:structuredClone(row)};
+    };
+    goPage('inbox');
+  },{officeId,ownId,colleagueId});
+  return p;
+}
+
+test('Bandeja · selección por materia, toma y reasignación con rol administrador',async t=>{
+  const p=await openAssignments(t,'admin');
+  const list=p.locator('#inbox-page-list');
+  const available=list.locator('article').filter({hasText:'Paula Disponible'});
+  await available.waitFor();
+  assert.doesNotMatch(await list.innerText(),/Otra Oficina/);
+  const closed=list.locator('article').filter({hasText:'Camila Cerrada'});
+  assert.equal(await closed.getByRole('button',{name:'Tomar consulta'}).count(),0);
+  await p.selectOption('#inbox-page-disposicion','pendientes');
+  assert.equal(await list.locator('article').count(),2);
+  await p.selectOption('#inbox-page-materia','Civil');
+  assert.equal(await list.locator('article').count(),1);
+  p.once('dialog',d=>d.accept());
+  await available.getByRole('button',{name:'Tomar consulta'}).click();
+  await available.waitFor({state:'hidden'});
+  await p.selectOption('#inbox-page-disposicion','mias');
+  await available.waitFor();
+  assert.match(await available.innerText(),/Alba Simulada/);
+  assert.deepEqual(await p.evaluate(()=>assignments),[{
+    p_empresa_id:officeId,p_consulta_id:'LX-PRUEBA',p_profesional_id:ownId,p_asignado_anterior:null
+  }]);
+  await available.locator('details summary').click();
+  await p.selectOption('#page-reassign-LX-PRUEBA',colleagueId);
+  p.once('dialog',d=>d.accept());
+  await available.getByRole('button',{name:'Reasignar',exact:true}).click();
+  await available.waitFor({state:'hidden'});
+  await p.selectOption('#inbox-page-disposicion','asignadas');
+  await available.waitFor();
+  assert.match(await available.innerText(),/Andrea Ficticia/);
+  assert.deepEqual(await p.evaluate(()=>assignments.slice(1)),[{
+    p_empresa_id:officeId,p_consulta_id:'LX-PRUEBA',p_profesional_id:colleagueId,p_asignado_anterior:ownId
+  }]);
+});
+
+test('Bandeja · abogado solo ve sus consultas sin controles de asignación ni difusión',async t=>{
+  const p=await openAssignments(t,'abogado');
+  const list=p.locator('#inbox-page-list');
+  await list.getByText(/Marcela Asignada/).first().waitFor();
+  assert.equal(await list.locator('article').count(),1);
+  assert.doesNotMatch(await list.innerText(),/Disponible|Samuel|Elena|Camila|Otra Oficina/);
+  assert.equal(await list.locator('select[id^="page-reassign-"]').count(),0);
+  assert.equal(await list.getByRole('button',{name:'Tomar consulta'}).count(),0);
+  assert.equal(await p.isVisible('#cn-campaign-open'),false);
+  await p.evaluate(()=>document.getElementById('cn-campaign-open')?.click());
+  assert.equal(await p.isVisible('#cn-campaign'),false);
+  assert.equal(await p.evaluate(()=>calls.some(c=>c[1]==='leax_connect_metricas')),false);
+  assert.deepEqual(await p.evaluate(()=>assignments),[]);
 });

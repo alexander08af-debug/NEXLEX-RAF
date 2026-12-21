@@ -12,9 +12,9 @@ function section(start,end) {
   return html.slice(i,j);
 }
 
-test('Ambos scripts de la aplicación compilan sin conflictos pendientes', () => {
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  assert.equal(scripts.length,2);
+test('Los scripts de la aplicación compilan sin conflictos pendientes', () => {
+  const scripts = [...html.matchAll(/<script(?: id="leax-difusion-init")?>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length,3);
   for (const [,src] of scripts) new vm.Script(src);
   assert.doesNotMatch(html,/^(<<<<<<<|>>>>>>>|=======$)/m);
   assert.doesNotMatch(html,/CREATE POLICY.*USING \(true\)/i);
@@ -25,8 +25,13 @@ test('Vercel conserva las cabeceras y las rutas de acceso de la aplicación', ()
   assert.equal(config.routes,undefined);
   assert.equal(config.git.deploymentEnabled['integration/main-develop-20261211'],false);
   assert.equal(config.outputDirectory,'dist');
-  assert.deepEqual(config.rewrites,[{source:'/(.*)',destination:'/index.html'}]);
+  assert.deepEqual(config.rewrites,[
+    {source:'/connect',destination:'/connect/index.html'},
+    {source:'/connect/',destination:'/connect/index.html'},
+    {source:'/(.*)',destination:'/index.html'}]);
   const route = config.headers.find(r=>r.source==='/(.*)');
+  assert.equal(config.buildCommand,'node scripts/build.cjs');
+  assert.equal(route.headers.find(h=>h.key==='Referrer-Policy').value,'no-referrer');
   const policy = route.headers.find(h=>h.key==='Content-Security-Policy').value;
   assert.ok(policy.includes("object-src 'none'"));
   assert.ok(policy.includes("frame-ancestors 'self'"));
