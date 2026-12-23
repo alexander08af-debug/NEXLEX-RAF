@@ -1,4 +1,4 @@
-# Llave Maestra · LEAX | SJT 2.1.0-rc.3
+# Llave Maestra · LEAX | SJT 2.1.0-rc.4
 
 **Candidata de Connect en pruebas locales.** Pendiente de validación integral en un entorno aislado y de autorización para publicar. El registro de módulos y rutas permanece en `index.html`. El artefacto web se construye en `dist/index.html` y `dist/connect/index.html`.
 
@@ -27,6 +27,14 @@ Desde **Bandeja → Preparar anuncio**, elegir el canal y el mensaje. El panel p
 
 El build admite `LEAX_PUBLIC_ORIGIN` (origen HTTPS) y los dominios de Vercel. En local sin origen se omiten URL absolutas. Revisar la tarjeta social y el destino del formulario en el dominio público aprobado. La campaña debe dirigirse a un público general sin inferir asuntos personales. Verificar las [normas de Meta](https://www.facebook.com/business/help/2557868957763449) y las obligaciones profesionales y de privacidad aplicables.
 
+### Novedades de RC4
+
+1. El formulario público admite una urgencia orientativa. No constituye un cálculo legal ni una promesa de respuesta. En la bandeja, combinar provincia, materia, urgencia, asignación, decisión y estado.
+2. En **Especialidades**, la administración registra las materias verificadas del equipo. El selector destaca las coincidencias. Una decisión de aceptación permite tramitar la consulta. La contratación se confirma por separado antes de convertirla desde la interfaz. Rechazar y archivar cierran el hilo.
+3. Confirmar el responsable antes de la conversión. Al reintentar una respuesta sin confirmación se conserva el identificador mientras siga abierta esa sesión. Evitar reenviar el mismo texto desde otra pestaña.
+4. En **Preparar anuncio**, la campaña general admite un código opcional del 01 al 99. Reservar un código distinto para cada iniciativa. La medición de anuncios autorizada cuenta altas, agrupadas por mes, código, canal y pieza. La tasa de conversión es independiente y se calcula con las consultas públicas del mes que ya tienen cliente y expediente. No permite atribuir una contratación a un anuncio individual.
+5. Recorrido simulado en Chromium con datos ficticios desde el enlace de campaña hasta el expediente. Repetir contra todos los servicios aislados antes de captar solicitudes reales.
+
 ## Flujos y límites
 
 - `/app` abre el acceso profesional. La recuperación vuelve a `/app?reset=1`. La sesión de Auth vive en memoria. Las respuestas pendientes se comprueban frente a la sesión y oficina. Las políticas del servidor son imprescindibles para el aislamiento.
@@ -43,8 +51,8 @@ Node 24, npm y Chromium. Las pruebas usan datos ficticios. Playwright intercepta
 | Comando | Resultado de la candidata |
 | --- | --- |
 | `npm ci --ignore-scripts` | Instala las versiones del archivo de bloqueo |
-| `npm test` | 67 pruebas de aplicación, sintaxis y configuración |
-| `npm run test:browser` | 23 pruebas en Chromium, anchos de 320, 390 y 1280 px |
+| `npm test` | 75 pruebas de aplicación, sintaxis y configuración |
+| `npm run test:browser` | 27 pruebas en Chromium, anchos de 320, 390 y 1280 px |
 | `npm run media` | Tres publicaciones, tres historias y una portada generadas sin conexión |
 | `npm run build` | Aplicación, entrada social y siete PNG |
 | `git diff --check` | Sin errores de espacios o marcadores de conflicto |

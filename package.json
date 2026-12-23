@@ -1,7 +1,7 @@
 {
   "name": "leax-sjt",
   "private": true,
-  "version": "2.1.0-rc.3",
+  "version": "2.1.0-rc.4",
   "engines": {
     "node": ">=24"
   },

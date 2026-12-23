@@ -211,3 +211,17 @@ test('Connect · el navegador bloquea el almacenamiento y el acceso se conserva 
   assert.equal(ctx.getStoredConsultas().length,1);
   assert.match(get('suc-notice').textContent,/no permitió/);
 });
+
+test('Connect · una consulta cerrada conserva el historial y bloquea nuevos mensajes',async()=>{
+  let calls=0;
+  const {ctx,get}=page(async()=>{calls++;return {error:{context:{status:410}}};});
+  vm.runInContext(section('let _publicTrackingCurrent =', 'function renderConnectList()'),ctx);
+  vm.runInContext('_publicTrackingCurrent={id:"LX-CERRADA",token:"simulado"}',ctx);
+  get('pt-input').value='Borrador ficticio';
+  await ctx.sendPublicMessage();
+  await ctx.sendPublicMessage();
+  assert.equal(calls,1);
+  assert.equal(get('pt-input').value,'Borrador ficticio');
+  assert.equal(get('pt-send').disabled,true);
+  assert.equal(get('pt-input').disabled,true);
+});
