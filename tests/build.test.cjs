@@ -79,6 +79,7 @@ test('Build · /connect muestra la ficha de LEAX Connect sin modificar scripts n
   });
   const originTag = '<meta id="leax-public-origin" name="leax-public-origin" content="' + origin + '">';
   for (const html of Object.values(pages)) {
+    assert.doesNotMatch(html, /dev-banner|<div[^>]*>LEAX \| SJT · Pruebas<\/div>/);
     assert.equal(meta(html, 'leax-public-origin'), origin);
     assert.ok(html.includes(originTag));
     assert.ok(html.indexOf(originTag) < html.indexOf('<script'));

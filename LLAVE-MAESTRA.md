@@ -4,7 +4,7 @@
 
 ## Integración
 
-La rama del [PR #21](https://github.com/alexander08af-debug/NEXLEX-RAF/pull/21) reúne `main` en `5670ccd` y `develop` en `ee9db0b`. Había 35 y 15 commits exclusivos respectivamente. Los PR #20, #23 y #24 comparaban las mismas puntas, con distinta dirección o rama de referencia. La configuración de Vercel era idéntica en las dos puntas.
+La rama del [PR #21](https://github.com/alexander08af-debug/NEXLEX-RAF/pull/21) incluye `main` hasta `f3b71d6` y `develop` hasta `ee9db0b`. El aviso de pruebas se crea solo en localhost. En la reconciliación inicial había 35 y 15 commits exclusivos respectivamente. Los PR #20, #23 y #24 comparaban las mismas puntas, con distinta dirección o rama de referencia. La configuración de Vercel era idéntica en las dos puntas.
 
 Se usó la versión de contenido compartida con `0e0ac8e` para distinguir las incorporaciones anteriores de las diferencias pendientes. El commit `be8a43f` conserva ambos historiales, las escrituras de consultas por oficina del #19 y el tratamiento de errores de cierre del #22. Conserva las audiencias vinculadas, los modelos, el seguimiento de Connect, las referencias externas, los plazos y los canales de comunicación.
 

@@ -2380,7 +2380,6 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
 </style>
 </head>
 <body>
-<div id="dev-banner" hidden style="position:fixed;bottom:0;left:0;pointer-events:none;z-index:2000;background:#9a3412;color:white;font-size:11px;padding:4px 8px">LEAX | SJT · Pruebas</div>
 
 <!-- ══════════════════════════════════════════
      PANTALLA DE AUTENTICACIÓN
@@ -4148,7 +4147,12 @@ body:not(.connect-public-mode) #page-connect :is(.cn-public,.cn-header,#ctab-lis
    Captura crashes silenciosos y los muestra
    en el toast sin romper la app completa.
 ══════════════════════════════════════════ */
-document.getElementById('dev-banner').hidden = !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
+  const localNotice = document.createElement('div');
+  localNotice.textContent = 'LEAX | SJT · Pruebas';
+  localNotice.style.cssText = 'position:fixed;bottom:0;left:0;pointer-events:none;z-index:2000;background:#9a3412;color:white;font-size:11px;padding:4px 8px';
+  document.body.prepend(localNotice);
+}
 window.onerror = function(msg, src, line, col, err) {
   console.error('[LEAX | SJT]', msg, { src, line, col, err });
   // Mostrar aviso no intrusivo solo si el toast ya existe en el DOM
