@@ -61,21 +61,27 @@ const code = [
   section('let _inboxCache =', 'async function saveToInbox('),
   section('const _inboxPendientes =','function buildTimeline('),
   section('const _leaxConversionEnCurso =','/* LEAX | SJT · Plazos procesales'),
-  section('function _notificacionPropia(', 'function stopInternalNotifications()'),
+  section('function _notificacionPropia(', '/* ═'),
   section('async function saveAud()', 'function tiempoAudiencia(')
 ].join('\n');
 function entorno() {
   const writes=[], avisos=[], timers=[], clientes=[], casos=[], alerts=[], auds={};
-  const campos = new Map();
+  const campos = new Map(), listeners = new Map(), intervals = new Map(), states = [];
+  const events = {
+    addEventListener(type,fn){assert.ok(!listeners.has(type)); listeners.set(type,fn);},
+    removeEventListener(type,fn){if(listeners.get(type)===fn) listeners.delete(type);}
+  };
   const normal = (id)=> {
-    if(!campos.has(id)) campos.set(id,{value:'',classList:{contains:()=>false}});
+    if(!campos.has(id)) campos.set(id,{value:'',classList:{contains:()=>false},remove(){campos.delete(id);}});
     return campos.get(id);
   };
   const ctx=vm.createContext({
     SESSION:{id:'persona'}, contextoVersion:0, oficina:'A', eliminar:false,
     _gestionSyncVersion:0, _audRevision:0, audDate:'2026-12-15',
     can:permiso=>permiso==='write'||ctx.eliminar, getEmpresaUuid:()=>ctx.oficina,
-    document:{getElementById:normal,querySelector:normal},
+    document:{...events,getElementById:normal,querySelector:normal},
+    window:events,navigator:{onLine:true},safeInterval(fn,ms){intervals.set(fn,ms);return fn;},
+    safeClearInterval(fn){intervals.delete(fn);},
     renderInbox(){},renderInboxPage(){},updateInboxBadge(){},_rowToConsulta:r=>r,
     toast:(msg,tipo)=>avisos.push({msg,tipo}),_rowToGestionCliente:r=>r,_rowToGestionCaso:r=>r,
     getGestionClientes:()=>clientes,getGestionCasos:()=>casos,
@@ -83,9 +89,9 @@ function entorno() {
     saveGestionCasos:rows=>casos.splice(0,casos.length,...rows),renderGestionClientes(){},renderGestionCasos(){},
     goPage(){},setTimeout:fn=>timers.push(fn), openCasoWorkspace:id=>avisos.push({abierto:id}),
     getAuds:()=>auds, addClienteHist(){}, closeModal(){}, buildCal(){},
-    _leaxNotifications:[], _leaxNotifChannel:null, renderInternalNotifications(){},
+    _leaxNotifications:[], _leaxNotifWatch:null, renderInternalNotifications(){},
     _supa:{
-      channel(){return {on(type,opts,fn){alerts.push(fn);return this;},subscribe(){}};},
+      channel(){return {on(type,opts,fn){alerts.push(fn);return this;},subscribe(fn){states.push(fn);}};},
       removeChannel(){},
       from(table) {
         const q={table,filters:{},select(){return this;},update(row){this.row=row;return this;},
@@ -99,7 +105,7 @@ function entorno() {
   });
   vm.runInContext(code,ctx);
   ctx.saveInboxCache([{id:'x',estadoInterno:'consulta_recibida',empresaId:'A'}]);
-  return {ctx,avisos,writes,casos,clientes,timers,alerts,auds,normal};
+  return {ctx,avisos,writes,casos,clientes,timers,alerts,auds,normal,listeners,intervals,states};
 }
 
 test('Solo confirma cambios y borrados de la consulta al responder la oficina correcta', async () => {
@@ -217,6 +223,118 @@ test('Notificaciones filtra otra oficina, destinatario, evento repetido y canal 
   alerts[0]({new:{...evento,id:'n2'}});
   assert.equal(ctx._leaxNotifications.length,1);
   assert.equal(avisos.length,1);
+});
+
+test('Connect recupera avisos sin Realtime al volver a la pestaña y no repite el histórico',async()=>{
+  const {ctx,avisos,listeners,intervals}=entorno();
+  ctx.SESSION.authUserId='auth';
+  ctx._supa.channel=()=>{throw Error('Sin WebSocket');};
+  const aviso={id:'n',tipo:'nueva_consulta',empresa_id:'A',usuario_id:'auth',titulo:'privado',mensaje:'confidencial',leida:false,created_at:'2024-01-01T00:00:00Z'};
+  ctx.read={data:[aviso]};
+  let inbox=0,queries=0;
+  ctx._leaxRefrescarInboxEmpresa=async()=>{inbox++};
+  const from=ctx._supa.from;
+  ctx._supa.from=t=>{queries++;return from(t);};
+  await ctx.initInternalNotifications();
+  assert.equal(ctx._leaxNotifications.length,1);
+  assert.equal(avisos.length,0);
+  const [[tick,ms]]=intervals;
+  assert.equal(ms,60000);
+  ctx.document.hidden=true;
+  await tick();
+  ctx.document.hidden=false;
+  ctx.navigator.onLine=false;
+  await listeners.get('visibilitychange')();
+  assert.equal(queries,1);
+  ctx.navigator.onLine=true;
+  ctx.read={data:[{...aviso,id:'otro',usuario_id:ctx.SESSION.id},{...aviso,id:'ajena',empresa_id:'B'},
+    {...aviso,id:'mensaje',tipo:'mensaje_cliente'},aviso]};
+  await listeners.get('online')();
+  assert.equal(avisos.length,1);
+  assert.match(avisos[0].msg,/mensaje en Connect/i);
+  assert.doesNotMatch(avisos[0].msg,/privado|confidencial/);
+  assert.equal(ctx._leaxNotifications.length,2);
+  await listeners.get('focus')();
+  assert.equal(avisos.length,1);
+  ctx.read.data.push({...aviso,id:'nueva'});
+  await tick();
+  assert.equal(avisos.length,2);
+  assert.match(avisos[1].msg,/consulta en Connect/i);
+  assert.equal(inbox,2);
+});
+
+test('Los avisos de correo modificados se actualizan sin perder lecturas ni duplicarse al reconectar',async()=>{
+  const {ctx,avisos,alerts,states,listeners}=entorno();
+  let inbox=0;
+  ctx._leaxRefrescarInboxEmpresa=async()=>{inbox++;};
+  await ctx.initInternalNotifications();
+  const n={id:'una',tipo:'nueva_consulta',empresa_id:'A',usuario_id:null,leida:false,mensaje:'Ver bandeja'};
+  const pending=Promise.withResolvers();
+  ctx.read=pending.promise;
+  const carga=ctx.loadInternalNotifications();
+  alerts[0]({new:n});
+  assert.equal(inbox,1);
+  pending.resolve({data:[]});
+  await carga;
+  assert.equal(ctx._leaxNotifications.length,1);
+  ctx.read={data:[{...n,mensaje:'Correo no confirmado'}]};
+  await listeners.get('visibilitychange')();
+  assert.equal(ctx._leaxNotifications[0].mensaje,'Correo no confirmado');
+  ctx._leaxNotifications[0].leida=true;
+  ctx.read.data.push({...n,id:'nueva'});
+  states[0]('SUBSCRIBED');
+  await new Promise(resolve=>setImmediate(resolve));
+  alerts[0]({new:ctx.read.data[1]});
+  assert.equal(ctx._leaxNotifications.find(x=>x.id==='una').leida,true);
+  assert.equal(avisos.length,2);
+  assert.equal(inbox,2);
+});
+
+test('Connect conserva la campana durante una interrupción y recupera los avisos al volver la red',async()=>{
+  const {ctx,avisos,listeners,intervals}=entorno();
+  const n={id:'anterior',empresa_id:'A',usuario_id:null,tipo:'nueva_consulta'};
+  ctx.read={data:[n]};
+  ctx._leaxRefrescarInboxEmpresa=async()=>{};
+  await ctx.initInternalNotifications(false);
+  const [[tick]]=intervals;
+  ctx.read={error:{}};
+  await tick();
+  await tick();
+  assert.equal(avisos.length,1);
+  assert.equal(avisos[0].tipo,'err');
+  assert.equal(ctx._leaxNotifications[0].id,'anterior');
+  ctx.read={data:[n,{...n,id:'nueva'}]};
+  await listeners.get('online')();
+  assert.equal(ctx._leaxNotifications.length,2);
+  assert.equal(avisos.length,2);
+  assert.match(avisos[1].msg,/consulta en Connect/i);
+});
+
+test('El sondeo no se solapa y se anula al cerrar la sesión o cambiar de oficina',async()=>{
+  const {ctx,avisos,intervals,listeners,alerts}=entorno();
+  const pending=Promise.withResolvers();
+  ctx.read=pending.promise;
+  let lecturas=0;
+  const from=ctx._supa.from;
+  ctx._supa.from=t=>{lecturas++;return from(t);};
+  const carga=ctx.initInternalNotifications();
+  const [[tick]]=intervals;
+  await tick();
+  assert.equal(lecturas,1);
+  ctx.stopInternalNotifications();
+  assert.equal(intervals.size,0);
+  assert.equal(listeners.size,0);
+  ctx.oficina='B';
+  ctx.read={data:[]};
+  await ctx.initInternalNotifications(false);
+  const evento={id:'x',empresa_id:'A',usuario_id:null,tipo:'mensaje_cliente'};
+  pending.resolve({data:[evento]});
+  await carga;
+  alerts[0]({new:evento});
+  await tick();
+  assert.equal(lecturas,2);
+  assert.equal(ctx._leaxNotifications.length,0);
+  assert.equal(avisos.length,0);
 });
 
 test('Audiencia conserva borrador si falla, espera confirmación y evita el doble clic', async () => {

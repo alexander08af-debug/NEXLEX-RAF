@@ -1,4 +1,4 @@
-# Llave Maestra · LEAX | SJT 2.1.0-rc.5
+# Llave Maestra · LEAX | SJT 2.1.0-rc.5.1
 
 **Candidata de Connect en pruebas locales.** Pendiente de validación integral en un entorno aislado y de autorización para publicar. El registro de módulos y rutas permanece en `index.html`. El artefacto web se construye en `dist/index.html` y `dist/connect/index.html`.
 
@@ -26,6 +26,12 @@ La marca pública es LEAX Connect. El administrador del piloto recibe las consul
 Desde **Bandeja → Preparar anuncio**, elegir el canal y el mensaje. El panel prepara imágenes, texto, enlace y, para páginas web, un enlace HTML. El contador mensual de envíos confirmados requiere autorización opcional e independiente. No se instala un píxel ni se generan audiencias de clientes. Los parámetros del enlace llegan al alojamiento en la primera petición. Revisar la retención de registros antes de compartir el enlace.
 
 El build admite `LEAX_PUBLIC_ORIGIN` (origen HTTPS) y los dominios de Vercel. En local sin origen se omiten URL absolutas. Revisar la tarjeta social y el destino del formulario en el dominio público aprobado. La campaña debe dirigirse a un público general sin inferir asuntos personales. Verificar las [normas de Meta](https://www.facebook.com/business/help/2557868957763449) y las obligaciones profesionales y de privacidad aplicables.
+
+### RC5.1 · Avisos de Connect
+
+La campana sincroniza los avisos de la sesión activa. Con la pestaña visible y en línea, comprueba novedades cada 60 segundos y cuando recupera el foco o la conexión. Los avisos recibidos también por Realtime se deduplican. Al cerrar sesión se cancela el sondeo. Para enterarse con la aplicación cerrada se requiere un canal externo operativo.
+
+Ante una entrega fallida, revisar el estado en la campana y el registro del proveedor. Un proveedor configurado puede rechazar el envío. Evitar reenviar un aviso cuyo resultado es incierto hasta comprobarlo. La corrección de la entrega y los datos del diagnóstico requieren la versión privada del servidor.
 
 ### RC5 · Contratación antes de convertir
 
@@ -59,7 +65,7 @@ Node 24, npm y Chromium. Las pruebas usan datos ficticios. Playwright intercepta
 | Comando | Resultado de la candidata |
 | --- | --- |
 | `npm ci --ignore-scripts` | Instala las versiones del archivo de bloqueo |
-| `npm test` | 77 pruebas de aplicación, sintaxis y configuración |
+| `npm test` | 81 pruebas de aplicación, sintaxis y configuración |
 | `npm run test:browser` | 27 pruebas en Chromium, anchos de 320, 390 y 1280 px |
 | `npm run media` | Tres publicaciones, tres historias y una portada generadas sin conexión |
 | `npm run build` | Aplicación, entrada social y siete PNG |

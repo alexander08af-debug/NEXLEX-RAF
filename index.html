@@ -5128,9 +5128,9 @@ async function loadNotificationSettings() {
     if(error||data?.error) throw error||new Error(data.error);
     _leaxNotificationSettings = {..._leaxNotificationSettings,...(data?.settings||{})};
     const providerEl=document.getElementById('cfg-mail-provider');
-    const provider=data?.provider||'none';
+    const provider=_brevoIntegration?.configured?'brevo':data?.provider||'none';
     if(providerEl){
-      providerEl.textContent=provider==='gmail'?'Gmail conectado':provider==='resend'?'Correo transaccional conectado':'No conectado';
+      providerEl.textContent=provider==='brevo'?'Brevo configurado':provider==='gmail'?'Gmail conectado':provider==='resend'?'Correo transaccional conectado':'No conectado';
       providerEl.style.color=provider==='none'?'var(--red)':'var(--green)';
     }
     const emailEl=document.getElementById('cfg-notif-email');
@@ -5165,10 +5165,10 @@ async function loadBrevoSettings() {
     if(senderName) senderName.value=_brevoIntegration.sender_name||'LEAX | SJT Connect';
     if(statusEl){
       if(_brevoIntegration.status==='connected'){
-        statusEl.textContent='Brevo conectado y probado.';
+        statusEl.textContent='Brevo configurado. Comprueba la entrega de los avisos en el registro del proveedor.';
         statusEl.style.color='var(--green)';
       }else if(_brevoIntegration.configured){
-        statusEl.textContent='Brevo configurado; falta prueba de envío.';
+        statusEl.textContent='Brevo configurado. Falta probar el envío.';
         statusEl.style.color='var(--brand)';
       }else{
         statusEl.textContent='Brevo no configurado.';
@@ -5177,7 +5177,7 @@ async function loadBrevoSettings() {
     }
     const providerEl=document.getElementById('cfg-mail-provider');
     if(providerEl && _brevoIntegration.configured){
-      providerEl.textContent=_brevoIntegration.status==='connected'?'Brevo conectado':'Brevo configurado';
+      providerEl.textContent='Brevo configurado';
       providerEl.style.color=_brevoIntegration.status==='connected'?'var(--green)':'var(--brand)';
     }
   }catch(e){
@@ -9118,9 +9118,9 @@ function limpiarInbox() {
 }
 
 /* ══════════════════════════════════════════
-   CENTRO DE NOTIFICACIONES INTERNO — tiempo real
+   CENTRO DE NOTIFICACIONES INTERNO — tiempo real y respaldo por consulta
 ══════════════════════════════════════════ */
-let _leaxNotifChannel = null;
+let _leaxNotifWatch = null;
 let _leaxNotifications = [];
 
 function ensureNotificationCenter() {
@@ -9169,26 +9169,59 @@ function renderInternalNotifications() {
 }
 
 function _notificacionPropia(n) {
-  return !!SESSION && !!getEmpresaUuid() && n?.empresa_id === getEmpresaUuid() &&
-    (n.usuario_id === null || n.usuario_id === SESSION.id);
+  const actor = SESSION?.authUserId || SESSION?.id;
+  return !!actor && !!getEmpresaUuid() && !!n?.id && n.empresa_id === getEmpresaUuid() &&
+    (n.usuario_id === null || n.usuario_id === actor);
+}
+
+function _anunciarNotificaciones(nuevas) {
+  if (!nuevas.length) return;
+  const connect = nuevas.filter(n=>n.tipo==='nueva_consulta' || n.tipo==='mensaje_cliente');
+  if (!connect.length) return toast('🔔 '+(nuevas[0].titulo || 'Tienes una nueva notificación.'),'ok');
+  const aviso = connect.length>1 ? 'Hay novedades en tu bandeja de Connect.'
+    : connect[0].tipo==='nueva_consulta' ? 'Nueva consulta en Connect.' : 'Nuevo mensaje en Connect.';
+  toast('🔔 '+aviso,'ok');
+  _leaxRefrescarInboxEmpresa().catch(()=>{});
 }
 
 async function loadInternalNotifications() {
-  if (!_supa || !SESSION || !getEmpresaUuid()) return;
-  const vigente = _leaxContexto();
+  const watch = _leaxNotifWatch;
+  if (!watch?.vigente() || watch.cargando || document.hidden || navigator.onLine===false) return;
+  watch.cargando = true;
+  const anteriores = new Map(_leaxNotifications.map(n=>[n.id,n]));
   try {
-    const {data,error} = await _supa.from('notificaciones')
+    const consulta = _supa.from('notificaciones')
       .select('id,empresa_id,usuario_id,tipo,titulo,mensaje,referencia,url_interna,leida,created_at')
       .eq('empresa_id',getEmpresaUuid()).order('created_at',{ascending:false}).limit(50);
-    if (error || !vigente()) return;
-    // Conservar eventos recibidos durante la consulta y evitar duplicados al reconectar.
-    const porId = new Map(_leaxNotifications.map(n => [n.id,n]));
-    for (const n of (data || []).filter(_notificacionPropia)) {
-      if (!porId.has(n.id) || n.leida) porId.set(n.id,n);
+    if (consulta.abortSignal && typeof AbortSignal!=='undefined' && AbortSignal.timeout)
+      consulta.abortSignal(AbortSignal.timeout(15000));
+    const {data,error} = await consulta;
+    if (!watch.vigente()) return;
+    if (error || !Array.isArray(data)) throw new Error('Lectura no confirmada');
+    watch.fallo = false;
+    // Mantener los INSERT recibidos durante la consulta. El resto debe seguir visible por RLS.
+    const porId = new Map(_leaxNotifications.filter(n=>!anteriores.has(n.id)).map(n=>[n.id,n]));
+    const nuevas = [];
+    for (const n of data.filter(_notificacionPropia)) {
+      const anterior = anteriores.get(n.id) || porId.get(n.id);
+      // Un aviso puede cambiar de texto cuando el servidor confirma el estado del correo.
+      const actual = anterior?.leida ? {...n,leida:true} : n;
+      porId.set(n.id,actual);
+      if (!actual.leida && !watch.vistos.has(n.id) && (watch.listo || Date.parse(n.created_at)>=watch.inicio)
+          && (n.tipo==='nueva_consulta' || n.tipo==='mensaje_cliente')) nuevas.push(actual);
+      watch.vistos.add(n.id);
     }
-    _leaxNotifications = [...porId.values()].sort((a,b) => Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,50);
+    watch.listo = true;
+    _leaxNotifications = [...porId.values()].sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,50);
     renderInternalNotifications();
-  } catch { if (vigente()) toast('No se pudieron actualizar las notificaciones.','err'); }
+    _anunciarNotificaciones(nuevas);
+  } catch {
+    // Avisar una sola vez por interrupción y reintentar sin borrar la última lectura.
+    if (watch.vigente() && !watch.fallo) {
+      watch.fallo = true;
+      toast('No se pudieron actualizar las notificaciones. Se reintentará.','err');
+    }
+  } finally { watch.cargando = false; }
 }
 
 async function _marcarNotificaciones(ids) {
@@ -9223,27 +9256,50 @@ function markAllNotificationsRead() {
   return _marcarNotificaciones(_leaxNotifications.filter(n=>!n.leida && _notificacionPropia(n)).map(n=>n.id));
 }
 
-function initInternalNotifications() {
+function initInternalNotifications(conTiempoReal=true) {
+  _detenerRecepcionAvisos();
   if (!_supa || !SESSION || !getEmpresaUuid()) return;
-  const vigente = _leaxContexto();
-  if (_leaxNotifChannel) _supa.removeChannel(_leaxNotifChannel);
-  const canal = _supa.channel('leax-notificaciones-'+SESSION.id+'-'+getEmpresaUuid());
-  _leaxNotifChannel = canal;
-  canal.on('postgres_changes',{event:'INSERT',schema:'public',table:'notificaciones',filter:'empresa_id=eq.'+getEmpresaUuid()},payload=>{
-    const n=payload.new;
-    if (!vigente() || canal !== _leaxNotifChannel || !_notificacionPropia(n) || _leaxNotifications.some(row=>row.id===n.id)) return;
-    _leaxNotifications.unshift(n);
-    _leaxNotifications.length = Math.min(_leaxNotifications.length,50);
-    renderInternalNotifications();
-    toast('🔔 '+n.titulo,'ok');
-    if (n.tipo==='nueva_consulta'||n.tipo==='mensaje_cliente') _leaxRefrescarInboxEmpresa();
-  }).subscribe();
-  loadInternalNotifications();
+  const actual = _leaxContexto(), actor = SESSION.authUserId || SESSION.id;
+  const watch = _leaxNotifWatch = {
+    inicio:Date.now(), vistos:new Set(), listo:false, cargando:false,
+    vigente:()=>watch===_leaxNotifWatch && actual() && actor===(SESSION.authUserId || SESSION.id)
+  };
+  watch.refrescar = ()=>{ if (watch.vigente()) return loadInternalNotifications(); };
+  watch.intervalo = safeInterval(watch.refrescar,60000);
+  document.addEventListener('visibilitychange',watch.refrescar);
+  window.addEventListener('focus',watch.refrescar);
+  window.addEventListener('online',watch.refrescar);
+  if (conTiempoReal) {
+    try {
+      watch.canal = _supa.channel('leax-notificaciones-'+actor+'-'+getEmpresaUuid());
+      watch.canal.on('postgres_changes',{event:'INSERT',schema:'public',table:'notificaciones',filter:'empresa_id=eq.'+getEmpresaUuid()},payload=>{
+        const n=payload.new;
+        if (!watch.vigente() || !_notificacionPropia(n) || watch.vistos.has(n.id)) return;
+        watch.vistos.add(n.id);
+        _leaxNotifications.unshift(n);
+        _leaxNotifications.length = Math.min(_leaxNotifications.length,50);
+        renderInternalNotifications();
+        if (!n.leida) _anunciarNotificaciones([n]);
+      }).subscribe(estado=>{ if (estado==='SUBSCRIBED') watch.refrescar(); });
+    } catch { /* Se mantiene el respaldo aunque el canal no se pueda abrir. */ }
+  }
+  return watch.refrescar();
+}
+
+function _detenerRecepcionAvisos() {
+  const watch = _leaxNotifWatch;
+  _leaxNotifWatch=null;
+  _leaxNotifications=[];
+  if (!watch) return;
+  safeClearInterval(watch.intervalo);
+  document.removeEventListener('visibilitychange',watch.refrescar);
+  window.removeEventListener('focus',watch.refrescar);
+  window.removeEventListener('online',watch.refrescar);
+  if (watch.canal) {try{_supa.removeChannel(watch.canal);}catch{}}
 }
 
 function stopInternalNotifications() {
-  if(_leaxNotifChannel&&_supa){try{_supa.removeChannel(_leaxNotifChannel)}catch{}}
-  _leaxNotifChannel=null; _leaxNotifications=[];
+  _detenerRecepcionAvisos();
   document.getElementById('leax-notif-wrap')?.remove();
 }
 
