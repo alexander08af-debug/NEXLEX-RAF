@@ -1,4 +1,4 @@
-# Llave Maestra · LEAX | SJT 2.1.0-rc.4
+# Llave Maestra · LEAX | SJT 2.1.0-rc.5
 
 **Candidata de Connect en pruebas locales.** Pendiente de validación integral en un entorno aislado y de autorización para publicar. El registro de módulos y rutas permanece en `index.html`. El artefacto web se construye en `dist/index.html` y `dist/connect/index.html`.
 
@@ -27,6 +27,14 @@ Desde **Bandeja → Preparar anuncio**, elegir el canal y el mensaje. El panel p
 
 El build admite `LEAX_PUBLIC_ORIGIN` (origen HTTPS) y los dominios de Vercel. En local sin origen se omiten URL absolutas. Revisar la tarjeta social y el destino del formulario en el dominio público aprobado. La campaña debe dirigirse a un público general sin inferir asuntos personales. Verificar las [normas de Meta](https://www.facebook.com/business/help/2557868957763449) y las obligaciones profesionales y de privacidad aplicables.
 
+### RC5 · Contratación antes de convertir
+
+Aceptar una consulta permite atenderla. Tras el acuerdo con el interesado, seleccionar **Contratado** en la bandeja o en la conversación y confirmar. Entonces se puede usar **Convertir en caso**. Este paso registra una confirmación profesional, sin firma electrónica ni cobro.
+
+Si otra sesión cambia el estado antes de convertir, el servidor debe rechazar el alta y la aplicación actualizará la bandeja. El usuario conserva el borrador y decide cómo continuar. La aplicación evita repetir la petición automáticamente. Una conversión anterior sigue devolviendo el mismo cliente y expediente.
+
+Esta garantía requiere la actualización privada de servidor RC5. Validarla en un entorno aislado, incluidos los reintentos y dos sesiones simultáneas, antes de publicar la interfaz.
+
 ### Novedades de RC4
 
 1. El formulario público admite una urgencia orientativa. No constituye un cálculo legal ni una promesa de respuesta. En la bandeja, combinar provincia, materia, urgencia, asignación, decisión y estado.
@@ -51,7 +59,7 @@ Node 24, npm y Chromium. Las pruebas usan datos ficticios. Playwright intercepta
 | Comando | Resultado de la candidata |
 | --- | --- |
 | `npm ci --ignore-scripts` | Instala las versiones del archivo de bloqueo |
-| `npm test` | 75 pruebas de aplicación, sintaxis y configuración |
+| `npm test` | 77 pruebas de aplicación, sintaxis y configuración |
 | `npm run test:browser` | 27 pruebas en Chromium, anchos de 320, 390 y 1280 px |
 | `npm run media` | Tres publicaciones, tres historias y una portada generadas sin conexión |
 | `npm run build` | Aplicación, entrada social y siete PNG |

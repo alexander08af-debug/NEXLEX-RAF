@@ -10318,7 +10318,13 @@ async function convertirConsultaEnCaso(consultaId) {
     goPage('gestion');
     setTimeout(() => { if (vigente()) openCasoWorkspace(nuevoCaso.id); }, 300);
   } catch (e) {
-    if (vigente()) toast('No se confirmó la conversión. Actualiza la bandeja y reintenta con la misma consulta.', 'err');
+    if (!vigente()) return;
+    if (e?.code === 'PCT01') {
+      await _leaxRefrescarInboxEmpresa();
+      if (vigente()) toast('Confirma la contratación en la bandeja antes de crear el expediente.', 'err');
+      return;
+    }
+    toast('No se confirmó la conversión. Actualiza la bandeja y reintenta con la misma consulta.', 'err');
   } finally {
     _leaxConversionEnCurso.delete(consultaId);
   }

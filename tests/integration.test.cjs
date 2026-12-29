@@ -172,6 +172,42 @@ test('Conversión de Connect descarta vínculos parciales, duplicados y respuest
   assert.equal(avisos.some(x=>x.abierto),false);
 });
 
+test('La conversión sin contratación actualiza la bandeja sin repetir la operación ni perder el borrador', async () => {
+  const {ctx,avisos,clientes,casos,timers,normal,writes}=entorno();
+  ctx.saveInboxCache([{id:'x',estadoInterno:'contratado',empresaId:'A'}]);
+  ctx.read={data:[{id:'x',estado:'en_analisis',empresa_id:'A'}]};
+  normal('conv-input').value='Respuesta pendiente';
+  const operaciones=[];
+  ctx._supa.rpc=async nombre=>{
+    operaciones.push(nombre);
+    return {error:{code:'PCT01'}};
+  };
+  await ctx.convertirConsultaEnCaso('x');
+  assert.deepEqual(operaciones,['leax_convertir_consulta_atomica']);
+  assert.equal(ctx.getInboxConsultas()[0].estadoInterno,'en_analisis');
+  assert.equal(normal('conv-input').value,'Respuesta pendiente');
+  assert.equal(clientes.length+casos.length+timers.length+writes.length,0);
+  assert.equal(avisos.length,1);
+  assert.equal(avisos[0].tipo,'err');
+  assert.match(avisos[0].msg,/confirma la contratación/i);
+});
+
+test('Una contratación pendiente de otra sesión no refresca ni muestra avisos en la sesión nueva', async () => {
+  const {ctx,avisos}=entorno();
+  const respuesta=Promise.withResolvers();
+  ctx._supa.rpc=()=>respuesta.promise;
+  let lecturas=0;
+  ctx._leaxRefrescarInboxEmpresa=async()=>{lecturas++;ctx.contextoVersion++;};
+  const pendiente=ctx.convertirConsultaEnCaso('x');
+  ctx.contextoVersion++;
+  respuesta.resolve({error:{code:'PCT01'}});
+  await pendiente;
+  assert.equal(lecturas,0);
+  await ctx.convertirConsultaEnCaso('x');
+  assert.equal(lecturas,1);
+  assert.equal(avisos.length,0);
+});
+
 test('Notificaciones filtra otra oficina, destinatario, evento repetido y canal anterior', async () => {
   const {ctx,alerts,avisos}=entorno();
   ctx.initInternalNotifications();
